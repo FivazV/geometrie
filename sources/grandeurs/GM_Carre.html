@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html{color-scheme:light}body{margin:0}</style>
+<title>Carré – aire et périmètre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&family=Newsreader:ital,wght@1,500&display=swap">
+<style>
+/* Grandeurs et mesures — le carré (29.11.2026). Même mise en page que le triangle :
+   papier quadrillé (1 carreau = 1 cm), dh en bleu, dv en vert, les morceaux qu'on déplace en orange. */
+:root{
+  --desk:#dde4ea; --paper:#fdfdfb; --grid:#d5e0ec;
+  --ink:#1d2733; --muted:#566272; --line:#c3ceda;
+  --accent:#e0452b; --circle:#17825f; --construct:#2563a8; --orange:#d97706; --violet:#7c4dde;
+  --card:#f3f6f9; --chip:#e6ecf2; --chip-on:#1d2733; --chip-on-fg:#ffffff;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --f-math:"Newsreader","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#12171c; --paper:#232b33; --grid:#2d3843;
+  --ink:#e8edf2; --muted:#9aa8b6; --line:#35414d;
+  --accent:#ff6b4f; --circle:#4fd1a1; --construct:#6fb0f0; --orange:#f0a03c; --violet:#a98bf5;
+  --card:#1a2027; --chip:#252e37; --chip-on:#e8edf2; --chip-on-fg:#12171c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#12171c; --paper:#232b33; --grid:#2d3843;
+  --ink:#e8edf2; --muted:#9aa8b6; --line:#35414d;
+  --accent:#ff6b4f; --circle:#4fd1a1; --construct:#6fb0f0; --orange:#f0a03c; --violet:#a98bf5;
+  --card:#1a2027; --chip:#252e37; --chip-on:#e8edf2; --chip-on-fg:#12171c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--desk);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin-inline:auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.1;margin:0;text-wrap:balance}
+.sub{margin:4px 0 0;color:var(--muted);max-width:60ch}
+.stage{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper);box-shadow:0 10px 30px rgba(10,20,30,.14)}
+.stage svg{display:block;width:100%;height:auto}
+.panel{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel>.card:first-child{min-height:280px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.badge{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card h2{font-family:var(--f-display);font-size:1.3rem;line-height:1.2;margin:4px 0 6px;text-wrap:balance}
+.card p{margin:0 0 8px}
+.gesture{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-weight:500}
+.gesture::before{content:"";flex:none;width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--accent)}
+.ctrl{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{font:inherit;color:var(--ink)}
+.btn{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600}
+.btn.main{background:var(--chip-on);color:var(--chip-on-fg);border-color:var(--chip-on);min-width:7.5rem}
+.btn:focus-visible,.chip:focus-visible,select:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--construct);outline-offset:2px}
+.chips{display:flex;flex-direction:column;gap:6px}
+.chip{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--chip);border-radius:10px;padding:8px 12px;cursor:pointer;min-width:0}
+.chip b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-size:.8rem}
+.chip.on{background:var(--chip-on);color:var(--chip-on-fg);border-color:var(--chip-on)}
+.chip.on b{background:var(--accent);border-color:var(--accent);color:#fff}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.speed{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.9rem}
+select{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+@media (max-width:720px){.panel{grid-template-columns:minmax(0,1fr)}}
+/* La scène */
+.pl,.x,.th{fill:none;stroke-linecap:round;stroke-linejoin:round}.pl{stroke-width:3.4}.x{stroke-width:2.4}.th{stroke-width:1.2}
+.sk{stroke:var(--ink)}.sm{stroke:var(--muted)}.sa{stroke:var(--accent)}.sc{stroke:var(--construct)}.sg{stroke:var(--circle)}.so{stroke:var(--orange)}.ds{stroke-dasharray:8 7}
+.fc{fill:var(--construct);fill-opacity:.16;stroke:none}.fo{fill:var(--orange);fill-opacity:.32;stroke:none}.fg{fill:var(--circle);fill-opacity:.14;stroke:none}.fa{fill:var(--accent);fill-opacity:.22}
+.dot{fill:var(--accent)}
+.lbl{font-family:var(--f-math);font-style:italic;font-weight:500;font-size:28px;fill:var(--ink)}
+.eq{font-family:var(--f-math);font-size:31px;fill:var(--ink)}.eq.r{fill:var(--accent);font-weight:600}
+.hd{font-family:var(--f-display);font-size:27px;font-weight:700;fill:var(--ink)}
+.note{font-family:var(--f-body);font-size:23px;fill:var(--muted)}
+.big{font-family:var(--f-math);font-size:42px;fill:var(--ink)}
+.tag{font-family:var(--f-display);font-size:32px;font-weight:700}
+#g text{white-space:pre}
+.ta{fill:var(--accent)}.tc{fill:var(--construct)}.tg{fill:var(--circle)}.to{fill:var(--orange)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>Carré – aire et périmètre</h1>
+    <p class="sub">Le tour du carré, puis son aire : des rangées empilées, côté × côté, et ce que veut dire « au carré ». Tu peux mettre en pause, avancer à la main ou choisir une partie.</p>
+  </header>
+
+  <div class="stage">
+  <svg id="scene" viewBox="0 0 900 600" role="img" aria-label="Animation : périmètre et aire du carré, avec des rangées empilées.">
+    <defs>
+      <pattern id="g1" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" style="stroke:var(--grid)" stroke-width="1"/></pattern>
+    </defs>
+    <rect width="900" height="600" style="fill:var(--paper)"/>
+    <rect width="900" height="600" fill="url(#g1)"/>
+    <g id="g"></g>
+  </svg>
+  </div>
+
+  <div class="panel">
+    <section class="card" aria-live="polite">
+      <div class="badge" id="badge"></div>
+      <h2 id="title"></h2>
+      <p id="text"></p>
+      <div class="gesture" id="gesture"></div>
+    </section>
+
+    <section class="card ctrl" aria-label="Commandes">
+      <div class="row">
+        <button class="btn main" id="play" type="button">Pause</button>
+        <button class="btn" id="restart" type="button">Recommencer</button>
+      </div>
+      <label class="speed" for="seek">Avancer à la main
+        <input id="seek" type="range" min="0" max="1000" value="0" step="1">
+      </label>
+      <div class="chips" id="chips"></div>
+      <div class="speed"><label for="speed">Vitesse</label>
+        <select id="speed"><option value="0.6">Lente</option><option value="1" selected>Normale</option><option value="1.5">Rapide</option></select>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var NS="http://www.w3.org/2000/svg",G=$("g");
+function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+function ease(f){return f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2}
+function F(p,a,b){return clamp((p-a)/(b-a),0,1)}
+function el(tag,at,txt,parent){var e=document.createElementNS(NS,tag);for(var k in at)if(at[k]!=null)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;(parent||G).appendChild(e);return e}
+function T(x,y,txt,cls,op,anc,style){return el("text",{x:x,y:y,"class":cls,"text-anchor":anc||"start",opacity:op,style:style},txt)}
+/* Un texte en morceaux : [texte, classe, attributs]. */
+function TS(x,y,parts,cls,op,anc){var e=T(x,y,null,cls,op,anc);parts.forEach(function(p){var a=p[2]||{};a["class"]=p[1]||null;el("tspan",a,p[0],e)});return e}
+/* Une expression avec de vraies fractions (barre horizontale) : chaque morceau est soit une suite de [texte, classe],
+   soit {n: numérateur, d: dénominateur}. y est la ligne d'écriture ; la barre passe à mi-hauteur des chiffres. */
+function FR(x,y,items,cls,op,anc){if(op<=0)return;var g=el("g",{opacity:op}),cx=0,fs=0;
+  function fill(t,parts){parts.forEach(function(p){var a={};for(var k in (p[2]||{}))a[k]=p[2][k];a["class"]=p[1]||null;el("tspan",a,p[0],t)})}
+  items.forEach(function(it){
+    if(Array.isArray(it)){var t=el("text",{x:cx,y:0,"class":cls},null,g);fill(t,it);fs=fs||parseFloat(getComputedStyle(t).fontSize);cx+=t.getComputedTextLength()}
+    else{var n=el("text",{y:0,"class":cls,"text-anchor":"middle"},null,g),d=el("text",{y:0,"class":cls,"text-anchor":"middle"},null,g);fill(n,it.n);fill(d,it.d);
+      fs=fs||parseFloat(getComputedStyle(n).fontSize);var w=Math.max(n.getComputedTextLength(),d.getComputedTextLength())+fs*.35,m=cx+w/2,ax=-fs*.3;
+      n.setAttribute("x",m);n.setAttribute("y",ax-fs*.2);d.setAttribute("x",m);d.setAttribute("y",ax+fs*.9);
+      el("path",{d:"M"+(cx+fs*.1)+" "+ax+"H"+(cx+w-fs*.1),style:"fill:none;stroke-linecap:round;stroke:"+getComputedStyle(n).fill+";stroke-width:"+Math.max(1.6,fs*.06)},null,g);cx+=w}});
+  g.setAttribute("transform","translate("+(anc==="middle"?x-cx/2:anc==="end"?x-cx:x)+" "+y+")");return g}
+function H2(num){return {n:num,d:[["2"]]}} // « … divisé par 2 », en fraction
+function L(x1,y1,x2,y2,cls,op){return el("path",{d:"M"+x1+" "+y1+"L"+x2+" "+y2,"class":cls,opacity:op})}
+function R(x,y,w,h,cls,op,style){return el("rect",{x:x,y:y,width:w,height:h,"class":cls,opacity:op,style:style})}
+function poly(pts,cls,op){return el("path",{d:"M"+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1)}).join("L")+"Z","class":cls,opacity:op})}
+/* Tourner des points autour d'un centre (en degrés) : les demi-tours qui montrent que deux morceaux sont pareils. */
+function rot(pts,c,deg){var a=deg*Math.PI/180,co=Math.cos(a),si=Math.sin(a);
+  return pts.map(function(p){var dx=p[0]-c[0],dy=p[1]-c[1];return [c[0]+dx*co-dy*si,c[1]+dx*si+dy*co]})}
+function move(pts,dx,dy){return pts.map(function(p){return [p[0]+dx,p[1]+dy]})}
+function head(x,y,dx,dy,cls){var n=Math.hypot(dx,dy),ux=dx/n,uy=dy/n,s=13;
+  return el("path",{d:"M"+(x-ux*s-uy*s*.55)+" "+(y-uy*s+ux*s*.55)+"L"+x+" "+y+"L"+(x-ux*s+uy*s*.55)+" "+(y-uy*s-ux*s*.55),"class":cls})}
+function arrow(x1,y1,x2,y2,p,cls){if(p<=0)return;var x=x1+(x2-x1)*p,y=y1+(y2-y1)*p;L(x1,y1,x,y,cls);head(x1,y1,x1-x2,y1-y2,cls);head(x,y,x2-x1,y2-y1,cls)}
+/* Le petit carré de l'angle droit, au pied de la hauteur (sx : côté où on le dessine, +1 droite, -1 gauche). */
+function droit(x,y,sx,op,s){s=s||18;el("path",{d:"M"+(x+sx*s)+" "+y+"L"+(x+sx*s)+" "+(y-s)+"L"+x+" "+(y-s),"class":"x sk",opacity:op})}
+/* Un tracé qui se dessine le long de plusieurs points, avec le point rouge au bout. */
+function trace(pts,p,cls,dot){var tot=0,i,seg=[];for(i=0;i<pts.length-1;i++){var l=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);seg.push(l);tot+=l}
+  var left=tot*p,d="M"+pts[0][0]+" "+pts[0][1],tip=pts[0];
+  for(i=0;i<seg.length&&left>0;i++){var f=Math.min(1,left/seg[i]);tip=[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f];d+="L"+tip[0]+" "+tip[1];left-=seg[i]}
+  el("path",{d:d,"class":cls});if(dot&&p>0&&p<1)el("circle",{cx:tip[0],cy:tip[1],r:7,"class":"dot"})}
+
+/* Le carré : 4 cm de côté (1 carreau = 1 cm = 50). */
+var X=150,Y=170,U=50,S=4*U;
+var BL=[X,Y+S],BR=[X+S,Y+S],TR=[X+S,Y],TL=[X,Y];
+function grille(x,y,n,m,u,op){for(var i=1;i<n;i++)L(x+i*u,y,x+i*u,y+m*u,"th sm",op);for(i=1;i<m;i++)L(x,y+i*u,x+n*u,y+i*u,"th sm",op)}
+/* La flèche de la distance horizontale, sous la figure (y : le bas de la figure). */
+function dhA(x,y,w,p,parts){if(p<=0)return;L(x,y+12,x,y+56,"th sm",p);L(x+w,y+12,x+w,y+56,"th sm",p);
+  arrow(x,y+40,x+w,y+40,ease(p),"x sc");TS(x+w/2,y+82,parts,"lbl",F(p,.6,1),"middle")}
+/* La flèche de la distance verticale, à gauche de la figure (y : le haut de la figure). */
+function dvA(x,y,h,p,mot,val){if(p<=0)return;L(x-12,y+h,x-56,y+h,"th sm",p);L(x-12,y,x-56,y,"th sm",p);
+  arrow(x-40,y+h,x-40,y,ease(p),"x sg");T(x-52,y+h/2-4,mot,"lbl tg",F(p,.6,1),"end");T(x-52,y+h/2+28,val,"lbl",F(p,.6,1),"end")}
+/* Des rangées de 1 cm de haut, empilées depuis le bas : n carreaux de long, m rangées. */
+function rangees(x,y,n,m,u,p,lab){for(var k=0;k<m;k++){var v=F(p,k/m,(k+.85)/m);if(v<=0)continue;
+  var ry=y+(m-1-k)*u-(1-ease(v))*40;R(x,ry,n*u,u,"fc",v);R(x,ry,n*u,u,"x sc",v);
+  for(var i=1;i<n;i++)L(x+i*u,ry,x+i*u,ry+u,"th sc",.45*v);if(lab)T(x+n*u+14,ry+u/2+8,lab,"note",F(v,.5,1))}}
+
+var STEPS=[
+{chip:"Le périmètre",badge:"Périmètre",title:"Le périmètre du carré : on fait le tour",
+ text:"Le périmètre, c’est la longueur du tour. Pour un carré, on additionne ses quatre côtés. Comme ils sont tous pareils, on peut faire 4 × le côté. C’est une distance : on l’exprime en mm, cm, dm, m, dam, hm ou km.",
+ acts:[[2600,"Voici un carré. Son périmètre, c’est la longueur de son tour."],
+       [2000,"On part d’un coin et on suit le bord : 4 cm."],
+       [1800,"On tourne : 4 cm."],
+       [1800,"Encore 4 cm."],
+       [2000,"Et 4 cm pour revenir au départ."],
+       [3200,"On additionne : 4 + 4 + 4 + 4 = 16. Le périmètre vaut 16 cm."],
+       [4200,"Les 4 côtés sont pareils : 4 fois le côté, 4 × 4 = 16 cm. En lettres : P = 4 × c (c, c’est le côté)."]],
+ draw:function(q){
+  var EX=480,o=q(0);
+  R(X,Y,S,S,"x sm ds",F(o,0,.4));
+  T(EX,110,"Périmètre du carré","hd",F(o,.3,.7));T(EX,150,"On mesure une distance.","note",F(o,.5,1));
+  var SD=[[BL,BR,[X+S/2,Y+S+42],"middle"],[BR,TR,[X+S+14,Y+S/2+9],"start"],[TR,TL,[X+S/2,Y-16],"middle"],[TL,BL,[X-14,Y+S/2+9],"end"]],n=0;
+  SD.forEach(function(s,k){var v=q(k+1);if(v<=0)return;trace([s[0],s[1]],ease(Math.min(1,v/.75)),"pl sa",true);
+    T(s[2][0],s[2][1],"4 cm","lbl ta",F(v,.7,1),s[3]);if(v>=.75)n=k+1});
+  if(n)T(EX,230,"P = "+[4,4,4,4].slice(0,n).join(" + "),"eq");
+  T(EX,290,"P = 16 cm","eq r",F(q(5),0,.4));
+  var g=q(6);T(EX,370,"4 côtés pareils :","note",F(g,0,.4));T(EX,425,"P = 4 × 4 = 16 cm","eq",F(g,.2,.6));
+  TS(EX,500,[["P = 4 × "],["c"]],"eq r",F(g,.5,.9))}},
+
+{chip:"Des rangées",badge:"Aire du carré",title:"On empile des rangées : dh × dv",
+ text:"Le carré mesure 4 cm horizontalement (dh) et 4 cm verticalement (dv). Une rangée de 4 cm de long et de 1 cm de haut contient 4 cm². On empile les rangées sur toute la hauteur : 4 rangées de 4 cm², c’est 16 cm². C’est dh × dv = 4 × 4 = 16 cm².",
+ acts:[[3200,"Le même carré. Sa distance horizontale (dh) : 4 cm. Sa distance verticale (dv) : 4 cm."],
+       [5200,"Une rangée de 4 cm de long sur 1 cm de haut : 4 cm². On empile les rangées jusqu’en haut."],
+       [3200,"4 rangées de 4 cm² : 16 cm²."],
+       [3600,"C’est dh × dv : 4 × 4 = 16 cm²."]],
+ draw:function(q){
+  var EX=480,o=q(0),r=q(1);
+  R(X,Y,S,S,"x sm ds",F(o,0,.3));
+  rangees(X,Y,4,4,U,r,"4 cm²");
+  R(X,Y,S,S,"pl sk",F(o,0,.3));
+  dhA(X,Y+S,S,F(o,0,.6),[["dh","tc"],[" = 4 cm"]]);dvA(X,Y,S,F(o,0,.6),"dv","4 cm");
+  T(EX,110,"Des rangées","hd",F(o,.2,.6));
+  T(EX,180,"1 rangée : 4 cm²","eq",F(r,0,.2));
+  T(EX,245,"4 rangées : 16 cm²","eq",F(q(2),0,.4));
+  TS(EX,330,[["A = "],["dh","tc"],[" × "],["dv","tg"]],"eq",F(q(3),0,.4));
+  T(EX,385,"= 4 × 4 = 16 cm²","eq r",F(q(3),.3,.7))}},
+
+{chip:"Côté × côté",badge:"Les bons noms",title:"dh et dv, c’est le côté : c × c = c²",
+ text:"Dans un carré, la distance horizontale et la distance verticale sont égales : c’est le côté (c). La formule devient côté × côté, en abrégé c × c. Un nombre multiplié par lui-même, on dit « au carré » : c × c s’écrit c² (« c au carré »).",
+ acts:[[3000,"Dans le carré, la distance horizontale et la distance verticale sont égales : 4 cm."],
+       [3200,"Les deux, c’est le côté du carré."],
+       [3400,"La formule devient : côté × côté. En abrégé : c × c."],
+       [4400,"Un nombre multiplié par lui-même, on dit « au carré » : c × c s’écrit c², « c au carré »."],
+       [3600,"Exemple : 4² = 4 × 4 = 16. L’aire du carré vaut 16 cm²."]],
+ draw:function(q){
+  var EX=480,o=q(0),b=q(1);
+  R(X,Y,S,S,"fc",F(o,0,.4));grille(X,Y,4,4,U,.5*F(o,0,.4));R(X,Y,S,S,"pl sk",F(o,0,.4));
+  if(b<=0){dhA(X,Y+S,S,F(o,0,.6),[["dh","tc"],[" = 4 cm"]]);dvA(X,Y,S,F(o,0,.6),"dv","4 cm")}
+  else{dhA(X,Y+S,S,1,[["côté","tc"],[" = 4 cm"]]);dvA(X,Y,S,1,"côté","4 cm");
+    L(X,Y+S,X+S,Y+S,"pl sc",F(b,0,.4));L(X,Y+S,X,Y,"pl sg",F(b,0,.4));droit(X,Y+S,1,F(b,.3,.7),24)}
+  TS(EX,130,[["A = "],["dh","tc"],[" × "],["dv","tg"]],"eq",F(o,.3,.7));
+  TS(EX,205,[["A = "],["côté","tc"],[" × "],["côté","tg"]],"eq",F(b,.3,.7));
+  TS(EX,280,[["A = "],["c","tc"],[" × "],["c","tg"]],"eq",F(q(2),0,.4));
+  var a=q(3);TS(EX,355,[["A = "],["c"],["2",null,{dy:"-14","font-size":"20"}]],"eq r",F(a,0,.4));
+  T(EX+120,355,"« c au carré »","note",F(a,.3,.7));
+  var e=q(4);TS(EX,450,[["4"],["2",null,{dy:"-14","font-size":"20"}],[" = 4 × 4 = 16",null,{dy:"14"}]],"eq",F(e,0,.4));
+  T(EX,505,"A = 16 cm²","eq r",F(e,.3,.7))}},
+
+{chip:"Les 5 éléments du calcul",badge:"Formules et calculs",title:"L’aire du carré en 5 éléments",
+ text:"Comme pour chaque calcul : ce que l’on cherche, la formule, le calcul, la réponse et l’unité de mesure.",
+ acts:[[3000,"Exemple : un carré de 4 cm de côté."],
+       [3200,"1 · Ce que je cherche : l’aire du carré, A carré."],
+       [3200,"2 · La formule : côté × côté, c × c."],
+       [3200,"3 · Le calcul : on remplace c par 4."],
+       [3000,"4 · La réponse : 16."],
+       [3200,"5 · L’unité de mesure : des cm², car c’est une aire."],
+       [3600,"Les 5 éléments, toujours dans cet ordre."]],
+ draw:function(q){
+  var o=q(0),a=F(o,0,.5),x0=360,y0=40,s=180;
+  if(a>0){R(x0,y0,s,s,"fc",a);grille(x0,y0,4,4,45,.5*a);R(x0,y0,s,s,"pl sk",a);
+    T(x0+s/2,y0+s+36,"c = 4 cm","lbl tc",F(o,.4,.9),"middle")}
+  var COL=["--accent","--construct","--circle","--orange","--violet"],
+      NOM=["1 · Ce que je cherche","2 · Formule","3 · Calcul","4 · Réponse","5 · Unité"],
+      P=[{t:[["A"],["carré",null,{dy:"10","font-size":"26"}]],cx:122,w:156,i:1},{t:[["="]],cx:226,i:2},{t:[["c × c"]],cx:340,w:150,i:2},
+         {t:[["="]],cx:454,i:3},{t:[["4 × 4"]],cx:567,w:150,i:3},{t:[["="]],cx:680,i:4},{t:[["16"]],cx:742,w:70,i:4},{t:[["cm²"]],cx:831,w:94,i:5}],
+      YF=380;
+  P.forEach(function(p){var v=q(p.i),op=F(v,0,.35);if(op<=0)return;var col="var("+COL[p.i-1]+")";
+    if(p.w){R(p.cx-p.w/2,YF-60,p.w,92,null,op,"fill:"+col+";fill-opacity:.14;stroke:"+col+";stroke-width:2").setAttribute("rx","12");
+      var ly=p.i%2?482:552;L(p.cx,YF+32,p.cx,ly-32,null,op).setAttribute("style","stroke:"+col+";stroke-width:2");
+      var tg=T(p.cx,ly,NOM[p.i-1],"tag",F(v,.3,.7),"middle","fill:"+col),tw=tg.getComputedTextLength()/2;tg.setAttribute("x",clamp(p.cx,16+tw,884-tw))}
+    TS(p.cx,YF,p.t,"big",op,"middle")})}},
+
+{chip:"À retenir",badge:"Récapitulatif",title:"À retenir",
+ text:"Le périmètre du carré : 4 fois le côté, P = 4 × c. Son aire : des rangées empilées, dh × dv, c’est-à-dire côté × côté : A = c × c = c².",
+ acts:[[3600,"Le périmètre : on fait le tour, 4 fois le côté."],
+       [4200,"L’aire : on empile des rangées, dh × dv."],
+       [3600,"Dans le carré, dh et dv, c’est le côté : c × c."],
+       [4200,"c × c, c’est « c au carré » : 4² = 16."]],
+ draw:function(q){
+  L(450,30,450,570,"th sm",.35);L(30,300,870,300,"th sm",.35);
+  var u=28,s=4*u;
+  // 1. Le périmètre
+  var a=q(0);
+  if(a>0){var x=60,y=100;T(40,55,"Périmètre","hd",F(a,0,.2));R(x,y,s,s,"x sm ds",F(a,0,.2));
+    trace([[x,y+s],[x+s,y+s],[x+s,y],[x,y],[x,y+s]],ease(F(a,.1,.75)),"pl sa",true);
+    TS(215,170,[["P = 4 × c"]],"eq r",F(a,.8,1))}
+  // 2. Les rangées
+  var b=q(1);
+  if(b>0){x=490;y=100;T(490,55,"Des rangées","hd",F(b,0,.2));R(x,y,s,s,"x sm ds",F(b,0,.2));
+    rangees(x,y,4,4,u,F(b,.1,.8));R(x,y,s,s,"pl sk",F(b,0,.2));
+    TS(645,170,[["A = "],["dh","tc"],[" × "],["dv","tg"]],"eq r",F(b,.8,1))}
+  // 3. Côté × côté
+  var c=q(2);
+  if(c>0){x=60;y=375;T(40,345,"Côté × côté","hd",F(c,0,.2));R(x,y,s,s,"fc",F(c,0,.2));R(x,y,s,s,"pl sk",F(c,0,.2));
+    L(x,y+s,x+s,y+s,"pl sc",F(c,.2,.5));L(x,y+s,x,y,"pl sg",F(c,.4,.7));
+    T(x+s/2,y+s+32,"c","lbl tc",F(c,.2,.5),"middle");T(x-12,y+s/2+9,"c","lbl tg",F(c,.4,.7),"end");
+    TS(215,445,[["A = "],["c","tc"],[" × "],["c","tg"]],"eq r",F(c,.8,1))}
+  // 4. Au carré
+  var d=q(3);
+  if(d>0){x=500;y=380;var v=22;T(490,345,"Au carré","hd",F(d,0,.2));
+    for(var k=0;k<16;k++){var f=F(d,.1+k*.035,.16+k*.035);if(f>0)R(x+(k%4)*v,y+Math.floor(k/4)*v,v,v,"fc",f,"fill-opacity:.4")}
+    grille(x,y,4,4,v,F(d,0,.2));R(x,y,4*v,4*v,"pl sk",F(d,0,.2));
+    TS(625,420,[["c"],["2",null,{dy:"-14","font-size":"20"}],[" = c × c",null,{dy:"14"}]],"eq",F(d,.1,.3));
+    TS(625,480,[["4"],["2",null,{dy:"-14","font-size":"20"}],[" = 16 cm²",null,{dy:"14"}]],"eq r",F(d,.75,.95))}}}
+];
+
+
+/* Le déroulé : chaque partie est une suite de gestes ; le temps dit où l'on en est. */
+var START=[],total=0;
+STEPS.forEach(function(s){START.push(total);s.dur=s.acts.reduce(function(a,b){return a+b[0]},0);total+=s.dur});
+function locate(t){t=clamp(t,0,total);var i=STEPS.length-1;while(i>0&&START[i]>t)i--;var s=STEPS[i],l=t-START[i],a=0;
+  while(a<s.acts.length-1&&l>=s.acts[a][0]){l-=s.acts[a][0];a++}return {i:i,a:a,p:clamp(l/s.acts[a][0],0,1)}}
+var shown=-1,shownAct=-1;
+function render(t){var w=locate(t),s=STEPS[w.i];
+  while(G.firstChild)G.removeChild(G.firstChild);
+  s.draw(function(k){return k<w.a?1:k>w.a?0:w.p});
+  if(w.i!==shown){shown=w.i;shownAct=-1;$("badge").textContent=s.badge;$("title").textContent=s.title;$("text").textContent=s.text;
+    [].forEach.call($("chips").children,function(c,j){c.classList.toggle("on",j===w.i);c.setAttribute("aria-current",j===w.i?"step":"false")})}
+  if(w.a!==shownAct){shownAct=w.a;$("gesture").textContent=s.acts[w.a][1]}
+  $("seek").value=Math.round(1000*t/total)}
+
+STEPS.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.className="chip";
+  b.innerHTML="<b>"+(i+1)+"</b><span></span>";b.lastChild.textContent=s.chip;
+  b.onclick=function(){time=START[i];setPlaying(true)};$("chips").appendChild(b)});
+
+var time=0,last=0,playing=true,speed=1;
+function setPlaying(v){playing=v;$("play").textContent=v?"Pause":"Lecture"}
+$("play").onclick=function(){if(!playing&&time>=total)time=0;setPlaying(!playing)};
+$("restart").onclick=function(){time=0;setPlaying(true)};
+$("seek").oninput=function(){time=this.value/1000*total;render(time)};
+$("speed").onchange=function(){speed=parseFloat(this.value)};
+function frame(ts){if(playing){time+=(ts-last)*speed;if(time>=total){time=total;setPlaying(false)}}last=ts;render(time);requestAnimationFrame(frame)}
+requestAnimationFrame(function(ts){last=ts;frame(ts)});
+})();
+</script>
+</body>
+</html>

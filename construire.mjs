@@ -24,7 +24,7 @@ import { fileURLToPath } from 'node:url';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const SORTIE = resolve(ICI, 'docs');
-const VERSION = '2026-11-27c';
+const VERSION = '2026-11-29a';
 
 const TUILES = [
 	{
@@ -78,13 +78,22 @@ const TUILES = [
 		rubriques: [
 			{
 				// (27.11 : animation écrite d'après le document « GM_Notions_Initiales » de l'enseignant.)
-				titre: 'Les notions initiales',
+				titre: 'Notions initiales',
 				animations: [{ source: 'GM_Notions_Initiales.html', fichier: 'notions-initiales.html' }]
 			},
 			{
-				// (27.11 : écrite par Claude, validée par l'enseignant.)
-				titre: 'Le triangle',
-				animations: [{ source: 'GM_Triangle.html', fichier: 'triangle.html' }]
+				// (27–29.11 : écrites par Claude, validées par l'enseignant ; toutes sur le modèle du triangle.)
+				titre: 'Calcul d’aire et de périmètre',
+				animations: [
+					{ source: 'GM_Carre.html', fichier: 'carre.html' },
+					{ source: 'GM_Rectangle.html', fichier: 'rectangle.html' },
+					{ source: 'GM_Triangle.html', fichier: 'triangle.html' },
+					{ source: 'GM_Parallelogramme.html', fichier: 'parallelogramme.html' },
+					{ source: 'GM_Trapeze.html', fichier: 'trapeze.html' },
+					{ source: 'GM_Losange.html', fichier: 'losange.html' },
+					{ source: 'GM_Cerf_Volant.html', fichier: 'cerf-volant.html' },
+					{ source: 'GM_Fer_De_Lance.html', fichier: 'fer-de-lance.html' }
+				]
 			}
 		]
 	}

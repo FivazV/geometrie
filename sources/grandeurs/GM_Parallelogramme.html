@@ -1,0 +1,392 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html{color-scheme:light}body{margin:0}</style>
+<title>Parallélogramme – aire et périmètre</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&family=Newsreader:ital,wght@1,500&display=swap">
+<style>
+/* Grandeurs et mesures — le parallélogramme (29.11.2026). Même mise en page que le triangle : papier quadrillé (1 carreau = 1 cm), dh en bleu, dv en vert, les morceaux qu'on déplace en orange. */
+:root{
+  --desk:#dde4ea; --paper:#fdfdfb; --grid:#d5e0ec;
+  --ink:#1d2733; --muted:#566272; --line:#c3ceda;
+  --accent:#e0452b; --circle:#17825f; --construct:#2563a8; --orange:#d97706; --violet:#7c4dde;
+  --card:#f3f6f9; --chip:#e6ecf2; --chip-on:#1d2733; --chip-on-fg:#ffffff;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --f-math:"Newsreader","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#12171c; --paper:#232b33; --grid:#2d3843;
+  --ink:#e8edf2; --muted:#9aa8b6; --line:#35414d;
+  --accent:#ff6b4f; --circle:#4fd1a1; --construct:#6fb0f0; --orange:#f0a03c; --violet:#a98bf5;
+  --card:#1a2027; --chip:#252e37; --chip-on:#e8edf2; --chip-on-fg:#12171c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#12171c; --paper:#232b33; --grid:#2d3843;
+  --ink:#e8edf2; --muted:#9aa8b6; --line:#35414d;
+  --accent:#ff6b4f; --circle:#4fd1a1; --construct:#6fb0f0; --orange:#f0a03c; --violet:#a98bf5;
+  --card:#1a2027; --chip:#252e37; --chip-on:#e8edf2; --chip-on-fg:#12171c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--desk);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin-inline:auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.1;margin:0;text-wrap:balance}
+.sub{margin:4px 0 0;color:var(--muted);max-width:60ch}
+.stage{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper);box-shadow:0 10px 30px rgba(10,20,30,.14)}
+.stage svg{display:block;width:100%;height:auto}
+.panel{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel>.card:first-child{min-height:280px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.badge{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card h2{font-family:var(--f-display);font-size:1.3rem;line-height:1.2;margin:4px 0 6px;text-wrap:balance}
+.card p{margin:0 0 8px}
+.gesture{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-weight:500}
+.gesture::before{content:"";flex:none;width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--accent)}
+.ctrl{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{font:inherit;color:var(--ink)}
+.btn{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600}
+.btn.main{background:var(--chip-on);color:var(--chip-on-fg);border-color:var(--chip-on);min-width:7.5rem}
+.btn:focus-visible,.chip:focus-visible,select:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--construct);outline-offset:2px}
+.chips{display:flex;flex-direction:column;gap:6px}
+.chip{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--chip);border-radius:10px;padding:8px 12px;cursor:pointer;min-width:0}
+.chip b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-size:.8rem}
+.chip.on{background:var(--chip-on);color:var(--chip-on-fg);border-color:var(--chip-on)}
+.chip.on b{background:var(--accent);border-color:var(--accent);color:#fff}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.speed{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.9rem}
+select{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+@media (max-width:720px){.panel{grid-template-columns:minmax(0,1fr)}}
+/* La scène */
+.pl,.x,.th{fill:none;stroke-linecap:round;stroke-linejoin:round}.pl{stroke-width:3.4}.x{stroke-width:2.4}.th{stroke-width:1.2}
+.sk{stroke:var(--ink)}.sm{stroke:var(--muted)}.sa{stroke:var(--accent)}.sc{stroke:var(--construct)}.sg{stroke:var(--circle)}.so{stroke:var(--orange)}.ds{stroke-dasharray:8 7}
+.fc{fill:var(--construct);fill-opacity:.16;stroke:none}.fo{fill:var(--orange);fill-opacity:.32;stroke:none}.fg{fill:var(--circle);fill-opacity:.14;stroke:none}.fa{fill:var(--accent);fill-opacity:.22}
+.dot{fill:var(--accent)}
+.lbl{font-family:var(--f-math);font-style:italic;font-weight:500;font-size:28px;fill:var(--ink)}
+.eq{font-family:var(--f-math);font-size:31px;fill:var(--ink)}.eq.r{fill:var(--accent);font-weight:600}
+.hd{font-family:var(--f-display);font-size:27px;font-weight:700;fill:var(--ink)}
+.note{font-family:var(--f-body);font-size:23px;fill:var(--muted)}
+.big{font-family:var(--f-math);font-size:42px;fill:var(--ink)}
+.tag{font-family:var(--f-display);font-size:32px;font-weight:700}
+#g text{white-space:pre}
+.ta{fill:var(--accent)}.tc{fill:var(--construct)}.tg{fill:var(--circle)}.to{fill:var(--orange)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>Parallélogramme – aire et périmètre</h1>
+    <p class="sub">Le tour du parallélogramme, puis son aire : des rangées de même longueur, un triangle qu’on fait glisser, et le lien avec le triangle. Tu peux mettre en pause, avancer à la main ou choisir une partie.</p>
+  </header>
+
+  <div class="stage">
+  <svg id="scene" viewBox="0 0 900 600" role="img" aria-label="Animation : périmètre et aire du parallélogramme, démontrée à partir du rectangle.">
+    <defs>
+      <pattern id="g1" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" style="stroke:var(--grid)" stroke-width="1"/></pattern>
+    </defs>
+    <rect width="900" height="600" style="fill:var(--paper)"/>
+    <rect width="900" height="600" fill="url(#g1)"/>
+    <g id="g"></g>
+  </svg>
+  </div>
+
+  <div class="panel">
+    <section class="card" aria-live="polite">
+      <div class="badge" id="badge"></div>
+      <h2 id="title"></h2>
+      <p id="text"></p>
+      <div class="gesture" id="gesture"></div>
+    </section>
+
+    <section class="card ctrl" aria-label="Commandes">
+      <div class="row">
+        <button class="btn main" id="play" type="button">Pause</button>
+        <button class="btn" id="restart" type="button">Recommencer</button>
+      </div>
+      <label class="speed" for="seek">Avancer à la main
+        <input id="seek" type="range" min="0" max="1000" value="0" step="1">
+      </label>
+      <div class="chips" id="chips"></div>
+      <div class="speed"><label for="speed">Vitesse</label>
+        <select id="speed"><option value="0.6">Lente</option><option value="1" selected>Normale</option><option value="1.5">Rapide</option></select>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var NS="http://www.w3.org/2000/svg",G=$("g");
+function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+function ease(f){return f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2}
+function F(p,a,b){return clamp((p-a)/(b-a),0,1)}
+function el(tag,at,txt,parent){var e=document.createElementNS(NS,tag);for(var k in at)if(at[k]!=null)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;(parent||G).appendChild(e);return e}
+function T(x,y,txt,cls,op,anc,style){return el("text",{x:x,y:y,"class":cls,"text-anchor":anc||"start",opacity:op,style:style},txt)}
+/* Un texte en morceaux : [texte, classe, attributs]. */
+function TS(x,y,parts,cls,op,anc){var e=T(x,y,null,cls,op,anc);parts.forEach(function(p){var a=p[2]||{};a["class"]=p[1]||null;el("tspan",a,p[0],e)});return e}
+/* Une expression avec de vraies fractions (barre horizontale) : chaque morceau est soit une suite de [texte, classe],
+   soit {n: numérateur, d: dénominateur}. y est la ligne d'écriture ; la barre passe à mi-hauteur des chiffres. */
+function FR(x,y,items,cls,op,anc){if(op<=0)return;var g=el("g",{opacity:op}),cx=0,fs=0;
+  function fill(t,parts){parts.forEach(function(p){var a={};for(var k in (p[2]||{}))a[k]=p[2][k];a["class"]=p[1]||null;el("tspan",a,p[0],t)})}
+  items.forEach(function(it){
+    if(Array.isArray(it)){var t=el("text",{x:cx,y:0,"class":cls},null,g);fill(t,it);fs=fs||parseFloat(getComputedStyle(t).fontSize);cx+=t.getComputedTextLength()}
+    else{var n=el("text",{y:0,"class":cls,"text-anchor":"middle"},null,g),d=el("text",{y:0,"class":cls,"text-anchor":"middle"},null,g);fill(n,it.n);fill(d,it.d);
+      fs=fs||parseFloat(getComputedStyle(n).fontSize);var w=Math.max(n.getComputedTextLength(),d.getComputedTextLength())+fs*.35,m=cx+w/2,ax=-fs*.3;
+      n.setAttribute("x",m);n.setAttribute("y",ax-fs*.2);d.setAttribute("x",m);d.setAttribute("y",ax+fs*.9);
+      el("path",{d:"M"+(cx+fs*.1)+" "+ax+"H"+(cx+w-fs*.1),style:"fill:none;stroke-linecap:round;stroke:"+getComputedStyle(n).fill+";stroke-width:"+Math.max(1.6,fs*.06)},null,g);cx+=w}});
+  g.setAttribute("transform","translate("+(anc==="middle"?x-cx/2:anc==="end"?x-cx:x)+" "+y+")");return g}
+function H2(num){return {n:num,d:[["2"]]}} // « … divisé par 2 », en fraction
+function L(x1,y1,x2,y2,cls,op){return el("path",{d:"M"+x1+" "+y1+"L"+x2+" "+y2,"class":cls,opacity:op})}
+function R(x,y,w,h,cls,op,style){return el("rect",{x:x,y:y,width:w,height:h,"class":cls,opacity:op,style:style})}
+function poly(pts,cls,op){return el("path",{d:"M"+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1)}).join("L")+"Z","class":cls,opacity:op})}
+/* Tourner des points autour d'un centre (en degrés) : les demi-tours qui montrent que deux morceaux sont pareils. */
+function rot(pts,c,deg){var a=deg*Math.PI/180,co=Math.cos(a),si=Math.sin(a);
+  return pts.map(function(p){var dx=p[0]-c[0],dy=p[1]-c[1];return [c[0]+dx*co-dy*si,c[1]+dx*si+dy*co]})}
+function move(pts,dx,dy){return pts.map(function(p){return [p[0]+dx,p[1]+dy]})}
+function head(x,y,dx,dy,cls){var n=Math.hypot(dx,dy),ux=dx/n,uy=dy/n,s=13;
+  return el("path",{d:"M"+(x-ux*s-uy*s*.55)+" "+(y-uy*s+ux*s*.55)+"L"+x+" "+y+"L"+(x-ux*s+uy*s*.55)+" "+(y-uy*s-ux*s*.55),"class":cls})}
+function arrow(x1,y1,x2,y2,p,cls){if(p<=0)return;var x=x1+(x2-x1)*p,y=y1+(y2-y1)*p;L(x1,y1,x,y,cls);head(x1,y1,x1-x2,y1-y2,cls);head(x,y,x2-x1,y2-y1,cls)}
+/* Le petit carré de l'angle droit, au pied de la hauteur (sx : côté où on le dessine, +1 droite, -1 gauche). */
+function droit(x,y,sx,op,s){s=s||18;el("path",{d:"M"+(x+sx*s)+" "+y+"L"+(x+sx*s)+" "+(y-s)+"L"+x+" "+(y-s),"class":"x sk",opacity:op})}
+/* Un tracé qui se dessine le long de plusieurs points, avec le point rouge au bout. */
+function trace(pts,p,cls,dot){var tot=0,i,seg=[];for(i=0;i<pts.length-1;i++){var l=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);seg.push(l);tot+=l}
+  var left=tot*p,d="M"+pts[0][0]+" "+pts[0][1],tip=pts[0];
+  for(i=0;i<seg.length&&left>0;i++){var f=Math.min(1,left/seg[i]);tip=[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f];d+="L"+tip[0]+" "+tip[1];left-=seg[i]}
+  el("path",{d:d,"class":cls});if(dot&&p>0&&p<1)el("circle",{cx:tip[0],cy:tip[1],r:7,"class":"dot"})}
+
+/* Le parallélogramme : base 6 cm, hauteur 4 cm, décalé de 3 cm (côté oblique 5 cm). 1 carreau = 1 cm = 50. */
+var U=50;
+function grille(x,y,n,m,u,op){for(var i=1;i<n;i++)L(x+i*u,y,x+i*u,y+m*u,"th sm",op);for(i=1;i<m;i++)L(x,y+i*u,x+n*u,y+i*u,"th sm",op)}
+/* Une cote horizontale (flèche bleue) avec son étiquette dessous. */
+function hcote(x1,x2,y,p,parts){if(p<=0)return;L(x1,y-14,x1,y+14,"th sm",p);L(x2,y-14,x2,y+14,"th sm",p);
+  arrow(x1,y,x2,y,ease(p),"x sc");TS((x1+x2)/2,y+40,parts,"lbl",F(p,.6,1),"middle")}
+/* Une cote verticale (flèche verte), l'étiquette à gauche. */
+function vcote(x,y1,y2,p,mot,val){if(p<=0)return;L(x-14,y1,x+14,y1,"th sm",p);L(x-14,y2,x+14,y2,"th sm",p);
+  arrow(x,y1,x,y2,ease(p),"x sg");var m=(y1+y2)/2;T(x-14,m-4,mot,"lbl tg",F(p,.6,1),"end");T(x-14,m+28,val,"lbl",F(p,.6,1),"end")}
+/* Une rangée : la flèche bleue d'un bord à l'autre, sa mesure au-dessus. */
+function rangee(x1,x2,y,p,txt,rouge){if(p<=0)return;arrow(x1+5,y,x2-5,y,ease(p),rouge?"x sa":"x sc");
+  T((x1+x2)/2,y-9,txt,"note",F(p,.5,1),"middle",rouge?"fill:var(--accent);font-weight:600":"fill:var(--construct)")}
+function bande(xl,w,y,op){poly([[xl(y+25),y+25],[xl(y+25)+w,y+25],[xl(y-25)+w,y-25],[xl(y-25),y-25]],"fc",op)}
+
+var A=[120,450],B=[420,450],C=[570,250],D=[270,250],HP=[270,450],PAR=[A,B,C,D],MIL=[345,350];
+function xl(y){return 120+(450-y)*.75}
+var RG=[425,375,325,275]; // le milieu de chaque rangée de 1 cm
+
+var STEPS=[
+{chip:"Le périmètre",badge:"Périmètre",title:"Le périmètre du parallélogramme : on fait le tour",
+ text:"Le périmètre, c’est la longueur du tour : on additionne les quatre côtés. Dans un parallélogramme, les côtés opposés ont la même longueur : on peut additionner deux côtés voisins, puis doubler. C’est une distance : on l’exprime en mm, cm, dm, m, dam, hm ou km.",
+ acts:[[2800,"Voici un parallélogramme. Son périmètre, c’est la longueur de son tour."],
+       [2200,"On part d’un sommet et on suit le bord : 6 cm."],
+       [2000,"On tourne : 5 cm."],
+       [2000,"Encore 6 cm."],
+       [2200,"Et 5 cm pour revenir au départ."],
+       [3400,"On additionne : 6 + 5 + 6 + 5 = 22. Le périmètre vaut 22 cm."],
+       [4200,"Plus court : les côtés opposés sont égaux. On additionne deux côtés voisins et on double : 2 × (6 + 5) = 22 cm."]],
+ draw:function(q){
+  var EX=610,o=q(0);
+  poly(PAR,"x sm ds",F(o,0,.4));
+  T(EX,110,"Périmètre","hd",F(o,.3,.7));T(EX,150,"On mesure une distance.","note",F(o,.5,1));
+  var S=[[A,B,[270,492],"6 cm","middle"],[B,C,[510,358],"5 cm","start"],[C,D,[420,232],"6 cm","middle"],[D,A,[180,358],"5 cm","end"]],n=0;
+  S.forEach(function(s,k){var v=q(k+1);if(v<=0)return;trace([s[0],s[1]],ease(Math.min(1,v/.75)),"pl sa",true);
+    T(s[2][0],s[2][1],s[3],"lbl ta",F(v,.7,1),s[4]);if(v>=.75)n=k+1});
+  if(n)T(EX,240,"P = "+[6,5,6,5].slice(0,n).join(" + "),"eq");
+  T(EX,300,"P = 22 cm","eq r",F(q(5),0,.4));
+  var g=q(6);T(EX,385,"Plus court :","note",F(g,0,.4));T(EX,435,"P = 2 × (6 + 5)","eq",F(g,.2,.6));T(EX,490,"= 2 × 11 = 22 cm","eq r",F(g,.5,.9))}},
+
+{chip:"Des rangées décalées",badge:"Aire : dh × dv",title:"Des rangées décalées, mais toutes de la même longueur",
+ text:"On regarde le parallélogramme rangée par rangée. Chaque rangée horizontale est décalée par rapport à celle du dessous, mais elle mesure toujours 6 cm : c’est la distance horizontale dh. On empile 4 rangées sur la distance verticale dv = 4 cm : A = dh × dv = 6 × 4 = 24 cm².",
+ acts:[[3200,"Voici un parallélogramme. Ses côtés opposés sont parallèles."],
+       [3400,"On mesure une rangée horizontale : 6 cm. C’est la distance horizontale dh."],
+       [4400,"Et les autres rangées ? Elles sont décalées, mais elles mesurent toutes 6 cm."],
+       [4200,"On empile les rangées sur la distance verticale dv = 4 cm : il y en a 4."],
+       [3800,"4 rangées de 6 cm² : dh × dv = 6 × 4 = 24 cm²."]],
+ draw:function(q){
+  var EX=610,o=q(0),r1=q(1),r2=q(2),s=q(3),f=q(4);
+  poly(PAR,"fc",F(o,0,.4));
+  [400,350,300].forEach(function(y){L(xl(y),y,xl(y)+300,y,"th sm",F(r1,0,.5))});
+  if(s>0)RG.forEach(function(y,k){var on=F(s,.1+k*.18,.3+k*.18);if(on<=0)return;bande(xl,300,y,on*.9);
+    T(xl(y)+330,y+10,String(k+1),"lbl tg",on)});
+  poly(PAR,"pl sk",F(o,0,.4));
+  RG.forEach(function(y,k){var p=k===0?r1:F(r2,(k-1)/3,k/3);rangee(xl(y),xl(y)+300,y,p,"6 cm")});
+  vcote(75,450,250,F(s,0,.4),"dv","4 cm");
+  T(EX,110,"Des rangées","hd",F(o,.2,.6));
+  TS(EX,175,[["dh","tc"],[" = 6 cm"]],"eq",F(r1,.5,1));
+  TS(EX,230,[["dv","tg"],[" = 4 cm"]],"eq",F(s,.3,.7));
+  T(EX,290,"4 rangées de 6 cm²","note",F(s,.7,1));
+  TS(EX,370,[["A = "],["dh","tc"],[" × "],["dv","tg"]],"eq",F(f,0,.4));
+  T(EX,425,"= 6 × 4 = 24 cm²","eq r",F(f,.3,.7))}},
+
+{chip:"Couper et glisser",badge:"Aire : dh × dv",title:"On coupe, on fait glisser : un rectangle",
+ text:"On trace la hauteur : elle coupe un triangle à gauche. On fait glisser ce triangle de l’autre côté : il s’emboîte exactement. Le parallélogramme est devenu un rectangle de 6 cm sur 4 cm, avec la même aire : dh × dv = 6 × 4 = 24 cm².",
+ acts:[[2800,"On reprend le parallélogramme."],
+       [3400,"On trace la hauteur : elle tombe à angle droit sur la base. Elle coupe un triangle à gauche."],
+       [4400,"On fait glisser le triangle orange vers la droite : il s’emboîte exactement."],
+       [4000,"On obtient un rectangle : dh × dv = 6 × 4 = 24 cm². C’est aussi l’aire du parallélogramme."]],
+ draw:function(q){
+  var EX=610,o=q(0),h=q(1),s=q(2),f=q(3);
+  var body=[HP,B,C,D],tri=[A,HP,D],mt=move(tri,300*ease(s),0),c=F(h,.4,.8);
+  poly(body,"fc",F(o,0,.4));
+  if(s>0)poly(tri,"x so ds",.7*(1-F(f,0,.5)));
+  poly(mt,"fc",F(o,0,.4)*(1-c));poly(mt,"fo",c);poly(mt,"x so",c*(1-F(f,0,.5)));
+  if(s<=0)poly(PAR,"pl sk",F(o,0,.4));
+  else if(f<=0)poly(body,"pl sk",1);
+  R(270,250,300,200,"pl sk",F(f,0,.4));
+  L(D[0],D[1],HP[0],HP[1],f>0?"pl sg":"x sg ds",F(h,0,.5));droit(270,450,1,F(h,.3,.7));
+  hcote(270,570,495,f,[["dh","tc"],[" = 6 cm"]]);
+  T(256,346,"dv","lbl tg",F(f,.3,.7),"end");T(256,378,"4 cm","lbl",F(f,.3,.7),"end");
+  T(EX,110,"Couper et glisser","hd",F(o,.2,.6));
+  TS(EX,200,[["A = "],["dh","tc"],[" × "],["dv","tg"]],"eq",F(f,.2,.6));
+  T(EX,255,"= 6 × 4 = 24 cm²","eq r",F(f,.5,.9));
+  T(EX,330,"Même aire que","note",F(f,.7,1));T(EX,362,"le parallélogramme.","note",F(f,.7,1))}},
+
+{chip:"Base et hauteur",badge:"Les bons noms",title:"dh devient la base, dv devient la hauteur",
+ text:"Pour le parallélogramme, la distance horizontale s’appelle la base (b) et la distance verticale s’appelle la hauteur (h). La hauteur fait toujours un angle droit avec la base. La formule devient : base × hauteur.",
+ acts:[[3000,"Le parallélogramme, avec sa distance horizontale et sa distance verticale."],
+       [3000,"La distance horizontale, c’est la base."],
+       [3400,"La distance verticale, c’est la hauteur. Elle fait un angle droit avec la base."],
+       [3400,"On remplace les noms dans la formule : base × hauteur."],
+       [3200,"En abrégé : b × h."]],
+ draw:function(q){
+  var EX=610,o=q(0),b=q(1),h=q(2);
+  poly(PAR,"fc",F(o,0,.4));poly(PAR,"pl sk",F(o,0,.4));
+  hcote(120,420,495,F(o,0,.6),b>0?[["base","tc"],[" = 6 cm"]]:[["dh","tc"],[" = 6 cm"]]);
+  if(b>0)L(A[0],A[1],B[0],B[1],"pl sc",F(b,0,.4));
+  L(D[0],D[1],HP[0],HP[1],h>0?"pl sg":"x sg ds",F(o,.2,.6));
+  if(h>0)droit(270,450,1,F(h,.3,.7),22);
+  T(284,345,h>0?"hauteur":"dv","lbl tg",F(o,.4,.8));T(284,377,"4 cm","lbl",F(o,.4,.8));
+  TS(EX,170,[["A = "],["dh","tc"],[" × "],["dv","tg"]],"eq",F(o,.3,.7));
+  TS(EX,250,[["A = "],["base","tc"],[" × "],["hauteur","tg"]],"eq",F(q(3),0,.4));
+  TS(EX,330,[["A = "],["b","tc"],[" × "],["h","tg"]],"eq r",F(q(4),0,.4))}},
+
+{chip:"Très penché",badge:"Tous les parallélogrammes",title:"Même très penché, la formule marche",
+ text:"Ce parallélogramme est très penché : sa hauteur tombe en dehors de la base, il faut prolonger la base pour la tracer. Ses rangées sont très décalées, mais elles mesurent toutes 3 cm. 4 rangées de 3 cm² : A = b × h = 3 × 4 = 12 cm².",
+ acts:[[3800,"Un parallélogramme très penché : la hauteur tombe en dehors de la base. On prolonge la base pour la tracer."],
+       [4400,"Les rangées sont très décalées, mais elles mesurent toutes 3 cm."],
+       [4000,"4 rangées de 3 cm² : A = b × h = 3 × 4 = 12 cm². La formule marche toujours."]],
+ draw:function(q){
+  var EX=600,o=q(0),r=q(1),f=q(2),A2=[100,450],B2=[250,450],D2=[350,250],C2=[500,250],P2=[A2,B2,C2,D2];
+  function xl2(y){return 100+(450-y)*1.25}
+  poly(P2,"fc",F(o,0,.4));
+  [400,350,300].forEach(function(y){L(xl2(y),y,xl2(y)+150,y,"th sm",F(r,0,.4))});
+  poly(P2,"pl sk",F(o,0,.4));
+  L(250,450,350,450,"x sm ds",F(o,.2,.5));L(350,250,350,450,"x sg ds",F(o,.3,.7));droit(350,450,-1,F(o,.5,.9));
+  T(175,492,"b = 3 cm","lbl tc",F(o,.4,.8),"middle");T(364,412,"h = 4 cm","lbl tg",F(o,.5,.9));
+  RG.forEach(function(y,k){rangee(xl2(y),xl2(y)+150,y,F(r,k/4,(k+1)/4),"3 cm")});
+  T(EX,110,"Très penché","hd",F(o,.2,.6));
+  TS(EX,175,[["b","tc"],[" = 3 cm"]],"eq",F(o,.5,.9));TS(EX,225,[["h","tg"],[" = 4 cm"]],"eq",F(o,.6,1));
+  T(EX,290,"4 rangées de 3 cm²","note",F(r,.8,1));
+  TS(EX,365,[["A = "],["b","tc"],[" × "],["h","tg"]],"eq",F(f,0,.4));
+  T(EX,420,"= 3 × 4 = 12 cm²","eq r",F(f,.3,.7))}},
+
+{chip:"Et le triangle ?",badge:"Lien avec le triangle",title:"Deux triangles identiques dans le parallélogramme",
+ text:"On coupe le parallélogramme par une diagonale : deux triangles. En tournant l’un, il recouvre exactement l’autre. Chaque triangle est donc la moitié du parallélogramme : son aire, c’est b × h divisé par 2. C’est la formule du triangle !",
+ acts:[[3400,"On coupe le parallélogramme par une diagonale : deux triangles."],
+       [4400,"On fait tourner le triangle orange : il recouvre exactement le triangle bleu."],
+       [4200,"Un triangle, c’est donc la moitié du parallélogramme : b × h, divisé par 2."]],
+ draw:function(q){
+  var EX=610,o=q(0),r=q(1),m=q(2);
+  var lo=[A,B,D],hi=[B,C,D],up=r>0?rot(hi,MIL,180*ease(r)):hi;
+  poly(lo,"fc",F(o,0,.4));
+  if(r>0)poly(hi,"x so ds",.8);
+  poly(up,"fo",F(o,0,.4));poly(up,"x so",F(o,0,.4));poly(lo,"x sc",F(o,0,.4));
+  if(r<=0)poly(PAR,"pl sk",F(o,0,.4));
+  trace([D,B],ease(F(o,.2,.8)),"pl sa",false);
+  T(270,492,"b = 6 cm","lbl tc",F(o,.4,.8),"middle");
+  L(D[0],D[1],HP[0],HP[1],"x sg ds",F(o,.4,.8));droit(270,450,1,F(o,.5,.9));T(296,438,"h = 4 cm","lbl tg",F(o,.5,.9));
+  T(EX,110,"Et le triangle ?","hd",F(o,.2,.6));
+  T(EX,170,"le parallélogramme :","note",F(o,.4,.8));
+  TS(EX,215,[["A = "],["b","tc"],[" × "],["h","tg"]],"eq",F(o,.5,.9));
+  T(EX,300,"un triangle : la moitié","note",F(m,0,.4));
+  FR(EX,385,[[["A = "]],H2([["b","tc"],[" × "],["h","tg"]])],"eq r",F(m,.2,.6))}},
+
+{chip:"Les 5 éléments du calcul",badge:"Formules et calculs",title:"L’aire du parallélogramme en 5 éléments",
+ text:"Comme pour chaque calcul : ce que l’on cherche, la formule, le calcul, la réponse et l’unité de mesure.",
+ acts:[[3000,"Exemple : un parallélogramme de base 6 cm et de hauteur 4 cm."],
+       [3200,"1 · Ce que je cherche : l’aire du parallélogramme."],
+       [3200,"2 · La formule : base × hauteur."],
+       [3200,"3 · Le calcul : on remplace b par 6 et h par 4."],
+       [3000,"4 · La réponse : 24."],
+       [3200,"5 · L’unité de mesure : des cm², car c’est une aire."],
+       [3600,"Les 5 éléments, toujours dans cet ordre."]],
+ draw:function(q){
+  var o=q(0),a=F(o,0,.5),Ap=[300,215],Bp=[540,215],Cp=[660,55],Dp=[420,55],Hp=[420,215];
+  if(a>0){poly([Ap,Bp,Cp,Dp],"fc",a);poly([Ap,Bp,Cp,Dp],"pl sk",a);L(Dp[0],Dp[1],Hp[0],Hp[1],"x sg ds",a);droit(Hp[0],Hp[1],1,a,14);
+    T(420,250,"b = 6 cm","lbl tc",F(o,.4,.9),"middle");T(432,150,"h = 4 cm","lbl tg",F(o,.4,.9))}
+  var COL=["--accent","--construct","--circle","--orange","--violet"],
+      NOM=["1 · Ce que je cherche","2 · Formule","3 · Calcul","4 · Réponse","5 · Unité"],
+      P=[{t:[["A"],["parallélogramme",null,{dy:"10","font-size":"22"}]],cx:122,w:214,i:1},{t:[["="]],cx:254,i:2},{t:[["b × h"]],cx:350,w:140,i:2},
+         {t:[["="]],cx:446,i:3},{t:[["6 × 4"]],cx:542,w:140,i:3},{t:[["="]],cx:638,i:4},{t:[["24"]],cx:700,w:76,i:4},{t:[["cm²"]],cx:810,w:94,i:5}],
+      YF=380;
+  P.forEach(function(p){var v=q(p.i),op=F(v,0,.35);if(op<=0)return;var col="var("+COL[p.i-1]+")";
+    if(p.w){R(p.cx-p.w/2,YF-58,p.w,86,null,op,"fill:"+col+";fill-opacity:.14;stroke:"+col+";stroke-width:2").setAttribute("rx","12");
+      var ly=p.i%2?482:552;L(p.cx,YF+28,p.cx,ly-32,null,op).setAttribute("style","stroke:"+col+";stroke-width:2");
+      var tg=T(p.cx,ly,NOM[p.i-1],"tag",F(v,.3,.7),"middle","fill:"+col),tw=tg.getComputedTextLength()/2;tg.setAttribute("x",clamp(p.cx,16+tw,884-tw))}
+    TS(p.cx,YF,p.t,"big",op,"middle")})}},
+
+{chip:"À retenir",badge:"Récapitulatif",title:"À retenir",
+ text:"Le périmètre du parallélogramme : on additionne ses quatre côtés. Son aire : des rangées de même longueur empilées, ou un triangle qu’on fait glisser pour obtenir un rectangle. A = b × h. Et un triangle, c’est la moitié : b × h divisé par 2.",
+ acts:[[3600,"Le périmètre : on fait le tour, on additionne les quatre côtés."],
+       [3800,"Des rangées décalées, mais toutes de la même longueur : dh × dv."],
+       [4000,"On coupe, on fait glisser : un rectangle b × h."],
+       [4200,"La diagonale coupe le parallélogramme en deux triangles identiques : b × h divisé par 2."]],
+ draw:function(q){
+  L(450,30,450,570,"th sm",.35);L(30,300,870,300,"th sm",.35);
+  var u=24;
+  function P4(x,y){return [[x,y],[x+6*u,y],[x+9*u,y-4*u],[x+3*u,y-4*u]]}
+  // 1. Le périmètre
+  var a=q(0);
+  if(a>0){var p1=P4(50,235);T(40,55,"Périmètre","hd",F(a,0,.2));poly(p1,"x sm ds",F(a,0,.2));
+    trace(p1.concat([p1[0]]),ease(F(a,.1,.75)),"pl sa",true);T(285,190,"P = 22 cm","eq r",F(a,.8,1))}
+  // 2. Des rangées
+  var b=q(1);
+  if(b>0){var p2=P4(490,250);T(490,55,"Des rangées","hd",F(b,0,.2));poly(p2,"fc",F(b,0,.2));poly(p2,"pl sk",F(b,0,.2));
+    [0,1,2,3].forEach(function(k){var y=250-u/2-k*u,x=490+(250-y)*.75;var p=F(b,.15+k*.15,.3+k*.15);if(p>0){arrow(x+4,y,x+6*u-4,y,ease(p),"x sc")}});
+    TS(810,210,[["dh","tc"],[" × "],["dv","tg"]],"eq r",F(b,.8,1),"middle")}
+  // 3. Couper et glisser
+  var c=q(2);
+  if(c>0){var x=50,y=540,s=ease(F(c,.3,.75));T(40,345,"Couper, glisser","hd",F(c,0,.2));
+    var bd=[[x+3*u,y],[x+6*u,y],[x+9*u,y-4*u],[x+3*u,y-4*u]],tr=move([[x,y],[x+3*u,y],[x+3*u,y-4*u]],6*u*s,0);
+    poly(bd,"fc",F(c,0,.2));poly(tr,"fo",F(c,.1,.3));poly(tr,"x so",F(c,.1,.3));poly(bd,"x sk",F(c,0,.2));
+    L(x+3*u,y,x+3*u,y-4*u,"x sg ds",F(c,0,.2));
+    TS(335,505,[["b","tc"],[" × "],["h","tg"]],"eq r",F(c,.8,1),"middle")}
+  // 4. Le triangle : la moitié
+  var d=q(3);
+  if(d>0){var p4=P4(490,540),cen=[490+4.5*u,540-2*u];T(490,345,"Le triangle","hd",F(d,0,.2));
+    var lo=[p4[0],p4[1],p4[3]],hi=[p4[1],p4[2],p4[3]],up=rot(hi,cen,180*ease(F(d,.3,.75)));
+    poly(p4,"x sm ds",F(d,0,.2));poly(lo,"fc",F(d,0,.2));poly(up,"fo",F(d,.1,.3));poly(up,"x so",F(d,.1,.3));poly(lo,"x sc",F(d,0,.2));
+    FR(810,505,[H2([["b","tc"],[" × "],["h","tg"]])],"eq r",F(d,.8,1),"middle")}}}
+];
+
+/* Le déroulé : chaque partie est une suite de gestes ; le temps dit où l'on en est. */
+var START=[],total=0;
+STEPS.forEach(function(s){START.push(total);s.dur=s.acts.reduce(function(a,b){return a+b[0]},0);total+=s.dur});
+function locate(t){t=clamp(t,0,total);var i=STEPS.length-1;while(i>0&&START[i]>t)i--;var s=STEPS[i],l=t-START[i],a=0;
+  while(a<s.acts.length-1&&l>=s.acts[a][0]){l-=s.acts[a][0];a++}return {i:i,a:a,p:clamp(l/s.acts[a][0],0,1)}}
+var shown=-1,shownAct=-1;
+function render(t){var w=locate(t),s=STEPS[w.i];
+  while(G.firstChild)G.removeChild(G.firstChild);
+  s.draw(function(k){return k<w.a?1:k>w.a?0:w.p});
+  if(w.i!==shown){shown=w.i;shownAct=-1;$("badge").textContent=s.badge;$("title").textContent=s.title;$("text").textContent=s.text;
+    [].forEach.call($("chips").children,function(c,j){c.classList.toggle("on",j===w.i);c.setAttribute("aria-current",j===w.i?"step":"false")})}
+  if(w.a!==shownAct){shownAct=w.a;$("gesture").textContent=s.acts[w.a][1]}
+  $("seek").value=Math.round(1000*t/total)}
+
+STEPS.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.className="chip";
+  b.innerHTML="<b>"+(i+1)+"</b><span></span>";b.lastChild.textContent=s.chip;
+  b.onclick=function(){time=START[i];setPlaying(true)};$("chips").appendChild(b)});
+
+var time=0,last=0,playing=true,speed=1;
+function setPlaying(v){playing=v;$("play").textContent=v?"Pause":"Lecture"}
+$("play").onclick=function(){if(!playing&&time>=total)time=0;setPlaying(!playing)};
+$("restart").onclick=function(){time=0;setPlaying(true)};
+$("seek").oninput=function(){time=this.value/1000*total;render(time)};
+$("speed").onchange=function(){speed=parseFloat(this.value)};
+function frame(ts){if(playing){time+=(ts-last)*speed;if(time>=total){time=total;setPlaying(false)}}last=ts;render(time);requestAnimationFrame(frame)}
+requestAnimationFrame(function(ts){last=ts;frame(ts)});
+})();
+</script>
+</body>
+</html>
