@@ -13,7 +13,9 @@
  *   - l'icône au grand F, le manifeste et le service de cache qui rendent l'application installable et utilisable
  *     hors connexion.
  *
- * POUR AJOUTER UNE ANIMATION : une ligne dans la liste `animations` de sa tuile, puis relancer ce script, vérifier
+ * Un domaine peut aussi montrer des SOUS-TUILES (`sousTuiles`) : une tuile par thème, chacune avec sa page d'animations.
+ *
+ * POUR AJOUTER UNE ANIMATION : une ligne dans la liste `animations` de sa tuile (ou sous-tuile), puis relancer ce script, vérifier
  * (verifier.mjs), committer et pousser. POUR AJOUTER UN DOMAINE : une tuile de plus dans TUILES.
  * Le nom du fichier publié (`fichier`) ne change plus une fois en ligne : des téléphones l'ont en mémoire.
  */
@@ -24,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const SORTIE = resolve(ICI, 'docs');
-const VERSION = '2026-11-29a';
+const VERSION = '2026-11-30a';
 
 const TUILES = [
 	{
@@ -69,30 +71,57 @@ const TUILES = [
 		]
 	},
 	{
-		// (Sans rubrique, sa page dit que les animations arrivent bientôt.)
+		// (30.11 : les corrections des exercices du fichier élève (GM_Correction_*.html sur E:) restent HORS de l'application,
+		// à la demande de l'enseignant. Et il ne veut pas de liste ici, mais des TUILES — `sousTuiles` : la page du domaine montre
+		// une tuile par thème, et chaque tuile ouvre sa propre page avec ses animations.)
 		nom: 'GRANDEURS ET MESURES',
 		page: 'grandeurs.html',
 		couleur: 'vert',
-		texte: 'Le périmètre, l’aire, et comment écrire un calcul.',
+		texte: 'Le périmètre, l’aire et les changements d’unités.',
 		dossier: 'E:/Ecole/Maths_F',
-		rubriques: [
+		sousTuiles: [
 			{
-				// (27.11 : animation écrite d'après le document « GM_Notions_Initiales » de l'enseignant.)
-				titre: 'Notions initiales',
-				animations: [{ source: 'GM_Notions_Initiales.html', fichier: 'notions-initiales.html' }]
+				nom: 'Notions initiales',
+				page: 'grandeurs-notions.html',
+				texte: 'Le périmètre, l’aire, et comment écrire un calcul.',
+				rubriques: [
+					{
+						// (27.11 : écrite d'après le document « GM_Notions_Initiales » de l'enseignant.)
+						titre: '', // (une seule rubrique : pas de sous-titre)
+						animations: [{ source: 'GM_Notions_Initiales.html', fichier: 'notions-initiales.html' }]
+					}
+				]
 			},
 			{
-				// (27–29.11 : écrites par Claude, validées par l'enseignant ; toutes sur le modèle du triangle.)
-				titre: 'Calcul d’aire et de périmètre',
-				animations: [
-					{ source: 'GM_Carre.html', fichier: 'carre.html' },
-					{ source: 'GM_Rectangle.html', fichier: 'rectangle.html' },
-					{ source: 'GM_Triangle.html', fichier: 'triangle.html' },
-					{ source: 'GM_Parallelogramme.html', fichier: 'parallelogramme.html' },
-					{ source: 'GM_Trapeze.html', fichier: 'trapeze.html' },
-					{ source: 'GM_Losange.html', fichier: 'losange.html' },
-					{ source: 'GM_Cerf_Volant.html', fichier: 'cerf-volant.html' },
-					{ source: 'GM_Fer_De_Lance.html', fichier: 'fer-de-lance.html' }
+				nom: 'Aire et périmètre',
+				page: 'grandeurs-aires.html',
+				texte: 'Les formules de chaque surface.',
+				rubriques: [
+					{
+						// (27–29.11 : écrites par Claude, validées par l'enseignant ; toutes sur le modèle du triangle.)
+						titre: '',
+						animations: [
+							{ source: 'GM_Carre.html', fichier: 'carre.html' },
+							{ source: 'GM_Rectangle.html', fichier: 'rectangle.html' },
+							{ source: 'GM_Triangle.html', fichier: 'triangle.html' },
+							{ source: 'GM_Parallelogramme.html', fichier: 'parallelogramme.html' },
+							{ source: 'GM_Trapeze.html', fichier: 'trapeze.html' },
+							{ source: 'GM_Losange.html', fichier: 'losange.html' },
+							{ source: 'GM_Cerf_Volant.html', fichier: 'cerf-volant.html' },
+							{ source: 'GM_Fer_De_Lance.html', fichier: 'fer-de-lance.html' }
+						]
+					}
+				]
+			},
+			{
+				nom: 'Changement d’unité',
+				page: 'grandeurs-unites.html',
+				texte: 'La méthode en 5 étapes.',
+				rubriques: [
+					{
+						titre: '',
+						animations: [{ source: 'GM_Changer_Unites.html', fichier: 'changer-unites.html' }]
+					}
 				]
 			}
 		]
@@ -187,7 +216,7 @@ function animation(tuile, a) {
 	if (/fonts\.(googleapis|gstatic)\.com/.test(s)) throw new Error(`${a.source} : il reste un appel à Google`);
 	if (!s.includes('</head>') || !/<body[^>]*>/.test(s)) throw new Error(`${a.source} : page inattendue`);
 	s = s.replace('</head>', () => `<link rel="stylesheet" href="polices/polices.css">\n${TETE_COMMUNE}\n</head>`);
-	s = s.replace(/<body[^>]*>/, (m) => `${m}\n${retour(tuile.page, tuile.nom[0] + tuile.nom.slice(1).toLowerCase(), tuile.couleur)}`);
+	s = s.replace(/<body[^>]*>/, (m) => `${m}\n${retour(tuile.page, nomCourt(tuile), tuile.couleur)}`);
 	s = s.replace('</body>', () => `${SERVICE}\n</body>`);
 	writeFileSync(resolve(SORTIE, a.fichier), s);
 	return intitule;
@@ -209,6 +238,7 @@ ul{list-style:none;margin:0;padding:0;display:grid;gap:12px}
 .tuiles a{display:block;background:var(--bleu);color:var(--sur-bleu);border-radius:18px;padding:26px 22px;text-decoration:none}
 .tuiles strong{display:block;font:700 1.9rem/1.1 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;letter-spacing:.04em}
 .tuiles span{display:block;margin-top:6px;opacity:.9}
+.tuiles.sous strong{font-size:1.6rem;letter-spacing:0}
 h2{font:700 1.15rem/1.3 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif;margin:26px 0 10px;color:var(--doux)}
 .liste a{display:flex;align-items:center;gap:12px;background:var(--carte);border:1px solid var(--trait);border-radius:14px;padding:16px 18px;color:var(--bleu);text-decoration:none;font:700 1.15rem/1.3 "Bricolage Grotesque","Segoe UI",system-ui,sans-serif}
 .numero{flex:none;width:32px;height:32px;border-radius:50%;background:var(--bleu);color:var(--sur-bleu);display:grid;place-items:center;font-size:1rem}
@@ -263,18 +293,22 @@ ${TUILES.map((t) => `<li><a class="${t.couleur}" href="${t.page}"><strong>${t.no
 </details>`
 	);
 
+// Le nom d'une page, écrit comme dans un bouton de retour : « ESPACE » → « Espace ».
+const nomCourt = (t) => t.nom[0] + t.nom.slice(1).toLowerCase();
+
+// Une page qui LISTE des animations : un domaine sans sous-tuiles, ou une sous-tuile (qui ramène à son domaine).
 const domaine = (t, intitules) =>
 	page(
 		`${t.nom} — Maths`,
-		`<a class="retour" href="./">← Accueil</a>
+		`<a class="retour" href="${t.parent ? t.parent.page : './'}">← ${t.parent ? nomCourt(t.parent) : 'Accueil'}</a>
 <header>
 <div><h1>${t.nom}</h1>${t.rubriques.length ? `<p>${echapper(t.texte)}</p>` : ''}</div>
 </header>
 ${t.rubriques.length ? '' : '<p class="bientot">Les premières animations arrivent bientôt.</p>'}
 ${t.rubriques
 	.map(
-		(r) => `<h2>${echapper(r.titre)}</h2>
-<ul class="liste">
+		(r) => `${r.titre ? `<h2>${echapper(r.titre)}</h2>
+` : ''}<ul class="liste">
 ${r.animations
 	.map(
 		(a) =>
@@ -284,6 +318,20 @@ ${r.animations
 </ul>`
 	)
 	.join('\n')}`,
+		t.couleur
+	);
+
+// Un domaine à sous-tuiles : une tuile par thème, à la place de la liste.
+const domaineEnTuiles = (t) =>
+	page(
+		`${t.nom} — Maths`,
+		`<a class="retour" href="./">← Accueil</a>
+<header>
+<div><h1>${t.nom}</h1><p>${echapper(t.texte)}</p></div>
+</header>
+<ul class="tuiles sous">
+${t.sousTuiles.map((s) => `<li><a class="${t.couleur}" href="${s.page}"><strong>${echapper(s.nom)}</strong><span>${echapper(s.texte)}</span></a></li>`).join('\n')}
+</ul>`,
 		t.couleur
 	);
 
@@ -347,6 +395,10 @@ self.addEventListener('fetch', (e) => {
 });
 `;
 
+// Les pages qui listent des animations : le domaine lui-même, ou chacune de ses sous-tuiles (qui prennent sa couleur).
+const listes = (t) =>
+	t.sousTuiles ? t.sousTuiles.map((s) => Object.assign(s, { parent: t, couleur: t.couleur, dossier: s.dossier ?? t.dossier })) : [t];
+
 // ── La construction ────────────────────────────────────────────────────────────────────────────────────────────
 await polices();
 
@@ -357,7 +409,7 @@ for (const t of TUILES) {
 	const copies = resolve(ICI, 'sources', t.page.replace('.html', ''));
 	mkdirSync(copies, { recursive: true });
 	// (Une rubrique peut venir d'un autre dossier que sa tuile : `dossier` sur la rubrique passe devant celui de la tuile.)
-	for (const a of t.rubriques.flatMap((r) => r.animations.map((x) => Object.assign(x, { dossier: r.dossier ?? t.dossier })))) {
+	for (const a of listes(t).flatMap((l) => l.rubriques.flatMap((r) => r.animations.map((x) => Object.assign(x, { dossier: r.dossier ?? l.dossier }))))) {
 		const origine = resolve(a.dossier, a.source);
 		a.chemin = resolve(copies, a.source);
 		if (existsSync(origine)) copyFileSync(origine, a.chemin);
@@ -386,13 +438,19 @@ for (const [nom, taille, marge] of [
 
 const pages = ['index.html'];
 for (const t of TUILES) {
-	const animations = t.rubriques.flatMap((r) => r.animations);
-	const intitules = new Map(animations.map((a) => [a.fichier, animation(t, a)]));
-	writeFileSync(resolve(SORTIE, t.page), domaine(t, intitules));
-	pages.push(t.page, ...animations.map((a) => a.fichier));
-	console.log(
-		`${t.nom} :\n${animations.map((a) => `  - ${a.numero ? a.numero + ' · ' : ''}${intitules.get(a.fichier)}`).join('\n')}`
-	);
+	if (t.sousTuiles) {
+		writeFileSync(resolve(SORTIE, t.page), domaineEnTuiles(t));
+		pages.push(t.page);
+	}
+	for (const l of listes(t)) {
+		const animations = l.rubriques.flatMap((r) => r.animations);
+		const intitules = new Map(animations.map((a) => [a.fichier, animation(l, a)]));
+		writeFileSync(resolve(SORTIE, l.page), domaine(l, intitules));
+		pages.push(l.page, ...animations.map((a) => a.fichier));
+		console.log(
+			`${l.parent ? l.parent.nom + ' › ' : ''}${l.nom} :\n${animations.map((a) => `  - ${a.numero ? a.numero + ' · ' : ''}${intitules.get(a.fichier)}`).join('\n')}`
+		);
+	}
 }
 if (new Set(pages).size !== pages.length) throw new Error('deux pages portent le même nom de fichier');
 writeFileSync(resolve(SORTIE, 'index.html'), accueil());

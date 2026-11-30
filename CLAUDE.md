@@ -30,21 +30,30 @@ on garde ce qui marche.
 
 Les sources lues sont recopiées dans `sources/` : la construction marche même quand le disque externe est débranché.
 
-## État au 29.11.2026
+## État au 30.11.2026
 
 Deux tuiles. ESPACE (bleue), treize animations : quatre constructions au compas, deux explications sur les angles
 (triangles, quadrilatères), sept corrections de remédiation. Laissés de côté : « Calculs d'angles ES94 » et l'évaluation
 (trop lourde). Chaque tuile a sa `couleur` (liste `COULEURS` dans `construire.mjs`).
 
-GRANDEURS ET MESURES (verte, `grandeurs.html`), neuf animations, toutes écrites par Claude, validées par l'enseignant,
-et enregistrées dans `E:/Ecole/Maths_F/` (`GM_*.html`) : c'est là qu'on les retouche, puis on reconstruit.
-- « Notions initiales » : « Périmètre et aire : les notions initiales » (27.11), d'après le document de l'enseignant
-  `GM_Notions_Initiales.docx`. Ces notions peuvent encore changer.
-- « Calcul d'aire et de périmètre » (27–29.11) : carré, rectangle, triangle, parallélogramme, trapèze (base moyenne),
-  losange, cerf-volant, fer de lance. Même modèle que le triangle : périmètre ; aire par « distance horizontale ×
-  distance verticale » (des rangées de dh empilées sur dv, des morceaux qu'on tourne ou glisse) ; les bons noms ; les
-  5 éléments du calcul ; un récapitulatif visuel. dh en bleu, dv en vert, morceaux déplacés en orange.
+GRANDEURS ET MESURES (verte, `grandeurs.html`) : pas de liste, mais trois SOUS-TUILES (`sousTuiles` dans
+`construire.mjs`, demande de l'enseignant du 30.11), chacune avec sa page d'animations. Toutes écrites par Claude,
+validées par l'enseignant, enregistrées dans `E:/Ecole/Maths_F/` (`GM_*.html`) : c'est là qu'on les retouche.
+- « Notions initiales » (`grandeurs-notions.html`) : « Périmètre et aire : les notions initiales » (27.11), d'après
+  le document de l'enseignant `GM_Notions_Initiales.docx`. Ces notions peuvent encore changer.
+- « Aire et périmètre » (`grandeurs-aires.html`, 27–29.11) : carré, rectangle, triangle, parallélogramme, trapèze
+  (base moyenne), losange, cerf-volant, fer de lance. Même modèle que le triangle : périmètre ; aire par « distance
+  horizontale × distance verticale » (rangées de dh empilées sur dv, morceaux qu'on tourne ou glisse) ; les bons
+  noms ; les 5 éléments du calcul ; un récapitulatif visuel. dh en bleu, dv en vert, morceaux déplacés en orange.
   L'enseignant veut les divisions en **vraie fraction** (barre horizontale), jamais « / 2 ».
+- « Changement d'unité » (`grandeurs-unites.html`, 30.11) : « Changer d'unité de longueur », la méthode de
+  l'enseignant en 5 étapes, toujours dans cet ordre : 1 unité de départ, 2 unité d'arrivée, 3 la valeur, 4 la virgule
+  dans l'unité d'arrivée, 5 les zéros (tableau km … mm, pastilles bleu/vert/violet/rouge/orange).
+
+Corrections des exercices du fichier élève 9e (GM3, GM4, GM6, GM7, GM13 : `E:/Ecole/Maths_F/GM_Correction_*.html`,
+30.11) : validées, mais **hors de l'application**, à la demande de l'enseignant (il ne veut pas les réponses en ligne).
+GM3 et GM13 ne suivent pas encore l'ordre en 5 étapes de la méthode. Le fichier élève et le livre sont dans
+`E:/Declic/RAG_9/MAT/` (PDF ; « F6 » de l'enseignant = exercice GM6 du fichier).
 
 Si on retouche une animation pendant que E: est débranché (on modifie alors la copie de `sources/`), il faut recopier
 ce fichier vers E: dès son retour et AVANT de construire : sinon la construction reprend l'ancienne version de E:.

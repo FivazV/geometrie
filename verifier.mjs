@@ -68,13 +68,8 @@ const tuiles = await page.locator('.tuiles a').evaluateAll((as) =>
 if (!tuiles.length) problemes.push('accueil : aucune tuile');
 const toutes = [''];
 
-for (const tuile of tuiles) {
-	await page.goto(BASE, { waitUntil: 'networkidle' });
-	await page.locator(`.tuiles a[href="${tuile.href}"]`).click();
-	await page.waitForLoadState('networkidle');
-	await page.screenshot({ path: resolve(CAPTURES, tuile.href.replace('.html', '.png')), fullPage: true });
-	if ((await debordement()) > 2) problemes.push(`${tuile.href} : défilement horizontal`);
-	toutes.push(tuile.href);
+// Une page qui liste des animations (un domaine, ou une sous-tuile) : chaque animation s'ouvre, puis ramène ici.
+async function liste(tuile) {
 	const animations = await page.locator('.liste a').evaluateAll((as) =>
 		as.map((a) => ({
 			href: a.getAttribute('href'),
@@ -104,6 +99,33 @@ for (const tuile of tuiles) {
 		await page.waitForLoadState('networkidle');
 		if (!page.url().endsWith('/' + tuile.href)) problemes.push(`${a.href} : le retour mène à ${page.url()}`);
 	}
+}
+async function ouvrir(depuis, href) {
+	await page.goto(BASE + depuis, { waitUntil: 'networkidle' });
+	await page.locator(`.tuiles a[href="${href}"]`).click();
+	await page.waitForLoadState('networkidle');
+	await page.screenshot({ path: resolve(CAPTURES, href.replace('.html', '.png')), fullPage: true });
+	if ((await debordement()) > 2) problemes.push(`${href} : défilement horizontal`);
+	toutes.push(href);
+}
+
+for (const tuile of tuiles) {
+	await ouvrir('', tuile.href);
+	// Un domaine à sous-tuiles : chaque sous-tuile ouvre sa liste, et ramène au domaine.
+	const sous = await page.locator('.tuiles a').evaluateAll((as) =>
+		as.map((a) => ({ href: a.getAttribute('href'), nom: a.querySelector('strong').textContent }))
+	);
+	if (sous.length) {
+		for (const s of sous) {
+			await ouvrir(tuile.href, s.href);
+			await liste(s);
+			await page.goto(BASE + s.href, { waitUntil: 'networkidle' });
+			await page.locator('a.retour').click();
+			await page.waitForLoadState('networkidle');
+			if (!page.url().endsWith('/' + tuile.href)) problemes.push(`${s.href} : le retour mène à ${page.url()}`);
+		}
+	} else await liste(tuile);
+	await page.goto(BASE + tuile.href, { waitUntil: 'networkidle' });
 	await page.locator('a.retour').click();
 	await page.waitForLoadState('networkidle');
 	if (!page.url().endsWith('/geometrie/')) problemes.push(`${tuile.href} : « ← Accueil » mène à ${page.url()}`);
