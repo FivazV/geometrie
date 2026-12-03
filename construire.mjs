@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const SORTIE = resolve(ICI, 'docs');
-const VERSION = '2026-11-30a';
+const VERSION = '2026-12-03a';
 
 const TUILES = [
 	{

@@ -245,13 +245,13 @@ var STEPS=[
 {chip:"Le tableau",badge:"Le tableau des unités",title:"Le tableau des unités de longueur",
  text:"Une colonne par unité, du kilomètre (km) au millimètre (mm). Chaque unité est 10 fois plus grande que celle de sa droite. On écrit un seul chiffre par colonne.",
  acts:[[3000,"Le tableau : une colonne par unité, du kilomètre au millimètre."],
-       [4200,"Chaque unité est 10 fois plus grande que celle de sa droite : 1 km = 10 hm, 1 hm = 10 dam…"],
+       [4200,"Chaque unité est 10 fois plus grande que celle de sa droite : 1 km = 10 hm. Pour passer d’une colonne à celle de droite, on multiplie par 10."],
        [3400,"Un seul chiffre par colonne. Pour changer d’unité, on suit toujours 5 étapes."]],
  draw:function(q){var m=modele("1","m","m"),o=q(0),d=q(1),e=q(2);
   conv5(m,[F(o,0,.6),0,0,0,0,0,0]);
   var n=7,w=112,x0=450-n*w/2,fy=TY+HH+DH+28;
-  for(var c=0;c<6;c++){var v=F(d,c*.1,c*.1+.35);if(v<=0)continue;var a=x0+(c+1.5)*w-14,b=x0+(c+.5)*w+14;
-    el("path",{d:"M"+a+" "+fy+"Q"+(a+b)/2+" "+(fy+34)+" "+b+" "+fy,"class":"x so",opacity:v});head(b,fy,-6,-8,"x so");
+  for(var c=0;c<6;c++){var v=F(d,c*.1,c*.1+.35);if(v<=0)continue;var a=x0+(c+.5)*w+14,b=x0+(c+1.5)*w-14; // de gauche à droite : 1 km = 10 hm, on multiplie par 10
+    el("path",{d:"M"+a+" "+fy+"Q"+(a+b)/2+" "+(fy+34)+" "+b+" "+fy,"class":"x so",opacity:v});head(b,fy,6,-8,"x so");
     T((a+b)/2,fy+52,"× 10","note",v,"middle","fill:var(--orange);font-weight:600")}
   T(450,72,"1 km = 10 hm = 100 dam = 1000 m","eq",F(d,.6,1),"middle");
   var w5=164,g=8,X5=450-(5*w5+4*g)/2;
