@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>S’entraîner : aires et périmètres</title>
+<style>
+/* S'entraîner : aires et périmètres (07.12.2026). Une feuille pour le téléphone ET pour l'impression.
+   Toutes les mesures utiles sont écrites sur les figures (on ne mesure pas : demande de l'enseignant). */
+:root{
+  --desk:#dde4ea; --paper:#fdfdfb; --ink:#1d2733; --muted:#566272; --line:#c3ceda;
+  --accent:#e0452b; --circle:#17825f; --construct:#2563a8; --orange:#d97706;
+  --card:#f3f6f9; --chip-on:#1d2733; --chip-on-fg:#ffffff; --fill:rgba(37,99,168,.12);
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --f-math:"Newsreader","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#12171c; --paper:#232b33; --ink:#e8edf2; --muted:#9aa8b6; --line:#35414d;
+  --accent:#ff6b4f; --circle:#4fd1a1; --construct:#6fb0f0; --orange:#f0a03c;
+  --card:#1a2027; --chip-on:#e8edf2; --chip-on-fg:#12171c; --fill:rgba(111,176,240,.14); color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--desk);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding:20px max(16px,env(safe-area-inset-right,0px)) 40px max(16px,env(safe-area-inset-left,0px))}
+.wrap{max-width:820px;margin-inline:auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.1;margin:0;text-wrap:balance}
+.sub{margin:4px 0 0;color:var(--muted)}
+.btn{font:inherit;font-weight:600;border:1px solid var(--chip-on);background:var(--chip-on);color:var(--chip-on-fg);border-radius:999px;padding:9px 18px;cursor:pointer;align-self:flex-start}
+.btn:focus-visible{outline:3px solid var(--construct);outline-offset:2px}
+.partie{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:16px 18px}
+.partie h2{font-family:var(--f-display);font-size:1.25rem;line-height:1.2;margin:0 0 4px}
+.partie h2 b{display:inline-grid;place-items:center;width:1.7em;height:1.7em;border-radius:50%;background:var(--accent);color:#fff;font-size:.85em;margin-right:8px}
+.consigne{margin:6px 0 10px}
+.note{color:var(--muted);font-size:.92rem;margin:4px 0 8px}
+.figs{display:flex;flex-wrap:wrap;gap:14px 22px;align-items:flex-end}
+figure{margin:0;break-inside:avoid}
+svg text{font-family:var(--f-body)}
+.forme{fill:var(--fill);stroke:var(--ink);stroke-width:.35;stroke-linejoin:round}
+.nom{font-size:4px;font-weight:600;fill:var(--ink)}
+.nom2{font-size:3.6px;fill:var(--muted)}
+.ct{font-size:3.4px;fill:var(--construct);font-weight:600}
+.ht{stroke:var(--circle);stroke-width:.35;stroke-dasharray:1.4 1.1;fill:none}
+.pr{stroke:var(--muted);stroke-width:.3;stroke-dasharray:1.4 1.1;fill:none}
+.dr{fill:none;stroke:var(--ink);stroke-width:.3}
+.nom5{font-size:5px;font-style:italic;font-weight:600;fill:var(--ink)}
+.ct5{font-size:4.4px;font-weight:700;fill:var(--construct)}
+.fig1 .forme,.fig5 .forme{stroke-width:.4}
+.imprime{display:none}
+@media screen{
+  .fig{width:calc(var(--w) * 3.6px);max-width:100%;height:auto}
+  .fig1{width:calc(100vw - 80px);max-width:260px;height:auto}
+  .fig5{width:100%;max-width:560px;height:auto}
+}
+/* ── L'impression ── */
+@page{size:A4;margin:15mm}
+@media print{
+  :root,:root:not([data-theme="light"]){--desk:#fff;--paper:#fff;--ink:#000;--muted:#444;--line:#999;--accent:#000;--construct:#000;--circle:#000;--fill:rgba(0,0,0,.04);color-scheme:light}
+  body{background:#fff;padding:0;font-size:11pt;line-height:1.35}
+  .wrap{max-width:none;gap:6mm}
+  .ecran,.btn{display:none!important}
+  .imprime{display:block}
+  .partie{border:none;border-radius:0;padding:0;break-inside:auto}
+  .partie h2{font-size:13pt}
+  .partie h2 b{background:#000}
+  .saut{break-before:page}
+  .figs{gap:6mm 10mm}
+  .ct,.ct5{fill:#000}
+  .entete{display:flex;gap:10mm;font-size:11pt;margin-bottom:2mm}
+  .entete span{flex:1;border-bottom:1px solid #000;padding-bottom:1mm}
+  .lignes div{height:8mm;border-bottom:1px solid #999}
+  table.rep{border-collapse:collapse;width:100%;margin-top:3mm;font-size:10pt;break-inside:avoid}
+  table.rep th,table.rep td{border:1px solid #666;padding:1.5mm 2mm;text-align:left}
+  table.rep td{height:9mm}
+  table.rep thead th{background:#eee}
+  .p4 .fig{width:calc(var(--w) * .9mm);height:auto}
+}
+</style>
+<link rel="stylesheet" href="polices/polices.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d4e89">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maths">
+</head>
+<body>
+<div style="padding:12px 16px 0"><a href="grandeurs-entrainement.html" style="display:inline-block;padding:8px 14px;border-radius:999px;background:#52a93f;color:#fff;font:600 15px/1 system-ui,sans-serif;text-decoration:none">← S’entraîner</a></div>
+<div class="wrap">
+  <header>
+    <div class="entete imprime"><span>Nom :</span><span>Date :</span></div>
+    <h1>S’entraîner : aires et périmètres</h1>
+    <p class="sub">Cinq exercices pour t’entraîner : choisir la bonne hauteur, changer d’unité, découper une figure, et calculer avec les 5 éléments (ce que je cherche, formule, calcul, réponse, unité).</p>
+  </header>
+  <button class="btn" type="button" onclick="window.print()">Imprimer la feuille</button>
+
+  <section class="partie">
+    <h2><b>1</b>Aires de triangles</h2>
+    <p class="consigne">Calcule l’aire des triangles ABC, DEF et KLM. Attention : choisis une base et la hauteur qui lui correspond (elle fait un angle droit avec la base).</p>
+    <p class="note">Les figures ne sont pas à l’échelle : utilise les mesures écrites.</p>
+    <div class="figs"><figure class="fig-libre"><svg class="fig1" width="59.4mm" height="48.4mm" viewBox="-6.6 -6.6 59.4 48.4" role="img" aria-label="Triangle ABC"><polygon class="forme" points="0,33 46.2,33 13.2,0"/><line class="ht" x1="13.2" y1="0" x2="13.2" y2="33"/><polyline class="dr" points="15.95,33 15.95,30.25 13.2,30.25"/><text class="nom" x="-1.65" y="34.1" text-anchor="end">A</text><text class="nom" x="47.85" y="34.1" text-anchor="start">B</text><text class="nom" x="13.2" y="-2.2" text-anchor="middle">C</text><text class="nom2" x="13.2" y="37.95" text-anchor="middle">H</text><text class="ct" x="29.7" y="37.95" text-anchor="middle">4,2 cm</text><text class="ct" x="14.63" y="18.7" text-anchor="start">3 cm</text></svg></figure><figure class="fig-libre"><svg class="fig1" width="77mm" height="81.4mm" viewBox="-15.4 -6.6 77 81.4" role="img" aria-label="Triangle DEF"><polygon class="forme" points="0,66 49.5,66 0,0"/><line class="ht" x1="0" y1="66" x2="31.68" y2="42.24"/><polyline class="dr" points="2.75,66 2.75,63.25 0,63.25"/><polyline class="dr" points="29.48,40.59 27.83,42.79 30.03,44.44"/><text class="nom" x="-1.65" y="68.2" text-anchor="end">D</text><text class="nom" x="51.15" y="68.2" text-anchor="start">E</text><text class="nom" x="0" y="-2.2" text-anchor="middle">F</text><text class="ct" x="24.75" y="70.95" text-anchor="middle">4,5 cm</text><text class="ct" x="-1.65" y="34.1" text-anchor="end">6 cm</text><text class="ct" x="28.05" y="28.6" text-anchor="start">7,5 cm</text><text class="ct" x="12.1" y="50.05" text-anchor="middle">3,6 cm</text></svg></figure><figure class="fig-libre"><svg class="fig1" width="68.2mm" height="59.4mm" viewBox="-6.6 -6.6 68.2 59.4" role="img" aria-label="Triangle KLM"><polygon class="forme" points="0,44 33,44 49.5,0"/><line class="pr" x1="33" y1="44" x2="49.5" y2="44"/><line class="ht" x1="49.5" y1="0" x2="49.5" y2="44"/><polyline class="dr" points="46.75,44 46.75,41.25 49.5,41.25"/><text class="nom" x="-1.65" y="45.1" text-anchor="end">K</text><text class="nom" x="33" y="48.95" text-anchor="middle">L</text><text class="nom" x="49.5" y="-2.2" text-anchor="middle">M</text><text class="nom2" x="51.15" y="47.3" text-anchor="start">H</text><text class="ct" x="16.5" y="48.95" text-anchor="middle">3 cm</text><text class="ct" x="50.82" y="24.2" text-anchor="start">4 cm</text><text class="ct" x="38.5" y="23.65" text-anchor="end">≈ 4,3 cm</text><text class="ct" x="20.9" y="18.7" text-anchor="end">≈ 6 cm</text></svg></figure></div>
+    <div class="imprime"><div class="lignes"><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+  </section>
+
+  <section class="partie saut">
+    <h2><b>2</b>Calculer en mm et en cm</h2>
+    <p class="consigne">Calcule : a) le périmètre de chaque polygone, en mm puis en cm ; b) son aire, en mm² puis en cm².</p>
+    <p class="note">Les mesures sont écrites sur les figures. Rappel : 1 cm = 10 mm et 1 cm² = 100 mm².</p>
+    <div class="figs"><figure class="fig-reel"><svg class="fig" style="--w:55" width="55mm" height="49mm" viewBox="-3 -9 55 49" role="img" aria-label="Carré A"><polygon class="forme" points="0,0 35,0 35,35 0,35"/><text class="nom" x="2.5" y="6">A</text><text class="cote ct" x="17.5" y="-2.5" text-anchor="middle">35 mm</text><text class="cote ct" x="36.5" y="19" text-anchor="start">35 mm</text></svg></figure><figure class="fig-reel"><svg class="fig" style="--w:77" width="77mm" height="39mm" viewBox="-3 -9 77 39" role="img" aria-label="Rectangle B"><polygon class="forme" points="0,0 60,0 60,25 0,25"/><text class="nom" x="2.5" y="6">B</text><text class="cote ct" x="30" y="-2.5" text-anchor="middle">60 mm</text><text class="cote ct" x="61.5" y="14" text-anchor="start">25 mm</text></svg></figure><figure class="fig-reel"><svg class="fig" style="--w:74" width="74mm" height="42mm" viewBox="-3 -9 74 42" role="img" aria-label="Parallélogramme C"><polygon class="forme" points="18,0 68,0 50,24 0,24"/><text class="nom" x="21" y="6">C</text><text class="cote ct" x="43" y="-2.5" text-anchor="middle">50 mm</text><text class="cote ct" x="8" y="10" text-anchor="end">30 mm</text><line class="cote ht" x1="50" y1="0" x2="50" y2="24"/><polyline class="cote dr" points="47.5,24 47.5,21.5 50,21.5"/><text class="cote ct" x="48.5" y="15" text-anchor="end">24 mm</text></svg></figure><figure class="fig-reel"><svg class="fig" style="--w:69" width="69mm" height="40mm" viewBox="-3 -4 69 40" role="img" aria-label="Losange D"><polygon class="forme" points="0,16 30,0 60,16 30,32"/><text class="nom" x="22" y="13.5">D</text><line class="cote ht" x1="0" y1="16" x2="60" y2="16"/><line class="cote ht" x1="30" y1="0" x2="30" y2="32"/><polyline class="cote dr" points="32,16 32,14 30,14"/><text class="cote ct" x="15" y="14.6" text-anchor="middle">60 mm</text><text class="cote ct" x="28.6" y="25" text-anchor="middle" transform="rotate(-90 28.6 25)">32 mm</text><text class="cote ct" x="48" y="6" text-anchor="start">34 mm</text></svg></figure><figure class="fig-reel"><svg class="fig" style="--w:75" width="75mm" height="53mm" viewBox="-12 -9 75 53" role="img" aria-label="Figure E en forme de L"><polygon class="forme" points="20,0 50,0 50,40 0,40 0,20 20,20"/><text class="nom" x="38" y="28">E</text><text class="cote ct" x="35" y="-2.5" text-anchor="middle">30 mm</text><text class="cote ct" x="51.5" y="21" text-anchor="start">40 mm</text><text class="cote ct" x="25" y="38" text-anchor="middle">50 mm</text><text class="cote ct" x="-1.5" y="31" text-anchor="end">20 mm</text><text class="cote ct" x="10" y="18" text-anchor="middle">20 mm</text><text class="cote ct" x="18.5" y="11" text-anchor="end">20 mm</text></svg></figure></div>
+    <div class="imprime"><table class="rep"><thead><tr><th>Polygone</th><th>Périmètre en mm</th><th>Périmètre en cm</th><th>Aire en mm²</th><th>Aire en cm²</th></tr></thead><tbody><tr><th>A</th><td></td><td></td><td></td><td></td></tr><tr><th>B</th><td></td><td></td><td></td><td></td></tr><tr><th>C</th><td></td><td></td><td></td><td></td></tr><tr><th>D</th><td></td><td></td><td></td><td></td></tr><tr><th>E</th><td></td><td></td><td></td><td></td></tr></tbody></table></div>
+  </section>
+
+  <section class="partie saut">
+    <h2><b>3</b>Choisir les bonnes mesures</h2>
+    <p class="consigne">Calcule l’aire de chaque polygone en cm². Attention : certaines mesures ne servent pas. Choisis celles dont la formule a besoin.</p>
+    <p class="note">Les hauteurs et les diagonales sont en pointillé. Les figures ne sont pas à l’échelle.</p>
+    <div class="figs"><figure class="fig-reel"><svg class="fig" style="--w:74" width="74mm" height="44mm" viewBox="-14 -9 74 44" role="img" aria-label="Trapèze rectangle A"><polygon class="forme" points="0,0 30,0 50,30 0,30"/><text class="nom" x="3" y="7">A</text><text class="cote ct" x="15" y="-2.5" text-anchor="middle">30 mm</text><text class="cote ct" x="25" y="34.5" text-anchor="middle">50 mm</text><text class="cote ct" x="-1.5" y="16" text-anchor="end">30 mm</text><text class="cote ct" x="42" y="13" text-anchor="start">36 mm</text></svg></figure><figure class="fig-reel"><svg class="fig" style="--w:78" width="78mm" height="45mm" viewBox="-12 -4 78 45" role="img" aria-label="Triangle B"><polygon class="forme" points="0,35 60,35 20,0"/><text class="nom" x="40" y="30">B</text><line class="cote ht" x1="20" y1="0" x2="20" y2="35"/><polyline class="cote dr" points="22.5,35 22.5,32.5 20,32.5"/><text class="cote ct" x="30" y="39.5" text-anchor="middle">60 mm</text><text class="cote ct" x="21.5" y="14" text-anchor="start">35 mm</text><text class="cote ct" x="8" y="15" text-anchor="end">40 mm</text><text class="cote ct" x="42" y="15" text-anchor="start">53 mm</text></svg></figure><figure class="fig-reel"><svg class="fig" style="--w:64" width="64mm" height="64mm" viewBox="-32 -32 64 64" role="img" aria-label="Carré C, tourné"><polygon class="forme" points="-7.32,-27.32 27.32,-7.32 7.32,27.32 -27.32,7.32"/><text class="nom" x="-3" y="2">C</text><text class="cote ct" x="14" y="-19.32" text-anchor="start">40 mm</text></svg></figure><figure class="fig-reel"><svg class="fig" style="--w:64" width="64mm" height="56mm" viewBox="-14 -3 64 56" role="img" aria-label="Cerf-volant D"><polygon class="forme" points="18,0 36,15 18,50 0,15"/><text class="nom" x="14" y="24">D</text><line class="cote ht" x1="18" y1="0" x2="18" y2="50"/><line class="cote ht" x1="0" y1="15" x2="36" y2="15"/><polyline class="cote dr" points="20,15 20,17 18,17"/><text class="cote ct" x="16.6" y="34" text-anchor="middle" transform="rotate(-90 16.6 34)">50 mm</text><text class="cote ct" x="25" y="13.6" text-anchor="middle">36 mm</text></svg></figure></div>
+    <div class="imprime"><div class="lignes"><div></div><div></div><div></div><div></div><div></div><div></div></div></div>
+  </section>
+
+  <section class="partie saut p4">
+    <h2><b>4</b>Découper pour calculer</h2>
+    <p class="consigne">Calcule le périmètre et l’aire de ces surfaces. Découpe-les en triangles ou en rectangles : le découpage est déjà tracé en pointillé.</p>
+    <p class="note">Les longueurs des côtés sont arrondies au millimètre. Les figures ne sont pas à l’échelle.</p>
+    <div class="figs"><figure class="fig-reel"><svg class="fig" style="--w:102" width="102mm" height="59mm" viewBox="-16 -32 102 59" role="img" aria-label="Quadrilatère A"><polygon class="forme" points="0,0 30,-25 70,0 45,20"/><text class="nom" x="15" y="-5">A</text><line class="cote ht" x1="0" y1="0" x2="70" y2="0"/><line class="cote ht" x1="30" y1="-25" x2="30" y2="0"/><line class="cote ht" x1="45" y1="0" x2="45" y2="20"/><polyline class="cote dr" points="32,0 32,-2 30,-2"/><polyline class="cote dr" points="47,0 47,2 45,2"/><text class="cote ct" x="22" y="4.2" text-anchor="middle">70 mm</text><text class="cote ct" x="31.5" y="-10" text-anchor="start">25 mm</text><text class="cote ct" x="43.5" y="12" text-anchor="end">20 mm</text><text class="cote ct" x="13" y="-14" text-anchor="end">39 mm</text><text class="cote ct" x="52" y="-14" text-anchor="start">47 mm</text><text class="cote ct" x="59" y="14" text-anchor="start">32 mm</text><text class="cote ct" x="20" y="15" text-anchor="end">49 mm</text></svg></figure><figure class="fig-reel"><svg class="fig" style="--w:92" width="92mm" height="73mm" viewBox="-6 -36 92 73" role="img" aria-label="Fer de lance B"><polygon class="forme" points="0,0 70,-30 40,0 70,30"/><text class="nom" x="49.5" y="-15.5">B</text><line class="cote ht" x1="0" y1="0" x2="70" y2="0"/><line class="cote ht" x1="70" y1="-30" x2="70" y2="30"/><polyline class="cote dr" points="68,0 68,-2 70,-2"/><text class="cote ct" x="20" y="-1.5" text-anchor="middle">40 mm</text><text class="cote ct" x="55" y="-1.5" text-anchor="middle">30 mm</text><text class="cote ct" x="35" y="34" text-anchor="middle">70 mm (pointe → QS)</text><text class="cote ct" x="71.5" y="2" text-anchor="start">60 mm</text><text class="cote ct" x="33" y="-17" text-anchor="end">76 mm</text><text class="cote ct" x="57" y="-12" text-anchor="start">42 mm</text><text class="nom2" x="-1.5" y="1.2" text-anchor="end">P</text><text class="nom2" x="71" y="-31">Q</text><text class="nom2" x="40" y="4.5" text-anchor="middle">R</text><text class="nom2" x="71" y="33.5">S</text></svg></figure><figure class="fig-reel"><svg class="fig" style="--w:82" width="82mm" height="59mm" viewBox="-14 -4 82 59" role="img" aria-label="Maison C"><polygon class="forme" points="0,20 25,0 50,20 50,50 0,50"/><text class="nom" x="3" y="27">C</text><line class="cote ht" x1="0" y1="20" x2="50" y2="20"/><line class="cote ht" x1="25" y1="0" x2="25" y2="20"/><polyline class="cote dr" points="27,20 27,18 25,18"/><text class="cote ct" x="25" y="54.5" text-anchor="middle">50 mm</text><text class="cote ct" x="-1.5" y="36" text-anchor="end">30 mm</text><text class="cote ct" x="26.5" y="13" text-anchor="start">20 mm</text><text class="cote ct" x="10" y="8" text-anchor="end">32 mm</text><text class="cote ct" x="40" y="8" text-anchor="start">32 mm</text></svg></figure></div>
+    <div class="imprime"><table class="rep"><thead><tr><th>Surface</th><th>Découpage et calcul</th><th>Périmètre</th><th>Aire</th></tr></thead><tbody><tr><th>A</th><td></td><td></td><td></td></tr><tr><th>B</th><td></td><td></td><td></td></tr><tr><th>C</th><td></td><td></td><td></td></tr></tbody></table></div>
+  </section>
+
+  <section class="partie saut">
+    <h2><b>5</b>Le puzzle</h2>
+    <p class="consigne">Ce puzzle rectangulaire est formé de neuf polygones. Calcule l’aire de chacun d’eux, puis l’aire du puzzle. Vérifie ton résultat avec l’aire du grand rectangle.</p>
+    <p class="note">La figure n’est pas à l’échelle. Unités : cm.</p>
+    <div class="figs"><figure class="fig-libre"><svg class="fig5" width="160.8mm" height="110.4mm" viewBox="-9.6 -8.4 160.8 110.4" role="img" aria-label="Le puzzle rectangulaire de neuf polygones"><polygon class="forme" points="0,0 36,0 36,96 0,96"/><text class="nom5" x="18" y="50.4" text-anchor="middle">a</text><polygon class="forme" points="36,0 144,0 144,24 36,24"/><text class="nom5" x="90" y="13.2" text-anchor="middle">b</text><polygon class="forme" points="36,24 72,24 72,60 36,60"/><text class="nom5" x="54" y="43.2" text-anchor="middle">c</text><polygon class="forme" points="72,24 72,60 108,60"/><text class="nom5" x="81" y="50.4" text-anchor="middle">d</text><polygon class="forme" points="72,24 144,24 120,60 108,60"/><text class="nom5" x="111.6" y="37.2" text-anchor="middle">e</text><polygon class="forme" points="144,24 144,60 120,60"/><text class="nom5" x="136.8" y="51.6" text-anchor="middle">f</text><polygon class="forme" points="36,60 60,60 36,96"/><text class="nom5" x="43.2" y="75.6" text-anchor="middle">g</text><polygon class="forme" points="60,60 108,60 84,96 36,96"/><text class="nom5" x="72" y="81.6" text-anchor="middle">h</text><polygon class="forme" points="108,60 144,60 144,96 84,96"/><text class="nom5" x="123.6" y="82.8" text-anchor="middle">i</text><text class="ct5" x="18" y="-3" text-anchor="middle">3</text><text class="ct5" x="-2.4" y="49.2" text-anchor="end">8</text><text class="ct5" x="90" y="-3" text-anchor="middle">9</text><text class="ct5" x="146.4" y="13.2" text-anchor="start">2</text><text class="ct5" x="54" y="29.4" text-anchor="middle">3</text><text class="ct5" x="37.8" y="43.8" text-anchor="start">3</text><text class="ct5" x="90" y="57.84" text-anchor="middle">3</text><text class="ct5" x="114" y="57.84" text-anchor="middle">1</text><text class="ct5" x="132" y="57.84" text-anchor="middle">2</text><text class="ct5" x="146.4" y="43.2" text-anchor="start">3</text><text class="ct5" x="48" y="64.8" text-anchor="middle">2</text><text class="ct5" x="84" y="64.8" text-anchor="middle">4</text><text class="ct5" x="126" y="64.8" text-anchor="middle">3</text><text class="ct5" x="60" y="100.8" text-anchor="middle">4</text><text class="ct5" x="114" y="100.8" text-anchor="middle">5</text><text class="ct5" x="146.4" y="79.2" text-anchor="start">3</text></svg></figure></div>
+    <div class="imprime"><table class="rep"><thead><tr><th>Pièce</th><th>Formule et calcul</th><th>Aire</th></tr></thead><tbody><tr><th>a</th><td></td><td></td></tr><tr><th>b</th><td></td><td></td></tr><tr><th>c</th><td></td><td></td></tr><tr><th>d</th><td></td><td></td></tr><tr><th>e</th><td></td><td></td></tr><tr><th>f</th><td></td><td></td></tr><tr><th>g</th><td></td><td></td></tr><tr><th>h</th><td></td><td></td></tr><tr><th>i</th><td></td><td></td></tr><tr><th>Total</th><td></td><td></td></tr></tbody></table></div>
+  </section>
+</div>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
+</body>
+</html>

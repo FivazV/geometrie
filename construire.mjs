@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const SORTIE = resolve(ICI, 'docs');
-const VERSION = '2026-12-03a';
+const VERSION = '2026-12-07a';
 
 const TUILES = [
 	{
@@ -121,6 +121,20 @@ const TUILES = [
 					{
 						titre: '',
 						animations: [{ source: 'GM_Changer_Unites.html', fichier: 'changer-unites.html' }]
+					}
+				]
+			},
+			{
+				nom: 'S’entraîner',
+				page: 'grandeurs-entrainement.html',
+				texte: 'Des exercices sur le téléphone ou sur papier.',
+				rubriques: [
+					{
+						// (07.12 : feuille écrite par Claude d'après les exercices GM26, 28, 29, 30, 31. Ses corrections
+						// GM_Entrainement_Correction_1…5.html restent sur E: et HORS du dépôt public jusqu'à ce que
+						// l'enseignant dise « publie les corrections » — prévu le jeudi 10.12 au matin.)
+						titre: '',
+						animations: [{ source: 'GM_Entrainement_Aires.html', fichier: 'entrainement-aires.html' }]
 					}
 				]
 			}

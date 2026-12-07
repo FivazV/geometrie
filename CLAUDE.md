@@ -50,6 +50,12 @@ validées par l'enseignant, enregistrées dans `E:/Ecole/Maths_F/` (`GM_*.html`)
   l'enseignant en 5 étapes, toujours dans cet ordre : 1 unité de départ, 2 unité d'arrivée, 3 la valeur, 4 la virgule
   dans l'unité d'arrivée, 5 les zéros (tableau km … mm, pastilles bleu/vert/violet/rouge/orange).
 
+- « S’entraîner » (`grandeurs-entrainement.html`, 07.12) : « S’entraîner : aires et périmètres », une feuille écrite par
+  Claude d’après GM26, 28, 29, 30, 31 (`GM_Entrainement_Aires.html` + `.pdf` A4 sur E:, générés par un script du
+  scratchpad). Toutes les mesures sont DONNÉES (l’enseignant ne veut pas faire mesurer). Ses 5 corrections animées
+  (`GM_Entrainement_Correction_1…5.html` sur E:) restent hors du dépôt public jusqu’à ce que l’enseignant écrive
+  « publie les corrections » (prévu jeudi 10.12 au matin) : on les ajoute alors dans cette même sous-tuile.
+
 Corrections des exercices du fichier élève 9e (GM3, GM4, GM6, GM7, GM13 : `E:/Ecole/Maths_F/GM_Correction_*.html`,
 30.11) : validées, mais **hors de l'application**, à la demande de l'enseignant (il ne veut pas les réponses en ligne).
 GM3 et GM13 ne suivent pas encore l'ordre en 5 étapes de la méthode. Le fichier élève et le livre sont dans
