@@ -1,0 +1,352 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html{color-scheme:light}body{margin:0}</style>
+<title>Changer d’unité d’aire</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&family=Newsreader:ital,wght@1,500&display=swap">
+<style>
+/* Grandeurs et mesures — changer d’unité d’aire (10.12.2026), sur le modèle de « Changer d’unité de longueur ». La méthode de l’enseignant en 5 étapes : départ (bleu), arrivée (vert), valeur, virgule (rouge), zéros (orange). */
+:root{
+  --desk:#dde4ea; --paper:#fdfdfb; --grid:#d5e0ec;
+  --ink:#1d2733; --muted:#566272; --line:#c3ceda;
+  --accent:#e0452b; --circle:#17825f; --construct:#2563a8; --orange:#d97706; --violet:#7c4dde;
+  --card:#f3f6f9; --chip:#e6ecf2; --chip-on:#1d2733; --chip-on-fg:#ffffff;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --f-math:"Newsreader","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#12171c; --paper:#232b33; --grid:#2d3843;
+  --ink:#e8edf2; --muted:#9aa8b6; --line:#35414d;
+  --accent:#ff6b4f; --circle:#4fd1a1; --construct:#6fb0f0; --orange:#f0a03c; --violet:#a98bf5;
+  --card:#1a2027; --chip:#252e37; --chip-on:#e8edf2; --chip-on-fg:#12171c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#12171c; --paper:#232b33; --grid:#2d3843;
+  --ink:#e8edf2; --muted:#9aa8b6; --line:#35414d;
+  --accent:#ff6b4f; --circle:#4fd1a1; --construct:#6fb0f0; --orange:#f0a03c; --violet:#a98bf5;
+  --card:#1a2027; --chip:#252e37; --chip-on:#e8edf2; --chip-on-fg:#12171c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--desk);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin-inline:auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.1;margin:0;text-wrap:balance}
+.sub{margin:4px 0 0;color:var(--muted);max-width:60ch}
+.stage{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper);box-shadow:0 10px 30px rgba(10,20,30,.14)}
+.stage svg{display:block;width:100%;height:auto}
+.panel{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel>.card:first-child{min-height:280px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.badge{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card h2{font-family:var(--f-display);font-size:1.3rem;line-height:1.2;margin:4px 0 6px;text-wrap:balance}
+.card p{margin:0 0 8px}
+.gesture{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-weight:500}
+.gesture::before{content:"";flex:none;width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--accent)}
+.ctrl{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{font:inherit;color:var(--ink)}
+.btn{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600}
+.btn.main{background:var(--chip-on);color:var(--chip-on-fg);border-color:var(--chip-on);min-width:7.5rem}
+.btn:focus-visible,.chip:focus-visible,select:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--construct);outline-offset:2px}
+.chips{display:flex;flex-direction:column;gap:6px}
+.chip{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--chip);border-radius:10px;padding:8px 12px;cursor:pointer;min-width:0}
+.chip b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-size:.8rem}
+.chip.on{background:var(--chip-on);color:var(--chip-on-fg);border-color:var(--chip-on)}
+.chip.on b{background:var(--accent);border-color:var(--accent);color:#fff}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.speed{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.9rem}
+select{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+@media (max-width:720px){.panel{grid-template-columns:minmax(0,1fr)}}
+/* La scène */
+.pl,.x,.th{fill:none;stroke-linecap:round;stroke-linejoin:round}.pl{stroke-width:3.4}.x{stroke-width:2.4}.th{stroke-width:1.2}
+.sk{stroke:var(--ink)}.sm{stroke:var(--muted)}.sa{stroke:var(--accent)}.sc{stroke:var(--construct)}.sg{stroke:var(--circle)}.so{stroke:var(--orange)}.ds{stroke-dasharray:8 7}
+.fc{fill:var(--construct);fill-opacity:.16;stroke:none}.fo{fill:var(--orange);fill-opacity:.32;stroke:none}.fg{fill:var(--circle);fill-opacity:.14;stroke:none}.fa{fill:var(--accent);fill-opacity:.22}
+.dot{fill:var(--accent)}
+.lbl{font-family:var(--f-math);font-style:italic;font-weight:500;font-size:28px;fill:var(--ink)}
+.eq{font-family:var(--f-math);font-size:31px;fill:var(--ink)}.eq.r{fill:var(--accent);font-weight:600}
+.hd{font-family:var(--f-display);font-size:27px;font-weight:700;fill:var(--ink)}
+.note{font-family:var(--f-body);font-size:23px;fill:var(--muted)}
+.big{font-family:var(--f-math);font-size:42px;fill:var(--ink)}
+.tag{font-family:var(--f-display);font-size:32px;font-weight:700}
+#g text{white-space:pre}
+.ta{fill:var(--accent)}.tc{fill:var(--construct)}.tg{fill:var(--circle)}.to{fill:var(--orange)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>Changer d’unité d’aire</h1>
+    <p class="sub">Pour les aires : deux chiffres par unité, ×&nbsp;100 ou :&nbsp;100. Toujours les 5 étapes : l’unité de départ, l’unité d’arrivée, la valeur, la virgule, les zéros. Tu peux mettre en pause, avancer à la main ou choisir une partie.</p>
+  </header>
+
+  <div class="stage">
+  <svg id="scene" viewBox="0 0 900 600" role="img" aria-label="Animation : changer d’unité d’aire avec le tableau, deux chiffres par unité, en 5 étapes.">
+    <defs>
+      <pattern id="g1" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" style="stroke:var(--grid)" stroke-width="1"/></pattern>
+    </defs>
+    <rect width="900" height="600" style="fill:var(--paper)"/>
+    <rect width="900" height="600" fill="url(#g1)"/>
+    <g id="g"></g>
+  </svg>
+  </div>
+
+  <div class="panel">
+    <section class="card" aria-live="polite">
+      <div class="badge" id="badge"></div>
+      <h2 id="title"></h2>
+      <p id="text"></p>
+      <div class="gesture" id="gesture"></div>
+    </section>
+
+    <section class="card ctrl" aria-label="Commandes">
+      <div class="row">
+        <button class="btn main" id="play" type="button">Pause</button>
+        <button class="btn" id="restart" type="button">Recommencer</button>
+      </div>
+      <label class="speed" for="seek">Avancer à la main
+        <input id="seek" type="range" min="0" max="1000" value="0" step="1">
+      </label>
+      <div class="chips" id="chips"></div>
+      <div class="speed"><label for="speed">Vitesse</label>
+        <select id="speed"><option value="0.6">Lente</option><option value="1" selected>Normale</option><option value="1.5">Rapide</option></select>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var NS="http://www.w3.org/2000/svg",G=$("g");
+function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+function ease(f){return f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2}
+function F(p,a,b){return clamp((p-a)/(b-a),0,1)}
+function el(tag,at,txt,parent){var e=document.createElementNS(NS,tag);for(var k in at)if(at[k]!=null)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;(parent||G).appendChild(e);return e}
+function T(x,y,txt,cls,op,anc,style){return el("text",{x:x,y:y,"class":cls,"text-anchor":anc||"start",opacity:op,style:style},txt)}
+/* Un texte en morceaux : [texte, classe, attributs]. */
+function TS(x,y,parts,cls,op,anc){var e=T(x,y,null,cls,op,anc);parts.forEach(function(p){var a=p[2]||{};a["class"]=p[1]||null;el("tspan",a,p[0],e)});return e}
+/* Une expression avec de vraies fractions (barre horizontale) : chaque morceau est soit une suite de [texte, classe],
+   soit {n: numérateur, d: dénominateur}. y est la ligne d'écriture ; la barre passe à mi-hauteur des chiffres. */
+function FR(x,y,items,cls,op,anc){if(op<=0)return;var g=el("g",{opacity:op}),cx=0,fs=0;
+  function fill(t,parts){parts.forEach(function(p){var a={};for(var k in (p[2]||{}))a[k]=p[2][k];a["class"]=p[1]||null;el("tspan",a,p[0],t)})}
+  items.forEach(function(it){
+    if(Array.isArray(it)){var t=el("text",{x:cx,y:0,"class":cls},null,g);fill(t,it);fs=fs||parseFloat(getComputedStyle(t).fontSize);cx+=t.getComputedTextLength()}
+    else{var n=el("text",{y:0,"class":cls,"text-anchor":"middle"},null,g),d=el("text",{y:0,"class":cls,"text-anchor":"middle"},null,g);fill(n,it.n);fill(d,it.d);
+      fs=fs||parseFloat(getComputedStyle(n).fontSize);var w=Math.max(n.getComputedTextLength(),d.getComputedTextLength())+fs*.35,m=cx+w/2,ax=-fs*.3;
+      n.setAttribute("x",m);n.setAttribute("y",ax-fs*.2);d.setAttribute("x",m);d.setAttribute("y",ax+fs*.9);
+      el("path",{d:"M"+(cx+fs*.1)+" "+ax+"H"+(cx+w-fs*.1),style:"fill:none;stroke-linecap:round;stroke:"+getComputedStyle(n).fill+";stroke-width:"+Math.max(1.6,fs*.06)},null,g);cx+=w}});
+  g.setAttribute("transform","translate("+(anc==="middle"?x-cx/2:anc==="end"?x-cx:x)+" "+y+")");return g}
+function H2(num){return {n:num,d:[["2"]]}} // « … divisé par 2 », en fraction
+function L(x1,y1,x2,y2,cls,op){return el("path",{d:"M"+x1+" "+y1+"L"+x2+" "+y2,"class":cls,opacity:op})}
+function R(x,y,w,h,cls,op,style){return el("rect",{x:x,y:y,width:w,height:h,"class":cls,opacity:op,style:style})}
+function poly(pts,cls,op){return el("path",{d:"M"+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1)}).join("L")+"Z","class":cls,opacity:op})}
+/* Tourner des points autour d'un centre (en degrés) : les demi-tours qui montrent que deux morceaux sont pareils. */
+function rot(pts,c,deg){var a=deg*Math.PI/180,co=Math.cos(a),si=Math.sin(a);
+  return pts.map(function(p){var dx=p[0]-c[0],dy=p[1]-c[1];return [c[0]+dx*co-dy*si,c[1]+dx*si+dy*co]})}
+function move(pts,dx,dy){return pts.map(function(p){return [p[0]+dx,p[1]+dy]})}
+function head(x,y,dx,dy,cls){var n=Math.hypot(dx,dy),ux=dx/n,uy=dy/n,s=13;
+  return el("path",{d:"M"+(x-ux*s-uy*s*.55)+" "+(y-uy*s+ux*s*.55)+"L"+x+" "+y+"L"+(x-ux*s+uy*s*.55)+" "+(y-uy*s-ux*s*.55),"class":cls})}
+function arrow(x1,y1,x2,y2,p,cls){if(p<=0)return;var x=x1+(x2-x1)*p,y=y1+(y2-y1)*p;L(x1,y1,x,y,cls);head(x1,y1,x1-x2,y1-y2,cls);head(x,y,x2-x1,y2-y1,cls)}
+/* Le petit carré de l'angle droit, au pied de la hauteur (sx : côté où on le dessine, +1 droite, -1 gauche). */
+function droit(x,y,sx,op,s){s=s||18;el("path",{d:"M"+(x+sx*s)+" "+y+"L"+(x+sx*s)+" "+(y-s)+"L"+x+" "+(y-s),"class":"x sk",opacity:op})}
+/* Un tracé qui se dessine le long de plusieurs points, avec le point rouge au bout. */
+function trace(pts,p,cls,dot){var tot=0,i,seg=[];for(i=0;i<pts.length-1;i++){var l=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);seg.push(l);tot+=l}
+  var left=tot*p,d="M"+pts[0][0]+" "+pts[0][1],tip=pts[0];
+  for(i=0;i<seg.length&&left>0;i++){var f=Math.min(1,left/seg[i]);tip=[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f];d+="L"+tip[0]+" "+tip[1];left-=seg[i]}
+  el("path",{d:d,"class":cls});if(dot&&p>0&&p<1)el("circle",{cx:tip[0],cy:tip[1],r:7,"class":"dot"})}
+
+/* Le tableau de conversion des unités d'AIRE : une colonne par unité, et DEUX chiffres par colonne
+   (1 m² = 100 dm² : on passe d'une unité à la suivante en multipliant par 100, soit deux rangs).
+   Le chiffre des unités va dans la moitié DROITE de la colonne ; la virgule se place juste après la colonne ; elle saute
+   de deux rangs par unité, et chaque saut est un « × 100 » (vers la droite) ou un « : 100 » (vers la gauche). */
+var UN=["km²","hm²","dam²","m²","dm²","cm²","mm²"];
+var TY=140,HH=50,DH=100,S=58,W=2*S,X0=450-7*S;
+function sp(s){var p=s.split(","),i=p[0];if(i.length>4)i=i.replace(/\B(?=(\d{3})+(?!\d))/g," ");return p.length>1?i+","+p[1]:i}
+/* Le modèle d'une transformation : où va chaque chiffre (par demi-colonne), quelles places reçoivent un zéro, ce qu'on lit. */
+function modele(num,from,to){
+  var p=num.replace(/ /g,"").split(","),ip=p[0],dp=p[1]||"",src=UN.indexOf(from),tgt=UN.indexOf(to),
+      sU=2*src+1,sT=2*tgt+1,cells={};
+  for(var i=0;i<ip.length;i++)cells[sU-(ip.length-1-i)]={d:ip[i]};
+  for(var j=0;j<dp.length;j++)cells[sU+1+j]={d:dp[j]};
+  var ks=Object.keys(cells).map(Number),first=Math.min.apply(null,ks),last=Math.max.apply(null,ks),
+      a=Math.min(first,sT),b=Math.max(last,sT);
+  for(var c=a;c<=b;c++)if(!cells[c])cells[c]={d:"0",z:true};
+  var ent="",dec="";for(c=a;c<=sT;c++)ent+=cells[c].d;for(c=sT+1;c<=b;c++)dec+=cells[c].d;
+  for(c=a;c<sT&&cells[c].d==="0";c++)cells[c].x=true;
+  for(c=b;c>sT&&cells[c].d==="0";c--)cells[c].x=true;
+  ent=ent.replace(/^0+(?=\d)/,"");dec=dec.replace(/0+$/,"");
+  return {cells:cells,src:src,tgt:tgt,sU:sU,sT:sT,res:ent+(dec?","+dec:""),k:tgt-src,unit:ip[ip.length-1]}}
+
+var NOMS=["Unité de départ","Unité d’arrivée","La valeur","La virgule","Les zéros"],
+    COLS=["--construct","--circle","--violet","--accent","--orange"];
+/* Un arc fléché entre deux bords de colonnes (de a vers b), avec son étiquette. */
+function arc(a,b,y,bas,txt,col,op){if(op<=0)return;var a2=a+(b>a?12:-12),b2=b-(b>a?12:-12),h=bas?32:-32;
+  el("path",{d:"M"+a2+" "+y+"Q"+(a2+b2)/2+" "+(y+h)+" "+b2+" "+y,"class":"x",opacity:op,style:"stroke:var("+col+")"});
+  head(b2,y,(b>a?6:-6),bas?-8:8,"x").setAttribute("style","stroke:var("+col+");opacity:"+op);
+  T((a+b)/2,y+(bas?50:-40),txt,"note",op,"middle","font-weight:700;fill:var("+col+")")}
+/* Le tableau vide : les unités en tête, deux cases par unité (séparées par un pointillé). */
+function grille(pt,src,tgt,p1,p2){
+  for(var c=0;c<7;c++){var x=X0+c*W,st="fill:var(--card)",col=null,v=0;
+    if(c===src&&p1>0){v=F(p1,0,.4);st="fill:var(--construct);fill-opacity:"+(.25*v);col="--construct"}
+    if(c===tgt&&p2>0){v=F(p2,0,.4);st="fill:var(--circle);fill-opacity:"+(.27*v);col="--circle"}
+    R(x,TY,W,HH,null,pt,st+";stroke:var(--line);stroke-width:1.5");
+    R(x,TY+HH,W,DH,null,pt,"fill:var(--paper);stroke:var(--line);stroke-width:1.5");
+    el("path",{d:"M"+(x+S)+" "+(TY+HH+8)+"V"+(TY+HH+DH-8),opacity:pt,style:"fill:none;stroke:var(--line);stroke-width:1.5;stroke-dasharray:5 6"});
+    T(x+W/2,TY+35,UN[c],"hd",pt,"middle","font-size:26px"+(col?";fill:var("+col+")":""));
+    if(col){R(x+2,TY+2,W-4,HH+DH-4,null,v,"fill:none;stroke:var("+col+");stroke-width:4").setAttribute("rx","6");
+      T(x+W/2,TY-14,c===tgt?"arrivée":"départ","note",v,"middle","font-weight:600;fill:var("+col+")")}}}
+/* Le tableau, étape par étape. p : [tableau, 1, 2, 3, 4, 5, lecture]. */
+function conv5(m,p,cache){
+  var pt=p[0],p1=p[1],p2=p[2],p3=p[3],p4=p[4],p5=p[5],pr=p[6];if(pt<=0)return;
+  grille(pt,m.src,m.tgt,p1,p2);
+  for(var c in m.cells){c=+c;var e=m.cells[c],op=e.z?F(p5,0,.6):F(p3,.1,.6);if(op<=0)continue;
+    if(e.x&&pr>0)op*=1-.7*F(pr,0,.5);
+    T(X0+(c+.5)*S,TY+HH+70,e.d,"big",op,"middle","font-size:50px"+(e.z?";fill:var(--orange);font-weight:600":""))}
+  // la virgule : posée juste après la colonne de départ (3), puis elle saute de colonne en colonne, deux rangs à la fois (4)
+  var vs=X0+(m.sU+1)*S,k=Math.abs(m.k),sg=m.k>0?1:-1,mv=F(p4,0,.85)*k,j=Math.min(Math.floor(mv),k-1),fr=k?mv-j:0;
+  if(k&&mv>=k){j=k-1;fr=1}
+  var vx=vs+sg*W*(k?j+ease(fr):0),hop=k?Math.sin(Math.PI*fr)*(fr<1&&p4>0?78:0):0;
+  if(p3>0)T(vx,TY+HH+78-hop,",","big",F(p3,.4,.8)*(cache&&p4<=0?.5+.5*F(p3,.8,1):1),"middle","font-size:66px;font-weight:700;fill:var(--accent)");
+  // un arc par saut : « × 100 » vers la droite, « : 100 » vers la gauche
+  if(p4>0)for(var i=0;i<k;i++){var op=F(mv,i,i+.3);if(op<=0)continue;var a=vs+sg*W*i;
+    arc(a,a+sg*W,TY+HH+DH+22,true,sg>0?"× 100":": 100",sg>0?"--orange":"--construct",op)}
+  if(p4>0&&k){var sy=sg>0?"×":":",ch=new Array(k).fill(sy+" 100").join(" ");
+    T(450,TY+HH+DH+110,k+" saut"+(k>1?"s":"")+" de 2 rangs "+(sg>0?"vers la droite":"vers la gauche")+", soit "+ch+(k>1?" = "+sy+" "+sp("1"+new Array(2*k+1).join("0")):""),"note",F(p4,.85,1),"middle","fill:var(--accent);font-weight:600")}}
+/* Les 5 pastilles, en ligne en bas de la scène : chacune s'allume à son étape. */
+function pastilles(q,cur){var w=164,g=8,x0=450-(5*w+4*g)/2,y=468;
+  for(var i=0;i<5;i++){var v=q(i+1),op=F(v,0,.3);if(op<=0)continue;var col="var("+COLS[i]+")",x=x0+i*(w+g),on=i===cur;
+    R(x,y,w,64,null,op,"fill:"+col+";fill-opacity:"+(on?.26:.12)+";stroke:"+col+";stroke-width:"+(on?3.5:1.5)).setAttribute("rx","12");
+    T(x+w/2,y+27,String(i+1),"hd",op,"middle","font-size:22px;fill:"+col);
+    T(x+w/2,y+52,NOMS[i],"note",op,"middle","font-size:18px;font-weight:600;fill:"+col)}}
+/* Une partie : un exemple déroulé en 5 étapes. */
+function exemple(o){var m=modele(o.num,o.from,o.to);if(m.res!==o.res.replace(/ /g,""))throw new Error(m.res+" ≠ "+o.res);
+  var k=Math.abs(m.k),op=m.k>0?"× 100":": 100";
+  return {chip:o.chip,badge:o.badge,title:o.title,text:o.text,
+   acts:[[2600,"On veut écrire "+o.num+" "+o.from+" en "+o.to+"."],
+         [2800,"1 · On indique l’unité de départ : les "+o.from+"."],
+         [2800,"2 · On indique l’unité d’arrivée : les "+o.to+"."],
+         [4000,"3 · On note la valeur dans l’unité de départ : le chiffre des unités ("+m.unit+") va dans la case de DROITE des "+o.from+", la virgule juste après."+(o.cache?" Pas de virgule écrite ? Elle est cachée juste après le chiffre des unités.":"")],
+         [2600+1600*k,"4 · On déplace la virgule dans l’unité d’arrivée : elle saute de 2 rangs à chaque unité. "+k+" saut"+(k>1?"s":"")+", "+(k>1?"chaque fois ":"")+op+"."],
+         [3400,"5 · On ajoute les zéros nécessaires pour écrire le nombre dans la nouvelle unité."],
+         [4000,"On lit le résultat : "+o.num+" "+o.from+" = "+o.res+" "+o.to+"."]],
+   draw:function(q){var cur=-1;for(var i=1;i<=5;i++)if(q(i)>0)cur=i-1;if(q(6)>0)cur=-1;
+     var r=F(q(6),0,.4);
+     TS(450,72,[[sp(o.num)+" "+o.from+" = "],["?","ta"],[" "+o.to]],"eq",F(q(0),0,.4)*(1-r),"middle");
+     if(r>0)T(450,72,sp(o.num)+" "+o.from+" = "+sp(o.res)+" "+o.to,"eq r",r,"middle","font-size:40px");
+     conv5(m,[F(q(0),.2,.7),q(1),q(2),q(3),q(4),q(5),q(6)],o.cache);
+     if(o.cache&&q(3)>0&&q(4)<=0)T(450,TY+HH+DH+52,"la virgule cachée : "+o.num+" = "+o.num+",","note",F(q(3),.5,.9),"middle","fill:var(--accent);font-weight:600");
+     pastilles(q,cur)}}}
+
+var STEPS=[
+{chip:"Pourquoi 100 ?",badge:"Le carré de 1 dm de côté",title:"Pourquoi 1 dm² = 100 cm² ?",
+ text:"Un carré de 1 dm de côté mesure 1 dm². Son côté mesure aussi 10 cm : on y range 10 rangées de 10 petits carrés de 1 cm². 10 × 10 = 100, donc 1 dm² = 100 cm².",
+ acts:[[3000,"Un carré de 1 dm de côté : son aire est 1 dm²."],
+       [3200,"Son côté mesure 1 dm, c’est-à-dire 10 cm."],
+       [3400,"On le découpe en petits carrés de 1 cm de côté : chacun mesure 1 cm²."],
+       [5200,"On les compte rangée par rangée : 10 rangées de 10."],
+       [4200,"10 × 10 = 100 : 1 dm² = 100 cm². Pour les aires, on passe d’une unité à la suivante en multipliant par 100."]],
+ draw:function(q){var a=q(0),b=q(1),c=q(2),d=q(3),e=q(4),X=110,Y=140,C=30,N=10,Z=C*N;
+  if(a<=0)return;
+  R(X,Y,Z,Z,null,F(a,0,.5),"fill:var(--construct);fill-opacity:.14;stroke:var(--construct);stroke-width:4");
+  T(X+Z/2,Y+Z/2+12,"1 dm²","big",F(a,.3,.8)*(1-F(c,0,.4)),"middle","fill:var(--construct)");
+  // les côtés : 1 dm, puis 10 cm
+  var u=F(b,0,.5);T(X+Z/2,Y-18,b>.5?"1 dm = 10 cm":"1 dm","lbl",F(a,.4,.9),"middle","fill:var(--construct)");
+  T(X-16,Y+Z/2,"1 dm","lbl",F(a,.4,.9),"end","fill:var(--construct)");
+  for(var i=1;i<N;i++){var v=F(b,i*.05,i*.05+.3);if(v<=0)continue;L(X+i*C,Y-6,X+i*C,Y+6,"x sk",v)}
+  // le quadrillage en cm²
+  for(i=1;i<N;i++){var g=F(c,i*.04,i*.04+.4);if(g<=0)continue;L(X+i*C,Y,X+i*C,Y+Z,"th sm",g);L(X,Y+i*C,X+Z,Y+i*C,"th sm",g)}
+  if(c>0)R(X+2,Y+2,C-4,C-4,null,F(c,.5,.9)*(1-F(d,0,.1)),"fill:var(--orange);fill-opacity:.5");
+  if(c>0)T(X+Z+24,Y+C/2+8,"← 1 cm²","note",F(c,.5,.9)*(1-F(d,0,.1)),null,"fill:var(--orange);font-weight:700");
+  // on remplit rangée par rangée
+  var rows=d*N,full=Math.floor(rows);
+  for(var r=0;r<Math.min(N,Math.ceil(rows));r++){var w=r<full?1:rows-full;
+    R(X,Y+r*C,Z*w,C,null,1,"fill:var(--orange);fill-opacity:.32")}
+  if(d>0){var n=Math.min(N,full);T(X+Z/2,Y+Z+42,n+" rangée"+(n>1?"s":"")+" de 10","note",F(d,0,.1),"middle","font-weight:600;fill:var(--orange)");
+    for(r=0;r<Math.min(N,full);r++)T(X+Z+24,Y+r*C+C/2+8,String((r+1)*10),"note",.85,null,"font-size:19px;fill:var(--muted)")}
+  // la conclusion
+  var f=F(e,0,.3),g2=F(e,.35,.7);
+  T(640,260,"10 × 10 = 100","eq",f,"middle","font-size:40px");
+  T(640,330,"1 dm² = 100 cm²","eq r",f,"middle","font-size:42px");
+  T(640,410,"De même :","note",g2,"middle","font-weight:600");
+  T(640,450,"1 m² = 100 dm²","eq",g2,"middle");T(640,492,"1 cm² = 100 mm²","eq",g2,"middle")}},
+
+{chip:"Le tableau",badge:"Le tableau des unités d’aire",title:"Le tableau des unités d’aire",
+ text:"Une colonne par unité, du km² au mm², et DEUX chiffres par colonne. Vers la droite, chaque unité est 100 fois plus petite : on multiplie par 100. Vers la gauche, on divise par 100.",
+ acts:[[3000,"Le tableau : une colonne par unité d’aire, du km² au mm²."],
+       [3600,"Deux cases par colonne : on écrit deux chiffres par unité."],
+       [4600,"Vers la droite, on multiplie par 100 : 1 m² = 100 dm² = 10 000 cm²."],
+       [4600,"Vers la gauche, on divise par 100 : 10 000 cm² = 100 dm² = 1 m²."],
+       [3400,"Pour changer d’unité, on suit toujours les 5 étapes."]],
+ draw:function(q){var o=q(0),c=q(1),d=q(2),e=q(3),f=q(4);
+  grille(F(o,0,.6),-1,-1,0,0);
+  for(var i=0;i<7;i++){var v=F(c,i*.08,i*.08+.4);if(v<=0)continue;var x=X0+i*W;
+    R(x+4,TY+HH+4,S-8,DH-8,null,v*(1-F(d,0,.3)),"fill:var(--violet);fill-opacity:.14");R(x+S+4,TY+HH+4,S-8,DH-8,null,v*(1-F(d,0,.3)),"fill:var(--violet);fill-opacity:.14")}
+  T(450,TY+HH+DH/2+10,"2 chiffres par unité","hd",F(c,.4,.8)*(1-F(d,0,.3)),"middle","fill:var(--violet)");
+  // vers la droite : × 100 (au-dessous), vers la gauche : : 100 (au-dessous aussi, plus bas)
+  for(i=0;i<6;i++){var a=X0+(i+.5)*W,b=X0+(i+1.5)*W;
+    arc(a,b,TY+HH+DH+20,true,"× 100","--orange",F(d,i*.1,i*.1+.35));
+    arc(b,a,TY+HH+DH+100,true,": 100","--construct",F(e,(5-i)*.1,(5-i)*.1+.35))}
+  T(450,72,"1 m² = 100 dm² = 10 000 cm²","eq",F(d,.6,1)*(1-F(e,0,.2)),"middle");
+  T(450,72,"10 000 cm² = 100 dm² = 1 m²","eq",F(e,.6,1)*(1-F(f,0,.2)),"middle");
+  var w5=164,g=8,X5=450-(5*w5+4*g)/2;
+  for(i=0;i<5;i++){var op=F(f,i*.12,i*.12+.3);if(op<=0)continue;var col="var("+COLS[i]+")",x=X5+i*(w5+g);
+    R(x,468,w5,64,null,op,"fill:"+col+";fill-opacity:.12;stroke:"+col+";stroke-width:1.5").setAttribute("rx","12");
+    T(x+w5/2,495,String(i+1),"hd",op,"middle","font-size:22px;fill:"+col);T(x+w5/2,520,NOMS[i],"note",op,"middle","font-size:18px;font-weight:600;fill:"+col)}}},
+
+exemple({num:"3,5",from:"m²",to:"cm²",res:"35 000",chip:"Vers plus petit : 3,5 m² → cm²",badge:"Vers une unité plus petite (× 100)",title:"Les 5 étapes : 3,5 m² en cm²",
+ text:"1 · Unité de départ : m². 2 · Unité d’arrivée : cm². 3 · On note 3,5 : le 3 dans la case de droite des m², la virgule juste après. 4 · La virgule saute deux fois de 2 rangs vers la droite : × 100 × 100. 5 · On ajoute les zéros : 3,5 m² = 35 000 cm²."}),
+
+exemple({num:"450",from:"cm²",to:"m²",res:"0,045",chip:"Vers plus grand : 450 cm² → m²",badge:"Vers une unité plus grande (: 100)",title:"450 cm² en m²",
+ text:"La virgule saute deux fois de 2 rangs vers la gauche : : 100 : 100. Les cases vides reçoivent des zéros, jusqu’à la case de droite des m² : on écrit « 0, ». 450 cm² = 0,045 m²."}),
+
+exemple({num:"6",from:"m²",to:"dm²",res:"600",cache:true,chip:"Sans virgule : 6 m² → dm²",badge:"La virgule cachée",title:"6 m² en dm²",
+ text:"6 n’a pas de virgule écrite : elle est cachée juste après le chiffre des unités (6 = 6,). Elle saute une fois de 2 rangs vers la droite (× 100), puis on ajoute deux zéros : 6 m² = 600 dm²."}),
+
+{chip:"À retenir",badge:"Récapitulatif",title:"À retenir : 2 chiffres par unité, toujours les 5 étapes",
+ text:"1 · L’unité de départ. 2 · L’unité d’arrivée. 3 · La valeur, notée dans l’unité de départ. 4 · On déplace la virgule : 2 rangs par unité (× 100 vers la droite, : 100 vers la gauche). 5 · On ajoute les zéros nécessaires.",
+ acts:[[2200,"1 · L’unité de départ."],[2200,"2 · L’unité d’arrivée."],[2400,"3 · On note la valeur dans l’unité de départ."],
+       [3000,"4 · On déplace la virgule : 2 rangs par unité."],[2600,"5 · On ajoute les zéros nécessaires."],[3600,"Pour les aires : × 100 vers la droite, : 100 vers la gauche."]],
+ draw:function(q){var m=modele("3,5","m²","cm²"),Y0=60,H=82;
+  for(var i=0;i<5;i++){var v=q(i),op=F(v,0,.3);if(op<=0)continue;var col="var("+COLS[i]+")",y=Y0+i*(H+12);
+    R(40,y,400,H,null,op,"fill:"+col+";fill-opacity:.13;stroke:"+col+";stroke-width:2").setAttribute("rx","14");
+    T(78,y+56,String(i+1),"tag",op,"middle","fill:"+col);T(112,y+54,NOMS[i],"tag",op,null,"font-size:30px;fill:"+col)}
+  var keep=G;G=el("g",{transform:"translate(449 80) scale(.5)"});
+  conv5(m,[F(q(0),0,.3),q(0),q(1),q(2),q(3),q(4),q(5)]);G=keep;
+  T(672,330,"3,5 m² = 35 000 cm²","eq r",F(q(5),0,.4),"middle");
+  T(672,400,"× 100 vers la droite","hd",F(q(5),.3,.7),"middle","fill:var(--orange)");
+  T(672,440,": 100 vers la gauche","hd",F(q(5),.3,.7),"middle","fill:var(--construct)")}}
+];
+
+
+/* Le déroulé : chaque partie est une suite de gestes ; le temps dit où l'on en est. */
+var START=[],total=0;
+STEPS.forEach(function(s){START.push(total);s.dur=s.acts.reduce(function(a,b){return a+b[0]},0);total+=s.dur});
+function locate(t){t=clamp(t,0,total);var i=STEPS.length-1;while(i>0&&START[i]>t)i--;var s=STEPS[i],l=t-START[i],a=0;
+  while(a<s.acts.length-1&&l>=s.acts[a][0]){l-=s.acts[a][0];a++}return {i:i,a:a,p:clamp(l/s.acts[a][0],0,1)}}
+var shown=-1,shownAct=-1;
+function render(t){var w=locate(t),s=STEPS[w.i];
+  while(G.firstChild)G.removeChild(G.firstChild);
+  s.draw(function(k){return k<w.a?1:k>w.a?0:w.p});
+  if(w.i!==shown){shown=w.i;shownAct=-1;$("badge").textContent=s.badge;$("title").textContent=s.title;$("text").textContent=s.text;
+    [].forEach.call($("chips").children,function(c,j){c.classList.toggle("on",j===w.i);c.setAttribute("aria-current",j===w.i?"step":"false")})}
+  if(w.a!==shownAct){shownAct=w.a;$("gesture").textContent=s.acts[w.a][1]}
+  $("seek").value=Math.round(1000*t/total)}
+
+STEPS.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.className="chip";
+  b.innerHTML="<b>"+(i+1)+"</b><span></span>";b.lastChild.textContent=s.chip;
+  b.onclick=function(){time=START[i];setPlaying(true)};$("chips").appendChild(b)});
+
+var time=0,last=0,playing=true,speed=1;
+function setPlaying(v){playing=v;$("play").textContent=v?"Pause":"Lecture"}
+$("play").onclick=function(){if(!playing&&time>=total)time=0;setPlaying(!playing)};
+$("restart").onclick=function(){time=0;setPlaying(true)};
+$("seek").oninput=function(){time=this.value/1000*total;render(time)};
+$("speed").onchange=function(){speed=parseFloat(this.value)};
+function frame(ts){if(playing){time+=(ts-last)*speed;if(time>=total){time=total;setPlaying(false)}}last=ts;render(time);requestAnimationFrame(frame)}
+requestAnimationFrame(function(ts){last=ts;frame(ts)});
+})();
+</script>
+</body>
+</html>

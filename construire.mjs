@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const SORTIE = resolve(ICI, 'docs');
-const VERSION = '2026-12-10a';
+const VERSION = '2026-12-10b';
 
 const TUILES = [
 	{
@@ -120,7 +120,11 @@ const TUILES = [
 				rubriques: [
 					{
 						titre: '',
-						animations: [{ source: 'GM_Changer_Unites.html', fichier: 'changer-unites.html' }]
+						animations: [
+							{ source: 'GM_Changer_Unites.html', fichier: 'changer-unites.html' },
+							// (10.12 : les aires — deux chiffres par unité, la virgule saute de 2 rangs, × 100 ou : 100.)
+							{ source: 'GM_Changer_Unites_Aires.html', fichier: 'changer-unites-aires.html' }
+						]
 					}
 				]
 			},

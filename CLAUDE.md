@@ -49,6 +49,11 @@ validées par l'enseignant, enregistrées dans `E:/Ecole/Maths_F/` (`GM_*.html`)
 - « Changement d'unité » (`grandeurs-unites.html`, 30.11) : « Changer d'unité de longueur », la méthode de
   l'enseignant en 5 étapes, toujours dans cet ordre : 1 unité de départ, 2 unité d'arrivée, 3 la valeur, 4 la virgule
   dans l'unité d'arrivée, 5 les zéros (tableau km … mm, pastilles bleu/vert/violet/rouge/orange).
+  Et « Changer d'unité d'aire » (`GM_Changer_Unites_Aires.html`, 10.12) : mêmes 5 étapes, DEUX chiffres par unité, la
+  virgule saute de 2 rangs par unité, avec « × 100 » vers la droite et « : 100 » vers la gauche (l'enseignant écrit la
+  division « : »). Une version où l'élève essaie ses propres valeurs (`GM_Changer_Unites_Aires_Essai.html`) attend la
+  validation de l'enseignant ; E: étant débranché le 10.12, elle est dans `C:/Users/Enseignant/Desktop/MAT/Application_F/`,
+  à recopier sur E: à son retour.
 
 - « S’entraîner » (`grandeurs-entrainement.html`, 07.12) : « S’entraîner : aires et périmètres », une feuille écrite par
   Claude d’après GM26, 28, 29, 30, 31 (`GM_Entrainement_Aires.html` + `.pdf` A4 sur E:, générés par un script du
