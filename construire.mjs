@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const SORTIE = resolve(ICI, 'docs');
-const VERSION = '2026-12-10b';
+const VERSION = '2026-12-10c';
 
 const TUILES = [
 	{
@@ -123,7 +123,9 @@ const TUILES = [
 						animations: [
 							{ source: 'GM_Changer_Unites.html', fichier: 'changer-unites.html' },
 							// (10.12 : les aires — deux chiffres par unité, la virgule saute de 2 rangs, × 100 ou : 100.)
-							{ source: 'GM_Changer_Unites_Aires.html', fichier: 'changer-unites-aires.html' }
+							{ source: 'GM_Changer_Unites_Aires.html', fichier: 'changer-unites-aires.html' },
+							// (10.12 : la même, mais l'élève choisit ses valeurs et peut écrire sa réponse avant de regarder.)
+							{ source: 'GM_Changer_Unites_Aires_Essai.html', fichier: 'changer-unites-aires-essai.html' }
 						]
 					}
 				]

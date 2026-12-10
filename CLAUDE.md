@@ -51,9 +51,10 @@ validées par l'enseignant, enregistrées dans `E:/Ecole/Maths_F/` (`GM_*.html`)
   dans l'unité d'arrivée, 5 les zéros (tableau km … mm, pastilles bleu/vert/violet/rouge/orange).
   Et « Changer d'unité d'aire » (`GM_Changer_Unites_Aires.html`, 10.12) : mêmes 5 étapes, DEUX chiffres par unité, la
   virgule saute de 2 rangs par unité, avec « × 100 » vers la droite et « : 100 » vers la gauche (l'enseignant écrit la
-  division « : »). Une version où l'élève essaie ses propres valeurs (`GM_Changer_Unites_Aires_Essai.html`) attend la
-  validation de l'enseignant ; E: étant débranché le 10.12, elle est dans `C:/Users/Enseignant/Desktop/MAT/Application_F/`,
-  à recopier sur E: à son retour.
+  division « : »). Et « Changer d'unité d'aire : à toi ! » (`GM_Changer_Unites_Aires_Essai.html`, 10.12) : l'élève choisit le nombre
+  et les unités, peut écrire sa réponse, puis regarde les 5 étapes avec ses valeurs. E: étant débranché le 10.12, ce
+  fichier n'existe que dans `sources/grandeurs/` et `C:/Users/Enseignant/Desktop/MAT/Application_F/` : à recopier dans
+  `E:/Ecole/Maths_F/` au retour du disque, AVANT de reconstruire.
 
 - « S’entraîner » (`grandeurs-entrainement.html`, 07.12) : « S’entraîner : aires et périmètres », une feuille écrite par
   Claude d’après GM26, 28, 29, 30, 31 (`GM_Entrainement_Aires.html` + `.pdf` A4 sur E:, générés par un script du

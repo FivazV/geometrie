@@ -2,7 +2,7 @@
 // LES PAGES : le réseau d'abord — avec une connexion, l'élève voit toujours la dernière version, sans rien rafraîchir ;
 // sans connexion (ou si le réseau traîne plus de 4 secondes), la copie gardée sur le téléphone.
 // LE RESTE (polices, icônes) : la copie gardée d'abord, rafraîchie en arrière-plan.
-const CACHE = 'geometrie-2026-12-10b';
+const CACHE = 'geometrie-2026-12-10c';
 const FICHIERS = [
 	"./",
 	"index.html",
@@ -35,6 +35,7 @@ const FICHIERS = [
 	"grandeurs-unites.html",
 	"changer-unites.html",
 	"changer-unites-aires.html",
+	"changer-unites-aires-essai.html",
 	"grandeurs-entrainement.html",
 	"entrainement-aires.html",
 	"entrainement-correction-1.html",
