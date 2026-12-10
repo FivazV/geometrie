@@ -1,0 +1,395 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html{color-scheme:light}body{margin:0}</style>
+<title>Correction 1 – Aires de triangles</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&family=Newsreader:ital,wght@1,500&display=swap">
+<style>
+/* Grandeurs et mesures — S’entraîner, Correction 1 – Aires de triangles (07.12.2026). Même mise en page que le triangle : dh en bleu, dv en vert, morceaux déplacés en orange. */
+:root{
+  --desk:#dde4ea; --paper:#fdfdfb; --grid:#d5e0ec;
+  --ink:#1d2733; --muted:#566272; --line:#c3ceda;
+  --accent:#e0452b; --circle:#17825f; --construct:#2563a8; --orange:#d97706; --violet:#7c4dde;
+  --card:#f3f6f9; --chip:#e6ecf2; --chip-on:#1d2733; --chip-on-fg:#ffffff;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --f-math:"Newsreader","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#12171c; --paper:#232b33; --grid:#2d3843;
+  --ink:#e8edf2; --muted:#9aa8b6; --line:#35414d;
+  --accent:#ff6b4f; --circle:#4fd1a1; --construct:#6fb0f0; --orange:#f0a03c; --violet:#a98bf5;
+  --card:#1a2027; --chip:#252e37; --chip-on:#e8edf2; --chip-on-fg:#12171c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#12171c; --paper:#232b33; --grid:#2d3843;
+  --ink:#e8edf2; --muted:#9aa8b6; --line:#35414d;
+  --accent:#ff6b4f; --circle:#4fd1a1; --construct:#6fb0f0; --orange:#f0a03c; --violet:#a98bf5;
+  --card:#1a2027; --chip:#252e37; --chip-on:#e8edf2; --chip-on-fg:#12171c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--desk);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin-inline:auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.1;margin:0;text-wrap:balance}
+.sub{margin:4px 0 0;color:var(--muted);max-width:60ch}
+.stage{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper);box-shadow:0 10px 30px rgba(10,20,30,.14)}
+.stage svg{display:block;width:100%;height:auto}
+.panel{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel>.card:first-child{min-height:280px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.badge{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card h2{font-family:var(--f-display);font-size:1.3rem;line-height:1.2;margin:4px 0 6px;text-wrap:balance}
+.card p{margin:0 0 8px}
+.gesture{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-weight:500}
+.gesture::before{content:"";flex:none;width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--accent)}
+.ctrl{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{font:inherit;color:var(--ink)}
+.btn{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600}
+.btn.main{background:var(--chip-on);color:var(--chip-on-fg);border-color:var(--chip-on);min-width:7.5rem}
+.btn:focus-visible,.chip:focus-visible,select:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--construct);outline-offset:2px}
+.chips{display:flex;flex-direction:column;gap:6px}
+.chip{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--chip);border-radius:10px;padding:8px 12px;cursor:pointer;min-width:0}
+.chip b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-size:.8rem}
+.chip.on{background:var(--chip-on);color:var(--chip-on-fg);border-color:var(--chip-on)}
+.chip.on b{background:var(--accent);border-color:var(--accent);color:#fff}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.speed{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.9rem}
+select{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+@media (max-width:720px){.panel{grid-template-columns:minmax(0,1fr)}}
+/* La scène */
+.pl,.x,.th{fill:none;stroke-linecap:round;stroke-linejoin:round}.pl{stroke-width:3.4}.x{stroke-width:2.4}.th{stroke-width:1.2}
+.sk{stroke:var(--ink)}.sm{stroke:var(--muted)}.sa{stroke:var(--accent)}.sc{stroke:var(--construct)}.sg{stroke:var(--circle)}.so{stroke:var(--orange)}.ds{stroke-dasharray:8 7}
+.fc{fill:var(--construct);fill-opacity:.16;stroke:none}.fo{fill:var(--orange);fill-opacity:.32;stroke:none}.fg{fill:var(--circle);fill-opacity:.14;stroke:none}.fa{fill:var(--accent);fill-opacity:.22}
+.dot{fill:var(--accent)}
+.lbl{font-family:var(--f-math);font-style:italic;font-weight:500;font-size:28px;fill:var(--ink)}
+.eq{font-family:var(--f-math);font-size:31px;fill:var(--ink)}.eq.r{fill:var(--accent);font-weight:600}
+.hd{font-family:var(--f-display);font-size:27px;font-weight:700;fill:var(--ink)}
+.note{font-family:var(--f-body);font-size:23px;fill:var(--muted)}
+.big{font-family:var(--f-math);font-size:42px;fill:var(--ink)}
+.tag{font-family:var(--f-display);font-size:32px;font-weight:700}
+#g text{white-space:pre}
+.tag5{font-family:var(--f-display);font-size:17px;font-weight:700}
+.eq5s{font-family:var(--f-math);font-size:26px;fill:var(--ink)}.eq5xs{font-family:var(--f-math);font-size:22px;fill:var(--ink)}
+.ta{fill:var(--accent)}.tc{fill:var(--construct)}.tg{fill:var(--circle)}.to{fill:var(--orange)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>Correction 1 – Aires de triangles</h1>
+    <p class="sub">Pour chaque triangle : une base, sa hauteur, puis les 5 éléments du calcul. Tu peux mettre en pause, avancer à la main ou choisir une partie.</p>
+  </header>
+
+  <div class="stage">
+  <svg id="scene" viewBox="0 0 900 600" role="img" aria-label="Animation : correction de l’aire des triangles ABC, DEF et KLM.">
+    <defs>
+      <pattern id="g1" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" style="stroke:var(--grid)" stroke-width="1"/></pattern>
+    </defs>
+    <rect width="900" height="600" style="fill:var(--paper)"/>
+    <rect width="900" height="600" fill="url(#g1)"/>
+    <g id="g"></g>
+  </svg>
+  </div>
+
+  <div class="panel">
+    <section class="card" aria-live="polite">
+      <div class="badge" id="badge"></div>
+      <h2 id="title"></h2>
+      <p id="text"></p>
+      <div class="gesture" id="gesture"></div>
+    </section>
+
+    <section class="card ctrl" aria-label="Commandes">
+      <div class="row">
+        <button class="btn main" id="play" type="button">Pause</button>
+        <button class="btn" id="restart" type="button">Recommencer</button>
+      </div>
+      <label class="speed" for="seek">Avancer à la main
+        <input id="seek" type="range" min="0" max="1000" value="0" step="1">
+      </label>
+      <div class="chips" id="chips"></div>
+      <div class="speed"><label for="speed">Vitesse</label>
+        <select id="speed"><option value="0.6">Lente</option><option value="1" selected>Normale</option><option value="1.5">Rapide</option></select>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var NS="http://www.w3.org/2000/svg",G=$("g");
+function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+function ease(f){return f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2}
+function F(p,a,b){return clamp((p-a)/(b-a),0,1)}
+function el(tag,at,txt,parent){var e=document.createElementNS(NS,tag);for(var k in at)if(at[k]!=null)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;(parent||G).appendChild(e);return e}
+function T(x,y,txt,cls,op,anc,style){return el("text",{x:x,y:y,"class":cls,"text-anchor":anc||"start",opacity:op,style:style},txt)}
+/* Un texte en morceaux : [texte, classe, attributs]. */
+function TS(x,y,parts,cls,op,anc){var e=T(x,y,null,cls,op,anc);parts.forEach(function(p){var a=p[2]||{};a["class"]=p[1]||null;el("tspan",a,p[0],e)});return e}
+/* Une expression avec de vraies fractions (barre horizontale) : chaque morceau est soit une suite de [texte, classe],
+   soit {n: numérateur, d: dénominateur}. y est la ligne d'écriture ; la barre passe à mi-hauteur des chiffres. */
+function FR(x,y,items,cls,op,anc){if(op<=0)return;var g=el("g",{opacity:op}),cx=0,fs=0;
+  function fill(t,parts){parts.forEach(function(p){var a={};for(var k in (p[2]||{}))a[k]=p[2][k];a["class"]=p[1]||null;el("tspan",a,p[0],t)})}
+  items.forEach(function(it){
+    if(Array.isArray(it)){var t=el("text",{x:cx,y:0,"class":cls},null,g);fill(t,it);fs=fs||parseFloat(getComputedStyle(t).fontSize);cx+=t.getComputedTextLength()}
+    else{var n=el("text",{y:0,"class":cls,"text-anchor":"middle"},null,g),d=el("text",{y:0,"class":cls,"text-anchor":"middle"},null,g);fill(n,it.n);fill(d,it.d);
+      fs=fs||parseFloat(getComputedStyle(n).fontSize);var w=Math.max(n.getComputedTextLength(),d.getComputedTextLength())+fs*.35,m=cx+w/2,ax=-fs*.3;
+      n.setAttribute("x",m);n.setAttribute("y",ax-fs*.2);d.setAttribute("x",m);d.setAttribute("y",ax+fs*.9);
+      el("path",{d:"M"+(cx+fs*.1)+" "+ax+"H"+(cx+w-fs*.1),style:"fill:none;stroke-linecap:round;stroke:"+getComputedStyle(n).fill+";stroke-width:"+Math.max(1.6,fs*.06)},null,g);cx+=w}});
+  g.setAttribute("transform","translate("+(anc==="middle"?x-cx/2:anc==="end"?x-cx:x)+" "+y+")");return g}
+function H2(num){return {n:num,d:[["2"]]}} // « … divisé par 2 », en fraction
+function L(x1,y1,x2,y2,cls,op){return el("path",{d:"M"+x1+" "+y1+"L"+x2+" "+y2,"class":cls,opacity:op})}
+function R(x,y,w,h,cls,op,style){return el("rect",{x:x,y:y,width:w,height:h,"class":cls,opacity:op,style:style})}
+function poly(pts,cls,op){return el("path",{d:"M"+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1)}).join("L")+"Z","class":cls,opacity:op})}
+/* Tourner des points autour d'un centre (en degrés) : les demi-tours qui montrent que deux morceaux sont pareils. */
+function rot(pts,c,deg){var a=deg*Math.PI/180,co=Math.cos(a),si=Math.sin(a);
+  return pts.map(function(p){var dx=p[0]-c[0],dy=p[1]-c[1];return [c[0]+dx*co-dy*si,c[1]+dx*si+dy*co]})}
+function move(pts,dx,dy){return pts.map(function(p){return [p[0]+dx,p[1]+dy]})}
+function head(x,y,dx,dy,cls){var n=Math.hypot(dx,dy),ux=dx/n,uy=dy/n,s=13;
+  return el("path",{d:"M"+(x-ux*s-uy*s*.55)+" "+(y-uy*s+ux*s*.55)+"L"+x+" "+y+"L"+(x-ux*s+uy*s*.55)+" "+(y-uy*s-ux*s*.55),"class":cls})}
+function arrow(x1,y1,x2,y2,p,cls){if(p<=0)return;var x=x1+(x2-x1)*p,y=y1+(y2-y1)*p;L(x1,y1,x,y,cls);head(x1,y1,x1-x2,y1-y2,cls);head(x,y,x2-x1,y2-y1,cls)}
+/* Le petit carré de l'angle droit, au pied de la hauteur (sx : côté où on le dessine, +1 droite, -1 gauche). */
+function droit(x,y,sx,op,s){s=s||18;el("path",{d:"M"+(x+sx*s)+" "+y+"L"+(x+sx*s)+" "+(y-s)+"L"+x+" "+(y-s),"class":"x sk",opacity:op})}
+/* Un tracé qui se dessine le long de plusieurs points, avec le point rouge au bout. */
+function trace(pts,p,cls,dot){var tot=0,i,seg=[];for(i=0;i<pts.length-1;i++){var l=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);seg.push(l);tot+=l}
+  var left=tot*p,d="M"+pts[0][0]+" "+pts[0][1],tip=pts[0];
+  for(i=0;i<seg.length&&left>0;i++){var f=Math.min(1,left/seg[i]);tip=[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f];d+="L"+tip[0]+" "+tip[1];left-=seg[i]}
+  el("path",{d:d,"class":cls});if(dot&&p>0&&p<1)el("circle",{cx:tip[0],cy:tip[1],r:7,"class":"dot"})}
+
+/* ── Outils communs aux corrections de « S'entraîner » ── */
+var COL5=["--accent","--construct","--circle","--orange","--violet"],
+    NOM5=["1 · Je cherche","2 · Formule","3 · Calcul","4 · Réponse","5 · Unité"];
+/* Une cote : double flèche parallèle au segment, décalée de off (côté gauche du sens 1→2), avec son texte. */
+function cote(x1,y1,x2,y2,txt,p,cls,off,tcls,tdist,mul){if(p<=0)return;if(mul!=null&&mul<1){var gg=el("g",{opacity:mul}),old=G;G=gg;cote(x1,y1,x2,y2,txt,p,cls,off,tcls,tdist);G=old;return}off=off||0;var dx=x2-x1,dy=y2-y1,n=Math.hypot(dx,dy),nx=dy/n,ny=-dx/n;
+  var a=[x1+nx*off,y1+ny*off],b=[x2+nx*off,y2+ny*off];
+  if(off){L(x1,y1,a[0]+nx*6*Math.sign(off),a[1]+ny*6*Math.sign(off),"th sm",F(p,0,.3));L(x2,y2,b[0]+nx*6*Math.sign(off),b[1]+ny*6*Math.sign(off),"th sm",F(p,0,.3))}
+  arrow(a[0],a[1],b[0],b[1],ease(F(p,0,.7)),"x "+(cls||"sa"));
+  var td=(tdist==null?22:tdist)*(off<0?-1:1)||22;
+  T((a[0]+b[0])/2+nx*td,(a[1]+b[1])/2+ny*td+9,txt,"lbl "+(tcls||"ta"),F(p,.5,1),"middle","font-size:24px")}
+/* Le petit carré d'angle droit en P, entre les directions u et v (vecteurs quelconques). */
+function droitV(P,u,v,op,s){s=s||16;var nu=Math.hypot(u[0],u[1]),nv=Math.hypot(v[0],v[1]),a=[u[0]/nu*s,u[1]/nu*s],b=[v[0]/nv*s,v[1]/nv*s];
+  el("path",{d:"M"+(P[0]+a[0])+" "+(P[1]+a[1])+"L"+(P[0]+a[0]+b[0])+" "+(P[1]+a[1]+b[1])+"L"+(P[0]+b[0])+" "+(P[1]+b[1]),"class":"x sk",opacity:op})}
+/* Une équerre posée sur une ligne horizontale, son angle droit en (x,y), ouverte vers sx (+1 droite, -1 gauche). */
+function equerre(x,y,sx,op){if(op<=0)return;var e=el("path",{d:"M"+x+" "+y+"L"+(x+sx*78)+" "+y+"L"+x+" "+(y-128)+"Z",opacity:op,
+  style:"fill:var(--violet);fill-opacity:.12;stroke:var(--violet);stroke-width:2;stroke-linejoin:round"});
+  el("path",{d:"M"+(x+sx*14)+" "+(y-30)+"L"+(x+sx*36)+" "+(y-30)+"L"+(x+sx*14)+" "+(y-66)+"Z",opacity:op,style:"fill:none;stroke:var(--violet);stroke-width:1.5"});return e}
+/* Barrer un texte (un trait rouge en travers). */
+function barre(x1,y,x2,p){if(p<=0)return;L(x1,y,x1+(x2-x1)*ease(p),y-14*ease(p),"x sa")}
+/* Le tour d'un polygone, avec le point rouge. */
+function tour(pts,p){if(p>0)trace(pts.concat([pts[0]]),ease(p),"pl sa",true)}
+function centre(pts){var x=0,y=0;pts.forEach(function(p){x+=p[0];y+=p[1]});return [x/pts.length,y/pts.length]}
+
+/* LE CALCUL EN 5 ÉLÉMENTS (méthode de l'enseignant, tuile « Notions initiales ») : chaque calcul s'écrit en lignes,
+   et chaque élément porte son nom et sa couleur :
+     1 · Ce que je cherche (rouge)  A triangle
+     2 · Formule (bleu)             = b × h sur 2          (vraie fraction)
+     3 · Calcul (vert)              = 3,1 × 2,8 sur 2
+                                    = 8,68 sur 2           (le développement : autant de lignes « Calcul » qu'il faut)
+     4 · Réponse (orange)           = 4,34
+     5 · Unité (violet)                    cm²             (pastille à droite de la réponse)
+   Utilisation, dans draw(q) :
+     C5(x, y, [ {t:1, e:[[["A"],["ABC",null,{dy:"8","font-size":"22"}]]]},
+                {t:2, e:[H2([["b × h"]])]},
+                {t:3, e:[H2([["3,1 × 2,8"]])]},
+                {t:3, e:[H2([["8,68"]])]},
+                {t:4, e:[[["4,34"]]], u:"cm²"} ], [o0,o1,o2,o3,o4], {gap:20, lab:200});
+   e : la liste d'items de FR() (texte [[…]] ou fraction {n,d} / H2). Le « = » est ajouté seul devant les lignes 2 à 5.
+   Les opacités (une par ligne) disent quelle ligne est déjà écrite ; l'unité apparaît avec la réponse (ou ops[i+1] si
+   on veut la montrer après : donner u_op).
+   Rend la hauteur totale utilisée. Le nom d'un élément n'est écrit qu'à la première ligne de cet élément. */
+var C5COL=["--accent","--construct","--circle","--orange","--violet"],
+    C5NOM=["Ce que je cherche","Formule","Calcul","Réponse","Unité"];
+function C5(x,y,L,ops,opt){opt=opt||{};var gap=opt.gap||20,lab=opt.lab||200,cls=opt.cls||"eq",cy=y,prev=0,below=0;
+  L.forEach(function(l,i){var fr=l.e.some(function(it){return !Array.isArray(it)}),op=ops[i]||0,up=fr?46:30;
+    if(i>0)cy+=below+gap+up; // (une fraction monte et descend plus qu'une ligne simple)
+    if(op>0){var col="var("+C5COL[l.t-1]+")";
+      if(l.t!==prev)T(x,cy-2,l.t+" · "+C5NOM[l.t-1],"tag5",op,"start","fill:"+col);
+      var items=(i>0?[[["= "]]]:[]).concat(l.e),g=FR(x+lab,cy,items,l.cls||cls,op);
+      if(g){var b=g.getBBox(),tx=x+lab,pad=8,r=el("rect",{x:tx+b.x-pad,y:cy+b.y-pad*.6,width:b.width+2*pad,height:b.height+pad*1.2,rx:10,
+          opacity:op,style:"fill:"+col+";fill-opacity:.12;stroke:"+col+";stroke-width:1.6"});G.insertBefore(r,g);
+        if(l.u){var uo=l.u_op!=null?l.u_op:op;if(uo>0){var ux=tx+b.x+b.width+2*pad+14,ut=T(ux+12,cy,l.u,cls,uo,"start");
+          var ub=ut.getBBox(),ucol="var(--violet)",ur=el("rect",{x:ub.x-10,y:ub.y-pad*.6,width:ub.width+20,height:ub.height+pad*1.2,rx:10,
+            opacity:uo,style:"fill:"+ucol+";fill-opacity:.12;stroke:"+ucol+";stroke-width:1.6"});G.insertBefore(ur,ut);
+          T(ub.x+ub.width/2,ub.y+ub.height+pad*.6+20,"5 · Unité","tag5",uo,"middle","fill:"+ucol)}}}}
+    prev=l.t;below=fr?30:14});
+  return cy+below-y}
+
+/* bloc5 : un calcul complet en 5 éléments, un geste par ligne (à partir du geste a0), puis un geste pour l'unité.
+   S = {s: ce que je cherche, f: formule, c: [lignes de calcul (items FR, ou {e:items, cls:"eq5xs"})], r:"1200", u:"mm²"}.
+   mul : opacité générale (pour effacer le bloc ensuite). Rend la hauteur utilisée. n5(S) : le nombre de gestes. */
+function n5(S){return S.c.length+4}
+function bloc5(q,a0,x,y,S,mul,opt){mul=mul==null?1:mul;
+  var L5=[{t:1,e:S.s},{t:2,e:S.f}].concat(S.c.map(function(l){return Array.isArray(l)?{t:3,e:l}:{t:3,e:l.e,cls:l.cls}}));
+  L5.push({t:4,e:[[[S.r]]],u:S.u});var n=L5.length;
+  var ops=L5.map(function(l,i){return F(q(a0+i),0,.35)*mul});L5[n-1].u_op=F(q(a0+n),0,.35)*mul;
+  return C5(x,y,L5,ops,opt||{gap:16})}
+/* Les gestes d'un calcul en 5 éléments. */
+function gestes5(nom,f,calcs,rep,unite){var g=[[2400,"1 · Ce que je cherche : "+nom+"."],[2600,"2 · La formule : "+f+"."]];
+  calcs.forEach(function(t,i){g.push([2800,(i?"On continue le calcul : ":"3 · Le calcul : on remplace par les nombres. ")+t+"."])});
+  g.push([2400,"4 · La réponse : "+rep+"."]);g.push([2600,"5 · L’unité : "+unite+"."]);return g}
+
+/* Correction 1 : aires de triangles (1 cm = 60, puis 50 et 55 selon la figure). */
+function etiq(x,y,t,op,anc){T(x,y,t,"lbl",op,anc||"middle","font-size:26px")}
+/* Le calcul d'un triangle en 5 éléments : base × hauteur, puis le produit, divisé par 2. */
+function S5tri(nom,b,h,prod,rep){return {s:[[["A"],[nom,null,{dy:"8","font-size":"22"}]]],f:[H2([["b","tc"],[" × "],["h","tg"]])],
+  c:[[H2([[b+" × "+h]])],[H2([[prod]])]],r:rep,u:"cm²"}}
+function G5tri(nom,b,h,prod,rep){return gestes5("l’aire du triangle "+nom,"base × hauteur, divisé par 2",
+  [b+" × "+h+", divisé par 2",b+" × "+h+" = "+prod+", et on divise par 2"],rep+" ("+prod+" divisé par 2)","des cm², car c’est une aire")}
+var X5=440,Y5=160; // la place du calcul, à droite de la figure
+
+/* ABC */
+var tA=[70,360],tB=[322,360],tC=[142,180],tH=[142,360];
+/* DEF isocèle : D(0,0) E(6,0) F(3,4), 1 cm = 50 ; M milieu de DE ; P pied de la hauteur issue de E sur DF */
+var dD=[80,360],dE=[380,360],dF=[230,160],dM=[230,360],dP=[80+2.16*50,360-2.88*50];
+function defBase(op,dim5,dim48,dim4){poly([dD,dE,dF],"fc",op);poly([dD,dE,dF],"pl sk",op);
+  etiq(dD[0]-16,dD[1]+8,"D",op,"end");etiq(dE[0]+16,dE[1]+8,"E",op,"start");etiq(dF[0],dF[1]-14,"F",op);
+  T(140,250,"5 cm","lbl",op*dim5,"end","font-size:24px");T(322,250,"5 cm","lbl",op*dim5,"start","font-size:24px")}
+/* KLM : K(0,0) L(3,0) M(4,5;4), 1 cm = 55 */
+var kK=[70,380],kL=[235,380],kM=[317.5,160],kH=[317.5,380];
+
+var STEPS=[
+{chip:"Triangle ABC",badge:"Triangle ABC",title:"ABC : une base et sa hauteur",
+ text:"La base AB mesure 4,2 cm et la hauteur CH, perpendiculaire à AB, mesure 3 cm. Le triangle est la moitié du rectangle base × hauteur. Les 5 éléments : A ABC = b × h divisé par 2 = 4,2 × 3 divisé par 2 = 12,6 divisé par 2 = 6,3 cm².",
+ acts:[[2600,"Le triangle ABC. On cherche une base et la hauteur qui lui correspond."],
+       [2600,"La base : AB = 4,2 cm."],
+       [3000,"La hauteur : CH = 3 cm. Elle fait un angle droit avec la base."],
+       [3400,"Le triangle est la moitié du rectangle base × hauteur."]].concat(G5tri("ABC","4,2","3","12,6","6,3")),
+ draw:function(q){var o=F(q(0),0,.5),b=q(1),h=q(2),r=q(3),EX=470;
+  if(r>0){R(tA[0],tC[1],tB[0]-tA[0],tH[1]-tC[1],"x sm ds",F(r,0,.4));poly([tA,tC,[tA[0],tC[1]]],"fo",F(r,.3,.7));poly([tC,[tB[0],tC[1]],tB],"fo",F(r,.3,.7))}
+  poly([tA,tB,tC],"fc",o);poly([tA,tB,tC],"pl sk",o);
+  L(tC[0],tC[1],tH[0],tH[1],"x sm ds",o*(1-F(h,0,.3)));
+  etiq(tA[0]-16,tA[1]+8,"A",o,"end");etiq(tB[0]+16,tB[1]+8,"B",o,"start");etiq(tC[0],tC[1]-14,"C",o);etiq(tH[0],tH[1]+30,"H",o);
+  if(b>0){L(tA[0],tA[1],tA[0]+(tB[0]-tA[0])*ease(F(b,0,.6)),tA[1],"pl sc");T(250,398,"4,2 cm","lbl tc",F(b,.5,1),"middle")}
+  if(h>0){L(tH[0],tH[1],tH[0],tH[1]-180*ease(F(h,0,.6)),"pl sg");droit(tH[0],tH[1],1,F(h,.4,.8));T(152,282,"3 cm","lbl tg",F(h,.5,1),"start")}
+  var z=1-F(q(4),0,.3); // les notes laissent la place au calcul
+  T(EX,90,"Triangle ABC","hd",o);
+  TS(EX,150,[["base : ","tc"],["AB = 4,2 cm"]],"lbl",F(b,.4,1)*z);
+  TS(EX,200,[["hauteur : ","tg"],["CH = 3 cm"]],"lbl",F(h,.4,1)*z);
+  T(EX,262,"Le triangle est la moitié","note",F(r,.3,.8)*z);T(EX,292,"du rectangle base × hauteur.","note",F(r,.3,.8)*z);
+  bloc5(q,4,X5,Y5,S5tri("ABC","4,2","3","12,6","6,3"))}},
+
+{chip:"Triangle DEF (1)",badge:"Triangle DEF",title:"DEF : la base DE et sa hauteur",
+ text:"DEF a deux côtés de 5 cm. Prenons DE comme base (6 cm) : sa hauteur part de F et tombe à angle droit sur DE, elle mesure 4 cm. Les 5 éléments : A DEF = b × h divisé par 2 = 6 × 4 divisé par 2 = 24 divisé par 2 = 12 cm². Les côtés de 5 cm et la longueur 4,8 cm ne servent pas ici.",
+ acts:[[3200,"Le triangle DEF. Beaucoup de mesures sont données : il faut choisir."],
+       [2600,"Prenons DE comme base : 6 cm."],
+       [3400,"Sa hauteur part de F et tombe à angle droit sur DE : 4 cm."],
+       [3200,"Le triangle est la moitié du rectangle 6 × 4."]].concat(G5tri("DEF","6","4","24","12")),
+ draw:function(q){var o=F(q(0),0,.5),b=q(1),h=q(2),r=q(3),EX=470,dim=1-.55*F(b,0,.4);
+  if(r>0){R(dD[0],dF[1],dE[0]-dD[0],dD[1]-dF[1],"x sm ds",F(r,0,.4));poly([dD,dF,[dD[0],dF[1]]],"fo",F(r,.3,.7));poly([dF,[dE[0],dF[1]],dE],"fo",F(r,.3,.7))}
+  defBase(o,dim,dim,1);
+  L(dE[0],dE[1],dP[0],dP[1],"x sm ds",o*dim);T(296,352,"4,8 cm","lbl",o*dim,"middle","font-size:22px");
+  L(dF[0],dF[1],dM[0],dM[1],"x sm ds",o*(1-F(h,0,.3)));
+  T(305,392,"6 cm","lbl",o,"middle",b>0?"fill:var(--construct);font-size:24px":"font-size:24px");
+  T(240,300,"4 cm","lbl",o,"start",h>0?"fill:var(--circle);font-size:24px":"font-size:24px");
+  if(b>0)L(dD[0],dD[1],dD[0]+(dE[0]-dD[0])*ease(F(b,0,.6)),dD[1],"pl sc");
+  if(h>0){L(dM[0],dM[1],dM[0],dM[1]-200*ease(F(h,0,.6)),"pl sg");droit(dM[0],dM[1],1,F(h,.4,.8))}
+  var z=1-F(q(4),0,.3);
+  T(EX,90,"Triangle DEF","hd",o);
+  TS(EX,150,[["base : ","tc"],["DE = 6 cm"]],"lbl",F(b,.4,1)*z);
+  TS(EX,200,[["hauteur : ","tg"],["4 cm"]],"lbl",F(h,.4,1)*z);
+  T(EX,250,"(angle droit avec DE)","note",F(h,.4,1)*z);
+  T(EX,310,"La moitié du rectangle 6 × 4.","note",F(r,.3,.8)*z);
+  bloc5(q,4,X5,Y5,S5tri("DEF","6","4","24","12"))}},
+
+{chip:"Triangle DEF (2)",badge:"Triangle DEF",title:"DEF, avec l’autre base",
+ text:"On peut aussi prendre DF comme base (5 cm) : sa hauteur part de E et tombe à angle droit sur DF, elle mesure 4,8 cm. Les 5 éléments : A DEF = b × h divisé par 2 = 5 × 4,8 divisé par 2 = 24 divisé par 2 = 12 cm² : le même résultat. Attention : 6 × 4,8 et 5 × 4 ne marchent pas, car ce ne sont pas une base avec SA hauteur.",
+ acts:[[2800,"Une autre façon : prenons DF comme base, 5 cm."],
+       [3400,"Sa hauteur part de E et tombe à angle droit sur DF : 4,8 cm."],
+       [4200,"Pièges : 6 × 4,8 et 5 × 4 ne marchent pas. Chaque hauteur va avec SA base."]].concat(G5tri("DEF","5","4,8","24","12")).concat([
+       [3800,"Les deux façons donnent la même aire : 12 cm²."]]),
+ draw:function(q){var o=F(q(0),0,.4),b=q(0),h=q(1),pg=q(2),f=q(9),EX=470,z=1-F(q(3),0,.3);
+  defBase(1,.45,1,1);
+  T(305,392,"6 cm","lbl",.45,"middle","font-size:24px");T(240,300,"4 cm","lbl",.45,"start","font-size:24px");L(dF[0],dF[1],dM[0],dM[1],"x sm ds",.45);
+  if(b>0){var e=ease(F(b,0,.6));L(dD[0],dD[1],dD[0]+(dF[0]-dD[0])*e,dD[1]+(dF[1]-dD[1])*e,"pl sc");T(140,250,"5 cm","lbl tc",F(b,.5,1),"end","font-size:24px")}
+  L(dE[0],dE[1],dP[0],dP[1],"x sm ds",1-F(h,0,.3));
+  if(h>0){var e2=ease(F(h,0,.6));L(dE[0],dE[1],dE[0]+(dP[0]-dE[0])*e2,dE[1]+(dP[1]-dE[1])*e2,"pl sg");
+    droitV(dP,[dD[0]-dF[0],dD[1]-dF[1]],[dE[0]-dP[0],dE[1]-dP[1]],F(h,.4,.8),14);T(296,352,"4,8 cm","lbl tg",F(h,.5,1),"middle","font-size:22px")}
+  T(EX,90,"Avec la base DF","hd",o);
+  TS(EX,150,[["base : ","tc"],["DF = 5 cm"]],"lbl",F(b,.4,1)*z);
+  TS(EX,200,[["hauteur : ","tg"],["4,8 cm"]],"lbl",F(h,.4,1)*z);
+  if(pg>0&&z>0){var po=F(pg,0,.3)*z;FR(EX,280,[H2([["6 × 4,8"]])],"eq",po);if(z>.99)barre(EX-4,283,EX+120,F(pg,.15,.45));
+    FR(EX+190,280,[H2([["5 × 4"]])],"eq",po);if(z>.99)barre(EX+186,283,EX+280,F(pg,.3,.6));
+    T(EX,338,"pas une base avec SA hauteur","note",F(pg,.5,.9)*z,null,"fill:var(--accent)")}
+  bloc5(q,3,X5,Y5,S5tri("DEF","5","4,8","24","12"));
+  // les deux façons, sous la figure
+  if(f>0){T(40,446,"base DE","note",F(f,0,.4),null,"fill:var(--construct)");FR(150,452,[H2([["6 × 4"]]),[[" = 12 cm²"]]],"eq r",F(f,0,.4));
+    T(40,536,"base DF","note",F(f,.3,.7),null,"fill:var(--construct)");FR(150,542,[H2([["5 × 4,8"]]),[[" = 12 cm²"]]],"eq r",F(f,.3,.7))}}},
+
+{chip:"Triangle KLM",badge:"Triangle KLM",title:"KLM : la hauteur tombe dehors",
+ text:"La base KL mesure 3 cm. La hauteur issue de M tombe en dehors du triangle : on prolonge la base, et la hauteur mesure 4 cm. Les longueurs 4,3 cm et 6 cm ne servent pas. Les 5 éléments : A KLM = b × h divisé par 2 = 3 × 4 divisé par 2 = 12 divisé par 2 = 6 cm².",
+ acts:[[3000,"Le triangle KLM et toutes ses mesures."],
+       [2400,"La base : KL = 3 cm."],
+       [3800,"La hauteur issue de M tombe en dehors : on prolonge la base (pointillé). Elle mesure 4 cm."],
+       [3400,"Les côtés de 4,3 cm et de 6 cm ne servent pas pour l’aire."]].concat(G5tri("KLM","3","4","12","6")),
+ draw:function(q){var o=F(q(0),0,.5),b=q(1),h=q(2),u=q(3),EX=440;
+  poly([kK,kL,kM],"fc",o);poly([kK,kL,kM],"pl sk",o);
+  L(kL[0],kL[1],kH[0]+30,kH[1],"x sm ds",o);
+  L(kM[0],kM[1],kH[0],kH[1],"x sm ds",o*(1-F(h,0,.3)));droit(kH[0],kH[1],-1,o);
+  etiq(kK[0]-16,kK[1]+8,"K",o,"end");etiq(kL[0]-4,kL[1]+32,"L",o);etiq(kM[0]+14,kM[1]-8,"M",o,"start");etiq(kH[0]+8,kH[1]+32,"H",o);
+  T(152,412,"3 cm","lbl",o,"middle",b>0?"fill:var(--construct);font-size:24px":"font-size:24px");
+  if(b>0)L(kK[0],kK[1],kK[0]+165*ease(F(b,0,.6)),kK[1],"pl sc");
+  T(330,280,"4 cm","lbl",o,"start",h>0?"fill:var(--circle);font-size:24px":"font-size:24px");
+  if(h>0){L(kH[0],kH[1],kH[0],kH[1]-220*ease(F(h,0,.6)),"pl sg");L(kL[0],kL[1],kH[0]+30,kH[1],"x sa ds",F(h,0,.3)*(1-F(u,0,.5)))}
+  var dim=1-.6*F(u,.5,1);
+  T(244,336,"4,3 cm","lbl",o*dim,"end","font-size:24px");T(170,250,"6 cm","lbl",o*dim,"end","font-size:24px");
+  barre(172,332,248,F(u,0,.4));barre(122,246,174,F(u,.2,.6));
+  var z=1-F(q(4),0,.3);
+  T(EX,90,"Triangle KLM","hd",o);
+  TS(EX,150,[["base : ","tc"],["KL = 3 cm"]],"lbl",F(b,.4,1)*z);
+  TS(EX,200,[["hauteur : ","tg"],["MH = 4 cm"]],"lbl",F(h,.4,1)*z);
+  T(EX,250,"(dehors : on prolonge la base)","note",F(h,.4,1)*z);
+  T(EX,310,"4,3 cm et 6 cm ne servent pas.","note",F(u,.3,.8)*z,null,"fill:var(--accent)");
+  bloc5(q,4,X5,Y5,S5tri("KLM","3","4","12","6"))}},
+
+{chip:"À retenir",badge:"Récapitulatif",title:"À retenir",
+ text:"Pour l’aire d’un triangle : on choisit une base, puis la hauteur qui lui est perpendiculaire (parfois dehors). A = base × hauteur, divisé par 2. Les autres longueurs ne servent pas.",
+ acts:[[3200,"Une base, et SA hauteur : perpendiculaire à la base."],
+       [3200,"La hauteur peut tomber en dehors du triangle."],
+       [3400,"Toujours : base × hauteur, divisé par 2."]],
+ draw:function(q){var a=q(0),b=q(1),c=q(2),s=.62;
+  function mini(pts,H,foot,ox,oy,op,ext){var m=pts.map(function(p){return [ox+p[0]*s,oy+p[1]*s]}),hh=[ox+H[0]*s,oy+H[1]*s],ff=[ox+foot[0]*s,oy+foot[1]*s];
+    poly(m,"fc",op);poly(m,"pl sk",op);if(ext)L(m[1][0],m[1][1],ff[0]+16,ff[1],"x sm ds",op);
+    L(m[0][0],m[0][1],m[1][0],m[1][1],"pl sc",op);L(hh[0],hh[1],ff[0],ff[1],"pl sg",op);droit(ff[0],ff[1],ext?-1:1,op,12)}
+  mini([[0,300],[300,300],[100,60]],[100,60],[100,300],70,50,F(a,0,.4));
+  mini([[0,300],[300,300],[0,60]],[0,60],[0,300],330,50,F(a,.3,.7));
+  mini([[0,300],[160,300],[300,60]],[300,60],[300,300],600,50,F(b,0,.4),true);
+  T(160,270,"base","lbl tc",F(a,.3,.7),"middle","font-size:22px");T(142,180,"h","lbl tg",F(a,.3,.7),"start","font-size:24px");
+  T(700,270,"hauteur dehors","note",F(b,.3,.7),"middle");
+  FR(450,420,[[["A = "]],H2([["base","tc"],[" × "],["hauteur","tg"]])],"big",F(c,0,.4),"middle");
+  T(450,540,"La hauteur est toujours perpendiculaire à la base.","note",F(c,.3,.7),"middle")}}
+];
+
+
+/* Le déroulé : chaque partie est une suite de gestes ; le temps dit où l'on en est. */
+var START=[],total=0;
+STEPS.forEach(function(s){START.push(total);s.dur=s.acts.reduce(function(a,b){return a+b[0]},0);total+=s.dur});
+function locate(t){t=clamp(t,0,total);var i=STEPS.length-1;while(i>0&&START[i]>t)i--;var s=STEPS[i],l=t-START[i],a=0;
+  while(a<s.acts.length-1&&l>=s.acts[a][0]){l-=s.acts[a][0];a++}return {i:i,a:a,p:clamp(l/s.acts[a][0],0,1)}}
+var shown=-1,shownAct=-1;
+function render(t){var w=locate(t),s=STEPS[w.i];
+  while(G.firstChild)G.removeChild(G.firstChild);
+  s.draw(function(k){return k<w.a?1:k>w.a?0:w.p});
+  if(w.i!==shown){shown=w.i;shownAct=-1;$("badge").textContent=s.badge;$("title").textContent=s.title;$("text").textContent=s.text;
+    [].forEach.call($("chips").children,function(c,j){c.classList.toggle("on",j===w.i);c.setAttribute("aria-current",j===w.i?"step":"false")})}
+  if(w.a!==shownAct){shownAct=w.a;$("gesture").textContent=s.acts[w.a][1]}
+  $("seek").value=Math.round(1000*t/total)}
+
+STEPS.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.className="chip";
+  b.innerHTML="<b>"+(i+1)+"</b><span></span>";b.lastChild.textContent=s.chip;
+  b.onclick=function(){time=START[i];setPlaying(true)};$("chips").appendChild(b)});
+
+var time=0,last=0,playing=true,speed=1;
+function setPlaying(v){playing=v;$("play").textContent=v?"Pause":"Lecture"}
+$("play").onclick=function(){if(!playing&&time>=total)time=0;setPlaying(!playing)};
+$("restart").onclick=function(){time=0;setPlaying(true)};
+$("seek").oninput=function(){time=this.value/1000*total;render(time)};
+$("speed").onchange=function(){speed=parseFloat(this.value)};
+function frame(ts){if(playing){time+=(ts-last)*speed;if(time>=total){time=total;setPlaying(false)}}last=ts;render(time);requestAnimationFrame(frame)}
+requestAnimationFrame(function(ts){last=ts;frame(ts)});
+})();
+</script>
+</body>
+</html>

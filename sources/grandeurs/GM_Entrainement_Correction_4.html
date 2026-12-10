@@ -1,0 +1,487 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html{color-scheme:light}body{margin:0}.tag5{font-family:var(--f-display);font-size:17px;font-weight:700}
+.eq.c{font-size:27px}
+</style>
+<title>Correction 4 – Découper pour calculer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&family=Newsreader:ital,wght@1,500&display=swap">
+<style>
+/* Grandeurs et mesures — S’entraîner, Correction 4 – Découper pour calculer (07.12.2026). Chaque calcul en 5 éléments (méthode de l’enseignant). */
+:root{
+  --desk:#dde4ea; --paper:#fdfdfb; --grid:#d5e0ec;
+  --ink:#1d2733; --muted:#566272; --line:#c3ceda;
+  --accent:#e0452b; --circle:#17825f; --construct:#2563a8; --orange:#d97706; --violet:#7c4dde;
+  --card:#f3f6f9; --chip:#e6ecf2; --chip-on:#1d2733; --chip-on-fg:#ffffff;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --f-math:"Newsreader","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#12171c; --paper:#232b33; --grid:#2d3843;
+  --ink:#e8edf2; --muted:#9aa8b6; --line:#35414d;
+  --accent:#ff6b4f; --circle:#4fd1a1; --construct:#6fb0f0; --orange:#f0a03c; --violet:#a98bf5;
+  --card:#1a2027; --chip:#252e37; --chip-on:#e8edf2; --chip-on-fg:#12171c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#12171c; --paper:#232b33; --grid:#2d3843;
+  --ink:#e8edf2; --muted:#9aa8b6; --line:#35414d;
+  --accent:#ff6b4f; --circle:#4fd1a1; --construct:#6fb0f0; --orange:#f0a03c; --violet:#a98bf5;
+  --card:#1a2027; --chip:#252e37; --chip-on:#e8edf2; --chip-on-fg:#12171c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--desk);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin-inline:auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.1;margin:0;text-wrap:balance}
+.sub{margin:4px 0 0;color:var(--muted);max-width:60ch}
+.stage{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper);box-shadow:0 10px 30px rgba(10,20,30,.14)}
+.stage svg{display:block;width:100%;height:auto}
+.panel{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel>.card:first-child{min-height:280px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.badge{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card h2{font-family:var(--f-display);font-size:1.3rem;line-height:1.2;margin:4px 0 6px;text-wrap:balance}
+.card p{margin:0 0 8px}
+.gesture{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-weight:500}
+.gesture::before{content:"";flex:none;width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--accent)}
+.ctrl{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{font:inherit;color:var(--ink)}
+.btn{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600}
+.btn.main{background:var(--chip-on);color:var(--chip-on-fg);border-color:var(--chip-on);min-width:7.5rem}
+.btn:focus-visible,.chip:focus-visible,select:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--construct);outline-offset:2px}
+.chips{display:flex;flex-direction:column;gap:6px}
+.chip{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--chip);border-radius:10px;padding:8px 12px;cursor:pointer;min-width:0}
+.chip b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-size:.8rem}
+.chip.on{background:var(--chip-on);color:var(--chip-on-fg);border-color:var(--chip-on)}
+.chip.on b{background:var(--accent);border-color:var(--accent);color:#fff}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.speed{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.9rem}
+select{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+@media (max-width:720px){.panel{grid-template-columns:minmax(0,1fr)}}
+/* La scène */
+.pl,.x,.th{fill:none;stroke-linecap:round;stroke-linejoin:round}.pl{stroke-width:3.4}.x{stroke-width:2.4}.th{stroke-width:1.2}
+.sk{stroke:var(--ink)}.sm{stroke:var(--muted)}.sa{stroke:var(--accent)}.sc{stroke:var(--construct)}.sg{stroke:var(--circle)}.so{stroke:var(--orange)}.ds{stroke-dasharray:8 7}
+.fc{fill:var(--construct);fill-opacity:.16;stroke:none}.fo{fill:var(--orange);fill-opacity:.32;stroke:none}.fg{fill:var(--circle);fill-opacity:.14;stroke:none}.fa{fill:var(--accent);fill-opacity:.22}
+.dot{fill:var(--accent)}
+.lbl{font-family:var(--f-math);font-style:italic;font-weight:500;font-size:28px;fill:var(--ink)}
+.eq{font-family:var(--f-math);font-size:31px;fill:var(--ink)}.eq.r{fill:var(--accent);font-weight:600}
+.hd{font-family:var(--f-display);font-size:27px;font-weight:700;fill:var(--ink)}
+.note{font-family:var(--f-body);font-size:23px;fill:var(--muted)}
+.big{font-family:var(--f-math);font-size:42px;fill:var(--ink)}
+.tag{font-family:var(--f-display);font-size:32px;font-weight:700}
+#g text{white-space:pre}
+.ta{fill:var(--accent)}.tc{fill:var(--construct)}.tg{fill:var(--circle)}.to{fill:var(--orange)}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>Correction 4 – Découper pour calculer</h1>
+    <p class="sub">Trois surfaces inconnues : on les découpe en triangles et en rectangles pour calculer leur aire, puis on fait le tour pour le périmètre. Chaque calcul en 5 éléments. Tu peux mettre en pause, avancer à la main ou choisir une partie.</p>
+  </header>
+
+  <div class="stage">
+  <svg id="scene" viewBox="0 0 900 600" role="img" aria-label="Animation : correction de la partie 4, découper pour calculer aire et périmètre.">
+    <defs>
+      <pattern id="g1" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" style="stroke:var(--grid)" stroke-width="1"/></pattern>
+    </defs>
+    <rect width="900" height="600" style="fill:var(--paper)"/>
+    <rect width="900" height="600" fill="url(#g1)"/>
+    <g id="g"></g>
+  </svg>
+  </div>
+
+  <div class="panel">
+    <section class="card" aria-live="polite">
+      <div class="badge" id="badge"></div>
+      <h2 id="title"></h2>
+      <p id="text"></p>
+      <div class="gesture" id="gesture"></div>
+    </section>
+
+    <section class="card ctrl" aria-label="Commandes">
+      <div class="row">
+        <button class="btn main" id="play" type="button">Pause</button>
+        <button class="btn" id="restart" type="button">Recommencer</button>
+      </div>
+      <label class="speed" for="seek">Avancer à la main
+        <input id="seek" type="range" min="0" max="1000" value="0" step="1">
+      </label>
+      <div class="chips" id="chips"></div>
+      <div class="speed"><label for="speed">Vitesse</label>
+        <select id="speed"><option value="0.6">Lente</option><option value="1" selected>Normale</option><option value="1.5">Rapide</option></select>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var NS="http://www.w3.org/2000/svg",G=$("g");
+function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+function ease(f){return f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2}
+function F(p,a,b){return clamp((p-a)/(b-a),0,1)}
+function el(tag,at,txt,parent){var e=document.createElementNS(NS,tag);for(var k in at)if(at[k]!=null)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;(parent||G).appendChild(e);return e}
+function T(x,y,txt,cls,op,anc,style){return el("text",{x:x,y:y,"class":cls,"text-anchor":anc||"start",opacity:op,style:style},txt)}
+/* Un texte en morceaux : [texte, classe, attributs]. */
+function TS(x,y,parts,cls,op,anc){var e=T(x,y,null,cls,op,anc);parts.forEach(function(p){var a=p[2]||{};a["class"]=p[1]||null;el("tspan",a,p[0],e)});return e}
+/* Une expression avec de vraies fractions (barre horizontale) : chaque morceau est soit une suite de [texte, classe],
+   soit {n: numérateur, d: dénominateur}. y est la ligne d'écriture ; la barre passe à mi-hauteur des chiffres. */
+function FR(x,y,items,cls,op,anc){if(op<=0)return;var g=el("g",{opacity:op}),cx=0,fs=0;
+  function fill(t,parts){parts.forEach(function(p){var a={};for(var k in (p[2]||{}))a[k]=p[2][k];a["class"]=p[1]||null;el("tspan",a,p[0],t)})}
+  items.forEach(function(it){
+    if(Array.isArray(it)){var t=el("text",{x:cx,y:0,"class":cls},null,g);fill(t,it);fs=fs||parseFloat(getComputedStyle(t).fontSize);cx+=t.getComputedTextLength()}
+    else{var n=el("text",{y:0,"class":cls,"text-anchor":"middle"},null,g),d=el("text",{y:0,"class":cls,"text-anchor":"middle"},null,g);fill(n,it.n);fill(d,it.d);
+      fs=fs||parseFloat(getComputedStyle(n).fontSize);var w=Math.max(n.getComputedTextLength(),d.getComputedTextLength())+fs*.35,m=cx+w/2,ax=-fs*.3;
+      n.setAttribute("x",m);n.setAttribute("y",ax-fs*.2);d.setAttribute("x",m);d.setAttribute("y",ax+fs*.9);
+      el("path",{d:"M"+(cx+fs*.1)+" "+ax+"H"+(cx+w-fs*.1),style:"fill:none;stroke-linecap:round;stroke:"+getComputedStyle(n).fill+";stroke-width:"+Math.max(1.6,fs*.06)},null,g);cx+=w}});
+  g.setAttribute("transform","translate("+(anc==="middle"?x-cx/2:anc==="end"?x-cx:x)+" "+y+")");return g}
+function H2(num){return {n:num,d:[["2"]]}} // « … divisé par 2 », en fraction
+function L(x1,y1,x2,y2,cls,op){return el("path",{d:"M"+x1+" "+y1+"L"+x2+" "+y2,"class":cls,opacity:op})}
+function R(x,y,w,h,cls,op,style){return el("rect",{x:x,y:y,width:w,height:h,"class":cls,opacity:op,style:style})}
+function poly(pts,cls,op){return el("path",{d:"M"+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1)}).join("L")+"Z","class":cls,opacity:op})}
+/* Tourner des points autour d'un centre (en degrés) : les demi-tours qui montrent que deux morceaux sont pareils. */
+function rot(pts,c,deg){var a=deg*Math.PI/180,co=Math.cos(a),si=Math.sin(a);
+  return pts.map(function(p){var dx=p[0]-c[0],dy=p[1]-c[1];return [c[0]+dx*co-dy*si,c[1]+dx*si+dy*co]})}
+function move(pts,dx,dy){return pts.map(function(p){return [p[0]+dx,p[1]+dy]})}
+function head(x,y,dx,dy,cls){var n=Math.hypot(dx,dy),ux=dx/n,uy=dy/n,s=13;
+  return el("path",{d:"M"+(x-ux*s-uy*s*.55)+" "+(y-uy*s+ux*s*.55)+"L"+x+" "+y+"L"+(x-ux*s+uy*s*.55)+" "+(y-uy*s-ux*s*.55),"class":cls})}
+function arrow(x1,y1,x2,y2,p,cls){if(p<=0)return;var x=x1+(x2-x1)*p,y=y1+(y2-y1)*p;L(x1,y1,x,y,cls);head(x1,y1,x1-x2,y1-y2,cls);head(x,y,x2-x1,y2-y1,cls)}
+/* Le petit carré de l'angle droit, au pied de la hauteur (sx : côté où on le dessine, +1 droite, -1 gauche). */
+function droit(x,y,sx,op,s){s=s||18;el("path",{d:"M"+(x+sx*s)+" "+y+"L"+(x+sx*s)+" "+(y-s)+"L"+x+" "+(y-s),"class":"x sk",opacity:op})}
+/* Un tracé qui se dessine le long de plusieurs points, avec le point rouge au bout. */
+function trace(pts,p,cls,dot){var tot=0,i,seg=[];for(i=0;i<pts.length-1;i++){var l=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);seg.push(l);tot+=l}
+  var left=tot*p,d="M"+pts[0][0]+" "+pts[0][1],tip=pts[0];
+  for(i=0;i<seg.length&&left>0;i++){var f=Math.min(1,left/seg[i]);tip=[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f];d+="L"+tip[0]+" "+tip[1];left-=seg[i]}
+  el("path",{d:d,"class":cls});if(dot&&p>0&&p<1)el("circle",{cx:tip[0],cy:tip[1],r:7,"class":"dot"})}
+
+/* LE CALCUL EN 5 ÉLÉMENTS (méthode de l'enseignant, tuile « Notions initiales ») : chaque calcul s'écrit en lignes,
+   et chaque élément porte son nom et sa couleur :
+     1 · Ce que je cherche (rouge)  A triangle
+     2 · Formule (bleu)             = b × h sur 2          (vraie fraction)
+     3 · Calcul (vert)              = 3,1 × 2,8 sur 2
+                                    = 8,68 sur 2           (le développement : autant de lignes « Calcul » qu'il faut)
+     4 · Réponse (orange)           = 4,34
+     5 · Unité (violet)                    cm²             (pastille à droite de la réponse)
+   Utilisation, dans draw(q) :
+     C5(x, y, [ {t:1, e:[[["A"],["ABC",null,{dy:"8","font-size":"22"}]]]},
+                {t:2, e:[H2([["b × h"]])]},
+                {t:3, e:[H2([["3,1 × 2,8"]])]},
+                {t:3, e:[H2([["8,68"]])]},
+                {t:4, e:[[["4,34"]]], u:"cm²"} ], [o0,o1,o2,o3,o4], {gap:20, lab:200});
+   e : la liste d'items de FR() (texte [[…]] ou fraction {n,d} / H2). Le « = » est ajouté seul devant les lignes 2 à 5.
+   Les opacités (une par ligne) disent quelle ligne est déjà écrite ; l'unité apparaît avec la réponse (ou ops[i+1] si
+   on veut la montrer après : donner u_op).
+   Rend la hauteur totale utilisée. Le nom d'un élément n'est écrit qu'à la première ligne de cet élément. */
+var C5COL=["--accent","--construct","--circle","--orange","--violet"],
+    C5NOM=["Ce que je cherche","Formule","Calcul","Réponse","Unité"];
+function C5(x,y,L,ops,opt){opt=opt||{};var gap=opt.gap||20,lab=opt.lab||200,cls=opt.cls||"eq",cy=y,prev=0,below=0;
+  L.forEach(function(l,i){var fr=l.e.some(function(it){return !Array.isArray(it)}),op=ops[i]||0,up=fr?46:30;
+    if(i>0)cy+=below+gap+up; // (une fraction monte et descend plus qu'une ligne simple)
+    if(op>0){var col="var("+C5COL[l.t-1]+")";
+      if(l.t!==prev)T(x,cy-2,l.t+" · "+C5NOM[l.t-1],"tag5",op,"start","fill:"+col);
+      var items=(i>0?[[["= "]]]:[]).concat(l.e),g=FR(x+lab,cy,items,cls,op);
+      if(g){var b=g.getBBox(),tx=x+lab,pad=8,r=el("rect",{x:tx+b.x-pad,y:cy+b.y-pad*.6,width:b.width+2*pad,height:b.height+pad*1.2,rx:10,
+          opacity:op,style:"fill:"+col+";fill-opacity:.12;stroke:"+col+";stroke-width:1.6"});G.insertBefore(r,g);
+        if(l.u){var uo=l.u_op!=null?l.u_op:op;if(uo>0){var ux=tx+b.x+b.width+2*pad+14,ut=T(ux+12,cy,l.u,cls,uo,"start");
+          var ub=ut.getBBox(),ucol="var(--violet)",ur=el("rect",{x:ub.x-10,y:ub.y-pad*.6,width:ub.width+20,height:ub.height+pad*1.2,rx:10,
+            opacity:uo,style:"fill:"+ucol+";fill-opacity:.12;stroke:"+ucol+";stroke-width:1.6"});G.insertBefore(ur,ut);
+          T(ub.x+ub.width/2,ub.y-pad*.6-8,"5 · Unité","tag5",uo,"middle","fill:"+ucol)}}}}
+    prev=l.t;below=fr?30:14});
+  return cy+below-y}
+
+/* Correction 4 – Découper pour calculer (S'entraîner, 07.12.2026). Les mesures sont DONNÉES sur la feuille (en mm) :
+   on découpe chaque surface en triangles ou en rectangles. CHAQUE calcul s'écrit avec la méthode de l'enseignant,
+   en 5 éléments (outil C5) : ce que je cherche, formule, calcul (développé), réponse, unité. */
+function droitBas(x,y,op,s){s=s||14;el("path",{d:"M"+(x+s)+" "+y+"L"+(x+s)+" "+(y+s)+"L"+x+" "+(y+s),"class":"x sk",opacity:op})}
+function droitG(x,y,op,s){s=s||14;el("path",{d:"M"+(x-s)+" "+y+"L"+(x-s)+" "+(y-s)+"L"+x+" "+(y-s),"class":"x sk",opacity:op})}
+function cote(x,y,txt,op,anc,col){T(x,y,txt,"note",op,anc||"middle","font-weight:600;fill:var("+(col||"--ink")+")")}
+function lettre(x,y,txt,op,anc){T(x,y,txt,"lbl",op,anc||"middle","font-size:24px;fill:var(--muted)")}
+/* « A » avec un indice (A₁, A grand…) : pour la ligne « Ce que je cherche » et les résumés. */
+function ind(l,i){return [[l],[i,null,{dy:"8","font-size":"19"}]]}
+/* Une figure dessinée plus petite, à gauche, pour laisser la place au calcul. */
+function fig(tr,fn){var s=G,g=el("g",{transform:tr});G=g;fn();G=s}
+var TF="translate(8 34) scale(.86)";
+/* Les gestes d'une partie : on les ajoute un par un, et on garde le numéro de chaque geste. */
+function Acts(){var a=[];return {add:function(d,t){a.push([d,t]);return a.length-1},list:a}}
+/* Les opacités des n lignes d'un calcul qui commence au geste k ; hide : le calcul s'efface (le suivant commence). */
+function ops(q,k,n,hide){var r=[];for(var i=0;i<n;i++)r.push(F(q(k+i),0,.35)*(1-(hide||0)));return r}
+var O5={gap:16,lab:190,cls:"eq c"},O5t={gap:26,lab:190,cls:"eq c"}; // (O5t : calculs sans fraction, pour que « 5 · Unité » ne touche pas la ligne du dessus)
+/* Un résumé d'une ligne d'un calcul terminé : « A₁ = 875 mm² ». */
+function resume(x,y,l,i,txt,op){if(op>0)TS(x,y,ind(l,i).concat([[" = "+txt,null,{dy:"-8"}]]),"eq c",op)}
+/* Le tour, côté après côté : renvoie le nombre de côtés finis. */
+function tour(pts,v,lab){var n=pts.length-1,fin=0;
+  for(var k=0;k<n;k++){var s=F(v,k/n,(k+1)/n);if(s<=0)break;trace([pts[k],pts[k+1]],ease(s),"pl sa",s<1);
+    if(s>=1){fin=k+1;var l=lab[k];cote(l[0],l[1],l[2],1,l[3],"--accent")}}
+  return fin}
+
+/* A : le quadrilatère. A(0,0) B(30,−25) C(70,0) D(45,20) en mm. */
+var QA=[80,320],QB=[230,195],QC=[430,320],QD=[305,420];
+/* B : le fer de lance. P(0,0) Q(70,−30) R(40,0) S(70,30). */
+var FP=[100,300],FQ=[415,165],FR_=[280,300],FS=[415,435];
+/* C : la maison. Rectangle 50 × 30, toit de 20. */
+var M1=[110,410],M2=[360,410],M3=[360,260],M4=[235,160],M5=[110,260];
+
+/* ── A · l'aire ── */
+var a1=Acts(),A1={o:a1.add(3200,"Le quadrilatère A n’est pas une figure connue : on va le découper."),
+  d:a1.add(3400,"La diagonale AC mesure 70 mm. Elle coupe A en deux triangles."),
+  h:a1.add(3800,"Les hauteurs vers la diagonale : 25 mm pour le triangle du haut, 20 mm pour celui du bas. Elles font un angle droit avec la diagonale.")};
+A1.k1=a1.add(2600,"Triangle du haut. 1 · Ce que je cherche : son aire, A₁.");
+a1.add(2800,"2 · La formule : base × hauteur, divisé par 2.");
+a1.add(3000,"3 · Le calcul : la base est la diagonale, 70 mm ; la hauteur, 25 mm.");
+a1.add(2600,"On calcule le haut de la fraction : 70 × 25 = 1750.");
+a1.add(3000,"4 · La réponse : 1750 divisé par 2 = 875. 5 · L’unité : des mm², car c’est une aire en mm.");
+A1.k2=a1.add(2600,"Triangle du bas. 1 · Ce que je cherche : son aire, A₂.");
+a1.add(2600,"2 · La formule : base × hauteur, divisé par 2.");
+a1.add(2800,"3 · Le calcul : la même base, 70 mm ; la hauteur, 20 mm.");
+a1.add(2600,"On calcule : 70 × 20 = 1400.");
+a1.add(3000,"4 · La réponse : 1400 divisé par 2 = 700. 5 · L’unité : mm².");
+A1.k3=a1.add(2600,"1 · Ce que je cherche : l’aire de toute la surface A, A quadrilatère.");
+a1.add(2800,"2 · La formule : A₁ + A₂, les deux triangles ensemble.");
+a1.add(2600,"3 · Le calcul : 875 + 700.");
+a1.add(3000,"4 · La réponse : 1575. 5 · L’unité : mm².");
+A1.cv=a1.add(3800,"En cm² : 1575 mm² = 15,75 cm², car 1 cm² = 100 mm².");
+
+/* ── A · le périmètre ── */
+var a2=Acts(),A2={o:a2.add(3000,"Le périmètre, c’est le tour : on additionne les 4 côtés (arrondis au mm)."),
+  v:a2.add(5200,"AB = 39 mm, BC = 47 mm, CD = 32 mm, DA = 49 mm.")};
+A2.k=a2.add(2600,"1 · Ce que je cherche : le périmètre de A, P.");
+a2.add(2800,"2 · La formule : AB + BC + CD + DA, les 4 côtés du tour.");
+a2.add(2800,"3 · Le calcul : 39 + 47 + 32 + 49.");
+a2.add(3000,"4 · La réponse : 167. 5 · L’unité : des mm, car c’est une longueur.");
+A2.cv=a2.add(3000,"En cm : 167 mm = 16,7 cm, car 1 cm = 10 mm.");
+A2.g=a2.add(3400,"La diagonale AC n’est pas sur le tour : on ne la compte pas.");
+
+/* ── B · l'aire ── */
+var b1=Acts(),B1={o:b1.add(3400,"Le fer de lance B a un angle rentrant : c’est un grand triangle dont on enlève un petit.")};
+B1.k1=b1.add(2800,"Le grand triangle (vert). 1 · Ce que je cherche : son aire, A grand.");
+b1.add(2600,"2 · La formule : base × hauteur, divisé par 2.");
+b1.add(3000,"3 · Le calcul : la base QS = 60 mm, la hauteur 70 mm.");
+b1.add(2600,"On calcule : 60 × 70 = 4200.");
+b1.add(2800,"4 · La réponse : 4200 divisé par 2 = 2100. 5 · L’unité : mm².");
+B1.k2=b1.add(2800,"Le petit triangle (orange). 1 · Ce que je cherche : son aire, A petit.");
+b1.add(2600,"2 · La formule : base × hauteur, divisé par 2.");
+b1.add(2800,"3 · Le calcul : la même base 60 mm, la hauteur 30 mm.");
+b1.add(2600,"On calcule : 60 × 30 = 1800.");
+b1.add(2800,"4 · La réponse : 1800 divisé par 2 = 900. 5 · L’unité : mm².");
+B1.k3=b1.add(2600,"1 · Ce que je cherche : l’aire du fer de lance, A fer de lance.");
+b1.add(3000,"2 · La formule : A grand − A petit. On enlève le petit triangle.");
+b1.add(2600,"3 · Le calcul : 2100 − 900.");
+b1.add(2800,"4 · La réponse : 1200. 5 · L’unité : mm².");
+B1.cv=b1.add(3000,"En cm² : 1200 mm² = 12 cm².");
+B1.k4=b1.add(2800,"Vérification avec les diagonales. 1 · Ce que je cherche : A fer de lance.");
+b1.add(2800,"2 · La formule du cerf-volant : D × d, divisé par 2.");
+b1.add(2800,"3 · Le calcul : les diagonales mesurent 60 mm et 40 mm.");
+b1.add(2600,"On calcule : 60 × 40 = 2400.");
+b1.add(3400,"4 · La réponse : 2400 divisé par 2 = 1200. 5 · L’unité : mm². Même résultat !");
+
+/* ── B · le périmètre ── */
+var b2=Acts(),B2={o:b2.add(3000,"Le tour du fer de lance : 4 côtés, deux longs et deux courts (arrondis au mm)."),
+  v:b2.add(5200,"PQ = 76 mm, QR = 42 mm, RS = 42 mm, SP = 76 mm.")};
+B2.k=b2.add(2600,"1 · Ce que je cherche : le périmètre de B, P.");
+b2.add(2800,"2 · La formule : PQ + QR + RS + SP.");
+b2.add(2800,"3 · Le calcul : 76 + 42 + 42 + 76.");
+b2.add(2800,"Deux fois la même chose : 2 × (76 + 42).");
+b2.add(2600,"76 + 42 = 118, donc 2 × 118.");
+b2.add(3000,"4 · La réponse : 236. 5 · L’unité : mm.");
+B2.cv=b2.add(3000,"En cm : 236 mm = 23,6 cm.");
+
+/* ── C · l'aire ── */
+var c1=Acts(),C1={o:c1.add(3200,"La maison C : un rectangle surmonté d’un triangle, le toit.")};
+C1.k1=c1.add(2600,"Le rectangle. 1 · Ce que je cherche : son aire, A rectangle.");
+c1.add(2600,"2 · La formule : longueur × largeur.");
+c1.add(2800,"3 · Le calcul : 50 mm sur 30 mm, 50 × 30.");
+c1.add(2800,"4 · La réponse : 1500. 5 · L’unité : mm².");
+C1.k2=c1.add(2600,"Le toit. 1 · Ce que je cherche : son aire, A toit.");
+c1.add(2600,"2 · La formule : base × hauteur, divisé par 2.");
+c1.add(2800,"3 · Le calcul : la base 50 mm, la hauteur 20 mm.");
+c1.add(2600,"On calcule : 50 × 20 = 1000.");
+c1.add(2800,"4 · La réponse : 1000 divisé par 2 = 500. 5 · L’unité : mm².");
+C1.k3=c1.add(2600,"1 · Ce que je cherche : l’aire de la maison, A maison.");
+c1.add(2800,"2 · La formule : A rectangle + A toit.");
+c1.add(2600,"3 · Le calcul : 1500 + 500.");
+c1.add(2800,"4 · La réponse : 2000. 5 · L’unité : mm².");
+C1.cv=c1.add(3000,"En cm² : 2000 mm² = 20 cm².");
+
+/* ── C · le périmètre ── */
+var c2=Acts(),C2={o:c2.add(3000,"Le périmètre de la maison : on fait le tour."),
+  v:c2.add(5400,"5 côtés : 50, 30, 32, 32 et 30 mm. Les côtés du toit sont arrondis au mm.")};
+C2.k=c2.add(2600,"1 · Ce que je cherche : le périmètre de C, P.");
+c2.add(2800,"2 · La formule : la somme des 5 côtés du tour.");
+c2.add(2800,"3 · Le calcul : 50 + 30 + 32 + 32 + 30.");
+c2.add(3000,"4 · La réponse : 174. 5 · L’unité : mm.");
+C2.cv=c2.add(3000,"En cm : 174 mm = 17,4 cm.");
+C2.g=c2.add(3600,"Le trait entre le toit et le rectangle est à l’intérieur : il n’est pas sur le tour.");
+
+var STEPS=[
+{chip:"A · l’aire",badge:"Surface A",title:"A : on découpe en deux triangles",
+ text:"A n’est pas une figure connue. La diagonale AC (70 mm) le coupe en deux triangles. Pour chaque triangle, on écrit le calcul en 5 éléments : ce que je cherche, la formule, le calcul, la réponse et l’unité. Puis on additionne : 875 + 700 = 1575 mm² = 15,75 cm².",
+ acts:a1.list,
+ draw:function(q){
+  var o=q(A1.o),d=q(A1.d),h=q(A1.h),k1=q(A1.k1),k2=q(A1.k2),k3=q(A1.k3),XC=420,
+      on1=k1>0&&k2<=0,on2=k2>0&&k3<=0;
+  fig(TF,function(){
+    poly([QA,QB,QC],"fc",F(d,.4,.9)*(on2?.4:1));poly([QA,QC,QD],"fg",F(d,.4,.9)*(on1?.4:1));
+    if(on1)poly([QA,QB,QC],"pl sa",1);if(on2)poly([QA,QC,QD],"pl sa",1);
+    poly([QA,QB,QC,QD],"pl sk",F(o,0,.4));
+    lettre(64,328,"A",F(o,.2,.6),"end");lettre(230,180,"B",F(o,.2,.6));lettre(446,328,"C",F(o,.2,.6),"start");lettre(305,448,"D",F(o,.2,.6));
+    if(d>0){trace([QA,QC],ease(F(d,0,.6)),"x sa ds",false);cote(160,312,"70 mm",F(d,.5,.9),null,"--accent")}
+    L(230,195,230,320,"x sc ds",F(h,0,.4));droit(230,320,1,F(h,.3,.6),14);cote(240,268,"25 mm",F(h,.3,.7),"start","--construct");
+    L(305,320,305,420,"x sg ds",F(h,.2,.6));droitBas(305,320,F(h,.5,.8),14);cote(297,388,"20 mm",F(h,.5,.9),"end","--circle")});
+  resume(XC,64,"A","1","875 mm²",F(k2,0,.3));resume(XC,108,"A","2","700 mm²",F(k3,0,.3));
+  C5(XC,110,[{t:1,e:[ind("A","1")]},{t:2,e:[H2([["b × h"]])]},{t:3,e:[H2([["70 × 25"]])]},{t:3,e:[H2([["1750"]])]},{t:4,e:[[["875"]]],u:"mm²"}],
+     ops(q,A1.k1,5,F(k2,0,.3)),O5);
+  C5(XC,160,[{t:1,e:[ind("A","2")]},{t:2,e:[H2([["b × h"]])]},{t:3,e:[H2([["70 × 20"]])]},{t:3,e:[H2([["1400"]])]},{t:4,e:[[["700"]]],u:"mm²"}],
+     ops(q,A1.k2,5,F(k3,0,.3)),O5);
+  var hh=C5(XC,200,[{t:1,e:[ind("A","quadrilatère")]},{t:2,e:[[["A"],["1",null,{dy:"8","font-size":"19"}],[" + A",null,{dy:"-8"}],["2",null,{dy:"8","font-size":"19"}]]]},
+     {t:3,e:[[["875 + 700"]]]},{t:4,e:[[["1575"]]],u:"mm²"}],ops(q,A1.k3,4),O5t);
+  var cv=q(A1.cv);T(XC,200+hh+50,"1575 mm² = 15,75 cm²","eq c r",F(cv,0,.4));T(XC,200+hh+86,"car 1 cm² = 100 mm²","note",F(cv,.3,.7))}},
+
+{chip:"A · le périmètre",badge:"Surface A",title:"A : le périmètre, on fait le tour",
+ text:"Le périmètre, c’est la longueur du tour : on additionne les 4 côtés donnés (arrondis au mm). Le calcul en 5 éléments : P = AB + BC + CD + DA = 39 + 47 + 32 + 49 = 167 mm, soit 16,7 cm. La diagonale n’est pas sur le tour : elle ne compte pas.",
+ acts:a2.list,
+ draw:function(q){
+  var o=q(A2.o),v=q(A2.v),g=q(A2.g),XC=420;
+  fig(TF,function(){
+    poly([QA,QB,QC,QD],"fc",.5*F(o,0,.4));poly([QA,QB,QC,QD],"x sk",F(o,0,.4));
+    lettre(64,328,"A",F(o,0,.4),"end");lettre(230,180,"B",F(o,0,.4));lettre(446,328,"C",F(o,0,.4),"start");lettre(305,448,"D",F(o,0,.4));
+    tour([QA,QB,QC,QD,QA],v,[[140,248,"39 mm","end"],[342,248,"47 mm","start"],[380,388,"32 mm","start"],[178,394,"49 mm","end"]]);
+    if(g>0){L(QA[0],QA[1],QC[0],QC[1],"x so ds",F(g,0,.4));cote(255,312,"pas sur le tour",F(g,.2,.6),null,"--orange")}});
+  var hh=C5(XC,110,[{t:1,e:[ind("P","quadrilatère")]},{t:2,e:[[["AB + BC + CD + DA"]]]},{t:3,e:[[["39 + 47 + 32 + 49"]]]},{t:4,e:[[["167"]]],u:"mm"}],ops(q,A2.k,4),O5t);
+  var cv=q(A2.cv);T(XC,110+hh+50,"167 mm = 16,7 cm","eq c r",F(cv,0,.4));T(XC,110+hh+86,"car 1 cm = 10 mm","note",F(cv,.3,.7))}},
+
+{chip:"B · l’aire",badge:"Surface B",title:"B : le grand triangle moins le petit",
+ text:"Le fer de lance a un angle rentrant. C’est le grand triangle PQS dont on enlève le petit triangle RQS (même base QS = 60 mm ; hauteurs 70 mm et 30 mm). Chaque calcul en 5 éléments : 2100 mm², 900 mm², puis 2100 − 900 = 1200 mm² = 12 cm². Vérification avec les diagonales : 60 × 40, divisé par 2 = 1200 mm².",
+ acts:b1.list,
+ draw:function(q){
+  var o=q(B1.o),g=q(B1.k1),p=q(B1.k2),e=q(B1.k3),v=q(B1.k4),XC=420;
+  fig(TF,function(){
+    if(g>0){var fade=1-.6*F(e,0,.6);poly([FP,FQ,FS],"fg",F(g,0,.4)*fade);poly([FP,FQ,FS],"x sg",F(g,0,.4)*fade);
+      L(100,300,415,300,"x sg ds",F(g,.2,.5)*fade);droitG(415,300,F(g,.4,.7)*fade);
+      L(100,448,100,482,"th sm",F(g,.2,.5));L(415,448,415,482,"th sm",F(g,.2,.5));arrow(100,468,415,468,F(g,.2,.6),"x sm");cote(257,496,"70 mm",F(g,.4,.8))}
+    if(p>0){var gone=F(e,.1,.8),pt=[FR_,FQ,FS];poly(pt,"fo",F(p,0,.4)*(1-gone));poly(pt,e>0?"x so ds":"x so",F(p,0,.4)*(1-.5*gone));
+      cote(372,354,"30 mm",F(p,.3,.7)*(1-gone),null,"--orange")}
+    poly([FP,FQ,FR_,FS],"fc",F(o,0,.4));poly([FP,FQ,FR_,FS],"pl sk",F(o,0,.4));
+    if(g>0||v>0){L(415,165,415,435,v>0?"pl sg":"x sg",Math.max(F(g,0,.4),F(v,0,.4)));cote(428,250,"60 mm",Math.max(F(g,.3,.7),F(v,0,.4)),"start","--circle")}
+    if(v>0){L(100,300,280,300,"pl sc",F(v,0,.4));cote(190,292,"40 mm",F(v,.2,.6),null,"--construct")}
+    lettre(86,307,"P",F(o,.2,.6),"end");lettre(430,170,"Q",F(o,.2,.6),"start");lettre(304,318,"R",F(o,.2,.6),"start");lettre(430,440,"S",F(o,.2,.6),"start")});
+  resume(XC,64,"A","grand","2100 mm²",F(p,0,.3));resume(XC,108,"A","petit","900 mm²",F(e,0,.3));resume(XC,152,"A","fer de lance","1200 mm²",F(v,0,.3));
+  C5(XC,110,[{t:1,e:[ind("A","grand")]},{t:2,e:[H2([["b × h"]])]},{t:3,e:[H2([["60 × 70"]])]},{t:3,e:[H2([["4200"]])]},{t:4,e:[[["2100"]]],u:"mm²"}],
+     ops(q,B1.k1,5,F(p,0,.3)),O5);
+  C5(XC,160,[{t:1,e:[ind("A","petit")]},{t:2,e:[H2([["b × h"]])]},{t:3,e:[H2([["60 × 30"]])]},{t:3,e:[H2([["1800"]])]},{t:4,e:[[["900"]]],u:"mm²"}],
+     ops(q,B1.k2,5,F(e,0,.3)),O5);
+  var hide3=F(v,0,.3),hh=C5(XC,200,[{t:1,e:[ind("A","fer de lance")]},{t:2,e:[[["A"],["grand",null,{dy:"8","font-size":"19"}],[" − A",null,{dy:"-8"}],["petit",null,{dy:"8","font-size":"19"}]]]},
+     {t:3,e:[[["2100 − 900"]]]},{t:4,e:[[["1200"]]],u:"mm²"}],ops(q,B1.k3,4,hide3),O5t);
+  T(XC,200+hh+50,"1200 mm² = 12 cm²","eq c r",F(q(B1.cv),0,.4)*(1-hide3));
+  C5(XC,220,[{t:1,e:[ind("A","fer de lance")]},{t:2,e:[H2([["D × d"]])]},{t:3,e:[H2([["60 × 40"]])]},{t:3,e:[H2([["2400"]])]},{t:4,e:[[["1200"]]],u:"mm²"}],
+     ops(q,B1.k4,5),O5)}},
+
+{chip:"B · le périmètre",badge:"Surface B",title:"B : le périmètre du fer de lance",
+ text:"Le tour du fer de lance : deux côtés longs de 76 mm et deux côtés courts de 42 mm (arrondis au mm). En 5 éléments : P = PQ + QR + RS + SP = 76 + 42 + 42 + 76 = 2 × (76 + 42) = 2 × 118 = 236 mm, soit 23,6 cm.",
+ acts:b2.list,
+ draw:function(q){
+  var o=q(B2.o),v=q(B2.v),XC=420;
+  fig(TF,function(){
+    poly([FP,FQ,FR_,FS],"fc",.5*F(o,0,.4));poly([FP,FQ,FR_,FS],"x sk",F(o,0,.4));
+    lettre(86,307,"P",F(o,0,.4),"end");lettre(430,170,"Q",F(o,0,.4),"start");lettre(304,318,"R",F(o,0,.4),"start");lettre(430,440,"S",F(o,0,.4),"start");
+    tour([FP,FQ,FR_,FS,FP],v,[[240,214,"76 mm","end"],[332,262,"42 mm","start"],[342,354,"42 mm","start"],[240,400,"76 mm","end"]])});
+  var hh=C5(XC,110,[{t:1,e:[ind("P","fer de lance")]},{t:2,e:[[["PQ + QR + RS + SP"]]]},{t:3,e:[[["76 + 42 + 42 + 76"]]]},{t:3,e:[[["2 × (76 + 42)"]]]},
+     {t:3,e:[[["2 × 118"]]]},{t:4,e:[[["236"]]],u:"mm"}],ops(q,B2.k,6),O5t);
+  T(XC,110+hh+50,"236 mm = 23,6 cm","eq c r",F(q(B2.cv),0,.4))}},
+
+{chip:"C · l’aire",badge:"Surface C",title:"C : un rectangle et un triangle",
+ text:"La maison, c’est un rectangle (50 mm sur 30 mm) surmonté d’un triangle, le toit (base 50 mm, hauteur 20 mm). On calcule les deux aires en 5 éléments, puis on additionne : 1500 + 500 = 2000 mm² = 20 cm².",
+ acts:c1.list,
+ draw:function(q){
+  var o=q(C1.o),r=q(C1.k1),t=q(C1.k2),s=q(C1.k3),XC=410,on1=r>0&&t<=0,on2=t>0&&s<=0;
+  fig(TF,function(){
+    R(110,260,250,150,"fc",F(r,0,.4));poly([M5,M3,M4],"fg",F(t,0,.4));
+    if(on1)R(110,260,250,150,"pl sa",1).setAttribute("style","fill:none");if(on2)poly([M5,M3,M4],"pl sa",1);
+    poly([M1,M2,M3,M4,M5],"pl sk",F(o,0,.4));
+    L(110,260,360,260,"x sm ds",F(o,.3,.7));
+    cote(235,444,"50 mm",F(r,.2,.6),null,"--construct");cote(98,342,"30 mm",F(r,.3,.7),"end","--construct");
+    L(235,160,235,260,"x sg ds",F(t,0,.4));droit(235,260,1,F(t,.3,.6),14);cote(227,248,"20 mm",F(t,.3,.7),"end","--circle")});
+  resume(XC,64,"A","rectangle","1500 mm²",F(t,0,.3));resume(XC,108,"A","toit","500 mm²",F(s,0,.3));
+  C5(XC,110,[{t:1,e:[ind("A","rectangle")]},{t:2,e:[[["L × l"]]]},{t:3,e:[[["50 × 30"]]]},{t:4,e:[[["1500"]]],u:"mm²"}],
+     ops(q,C1.k1,4,F(t,0,.3)),O5t);
+  C5(XC,160,[{t:1,e:[ind("A","toit")]},{t:2,e:[H2([["b × h"]])]},{t:3,e:[H2([["50 × 20"]])]},{t:3,e:[H2([["1000"]])]},{t:4,e:[[["500"]]],u:"mm²"}],
+     ops(q,C1.k2,5,F(s,0,.3)),O5);
+  var hh=C5(XC,200,[{t:1,e:[ind("A","maison")]},{t:2,e:[[["A"],["rectangle",null,{dy:"8","font-size":"19"}],[" + A",null,{dy:"-8"}],["toit",null,{dy:"8","font-size":"19"}]]]},
+     {t:3,e:[[["1500 + 500"]]]},{t:4,e:[[["2000"]]],u:"mm²"}],ops(q,C1.k3,4),O5t);
+  T(XC,200+hh+50,"2000 mm² = 20 cm²","eq c r",F(q(C1.cv),0,.4))}},
+
+{chip:"C · le périmètre",badge:"Surface C",title:"C : le tour de la maison",
+ text:"Le périmètre de la maison : 5 côtés (les côtés du toit sont arrondis au mm). En 5 éléments : P = 50 + 30 + 32 + 32 + 30 = 174 mm, soit 17,4 cm. Le trait entre le toit et le rectangle est à l’intérieur : il n’est pas sur le tour.",
+ acts:c2.list,
+ draw:function(q){
+  var o=q(C2.o),v=q(C2.v),g=q(C2.g),XC=400;
+  fig(TF,function(){
+    poly([M1,M2,M3,M4,M5],"fc",.5*F(o,0,.4));poly([M1,M2,M3,M4,M5],"x sk",F(o,0,.4));
+    tour([M1,M2,M3,M4,M5,M1],v,[[235,444,"50 mm","middle"],[372,342,"30 mm","start"],[305,198,"32 mm","start"],[165,198,"32 mm","end"],[98,342,"30 mm","end"]]);
+    L(110,260,360,260,g>0?"x so ds":"x sm ds",g>0?F(g,0,.4):.6*F(o,0,.4));cote(235,292,"pas sur le tour",F(g,.2,.6),null,"--orange")});
+  var hh=C5(XC,110,[{t:1,e:[ind("P","maison")]},{t:2,e:[[["somme des 5 côtés"]]]},{t:3,e:[[["50 + 30 + 32 + 32 + 30"]]]},{t:4,e:[[["174"]]],u:"mm"}],ops(q,C2.k,4),O5t);
+  T(XC,110+hh+50,"174 mm = 17,4 cm","eq c r",F(q(C2.cv),0,.4))}},
+
+{chip:"À retenir",badge:"Récapitulatif",title:"À retenir",
+ text:"Une surface inconnue : on la découpe en figures connues (triangles, rectangles), ou on enlève une figure d’une plus grande. Chaque calcul s’écrit en 5 éléments : ce que je cherche, formule, calcul, réponse, unité. Pour le périmètre : seulement les côtés du tour.",
+ acts:[[3400,"Une figure inconnue : on la découpe en triangles, et on additionne."],
+       [3400,"Un angle rentrant : le grand triangle moins le petit."],
+       [3400,"Une maison : un rectangle plus un triangle."],
+       [3800,"Chaque calcul en 5 éléments : ce que je cherche, formule, calcul, réponse, unité. Pour le périmètre : seulement les côtés du tour."]],
+ draw:function(q){
+  L(300,40,300,380,"th sm",.35);L(600,40,600,380,"th sm",.35);L(30,410,870,410,"th sm",.35);
+  var a=q(0),b=q(1),c=q(2),d=q(3),k=2.2;
+  if(a>0){var A=[50,230],B=[50+30*k,230-25*k],C=[50+70*k,230],D=[50+45*k,230+20*k];T(40,70,"Découper","hd",F(a,0,.2));
+    poly([A,B,C],"fc",F(a,.2,.5));poly([A,C,D],"fg",F(a,.2,.5));poly([A,B,C,D],"pl sk",F(a,0,.2));
+    trace([A,C],ease(F(a,.1,.5)),"x sa ds",false);L(B[0],B[1],B[0],230,"x sc ds",F(a,.4,.6));L(D[0],D[1],D[0],230,"x sg ds",F(a,.4,.6));
+    T(155,345,"875 + 700","eq",F(a,.6,.85),"middle");T(155,390,"= 1575 mm²","eq r",F(a,.8,1),"middle")}
+  if(b>0){var k2=2,P=[340,230],Q=[340+70*k2,230-30*k2],Rr=[340+40*k2,230],S=[340+70*k2,230+30*k2];T(330,70,"Grand − petit","hd",F(b,0,.2));
+    poly([P,Q,S],"fg",F(b,.1,.4)*(1-.6*F(b,.4,.7)));var sm=[Rr,Q,S];poly(sm,"fo",F(b,.2,.4)*(1-F(b,.5,.8)));poly(sm,"x so ds",F(b,.5,.8));
+    poly([P,Q,Rr,S],"fc",F(b,0,.2));poly([P,Q,Rr,S],"pl sk",F(b,0,.2));
+    T(450,345,"2100 − 900","eq",F(b,.6,.85),"middle");T(450,390,"= 1200 mm²","eq r",F(b,.8,1),"middle")}
+  if(c>0){var x=680,y=220,w=50*k,h=30*k;T(630,70,"Rectangle + toit","hd",F(c,0,.2));
+    R(x,y,w,h,"fc",F(c,.1,.4));poly([[x,y],[x+w,y],[x+w/2,y-20*k]],"fg",F(c,.3,.6));
+    poly([[x,y+h],[x+w,y+h],[x+w,y],[x+w/2,y-20*k],[x,y]],"pl sk",F(c,0,.2));L(x,y,x+w,y,"x sm ds",F(c,0,.2));
+    T(745,345,"1500 + 500","eq",F(c,.6,.85),"middle");T(745,390,"= 2000 mm²","eq r",F(c,.8,1),"middle")}
+  if(d>0){var NOM=["1 · Ce que je cherche","2 · Formule","3 · Calcul","4 · Réponse","5 · Unité"],xs=[30,236,380,520,690],ws=[196,134,130,160,140];
+    NOM.forEach(function(n,i){var op=F(d,i*.1,i*.1+.3);if(op<=0)return;var col="var("+C5COL[i]+")";
+      R(xs[i],436,ws[i],44,null,op,"fill:"+col+";fill-opacity:.12;stroke:"+col+";stroke-width:1.6").setAttribute("rx","10");
+      T(xs[i]+ws[i]/2,464,n,"tag5",op,"middle","fill:"+col)});
+    T(450,530,"Pour chaque calcul, toujours dans cet ordre.","hd",F(d,.5,.8),"middle");
+    T(450,568,"Périmètre : seulement les côtés du tour, jamais les traits de découpe.","note",F(d,.7,1),"middle")}}}
+];
+
+/* Le déroulé : chaque partie est une suite de gestes ; le temps dit où l'on en est. */
+var START=[],total=0;
+STEPS.forEach(function(s){START.push(total);s.dur=s.acts.reduce(function(a,b){return a+b[0]},0);total+=s.dur});
+function locate(t){t=clamp(t,0,total);var i=STEPS.length-1;while(i>0&&START[i]>t)i--;var s=STEPS[i],l=t-START[i],a=0;
+  while(a<s.acts.length-1&&l>=s.acts[a][0]){l-=s.acts[a][0];a++}return {i:i,a:a,p:clamp(l/s.acts[a][0],0,1)}}
+var shown=-1,shownAct=-1;
+function render(t){var w=locate(t),s=STEPS[w.i];
+  while(G.firstChild)G.removeChild(G.firstChild);
+  s.draw(function(k){return k<w.a?1:k>w.a?0:w.p});
+  if(w.i!==shown){shown=w.i;shownAct=-1;$("badge").textContent=s.badge;$("title").textContent=s.title;$("text").textContent=s.text;
+    [].forEach.call($("chips").children,function(c,j){c.classList.toggle("on",j===w.i);c.setAttribute("aria-current",j===w.i?"step":"false")})}
+  if(w.a!==shownAct){shownAct=w.a;$("gesture").textContent=s.acts[w.a][1]}
+  $("seek").value=Math.round(1000*t/total)}
+
+STEPS.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.className="chip";
+  b.innerHTML="<b>"+(i+1)+"</b><span></span>";b.lastChild.textContent=s.chip;
+  b.onclick=function(){time=START[i];setPlaying(true)};$("chips").appendChild(b)});
+
+var time=0,last=0,playing=true,speed=1;
+function setPlaying(v){playing=v;$("play").textContent=v?"Pause":"Lecture"}
+$("play").onclick=function(){if(!playing&&time>=total)time=0;setPlaying(!playing)};
+$("restart").onclick=function(){time=0;setPlaying(true)};
+$("seek").oninput=function(){time=this.value/1000*total;render(time)};
+$("speed").onchange=function(){speed=parseFloat(this.value)};
+function frame(ts){if(playing){time+=(ts-last)*speed;if(time>=total){time=total;setPlaying(false)}}last=ts;render(time);requestAnimationFrame(frame)}
+requestAnimationFrame(function(ts){last=ts;frame(ts)});
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,473 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html{color-scheme:light}body{margin:0}.tag5{font-family:var(--f-display);font-size:17px;font-weight:700}
+.eq.c{font-size:27px}
+</style>
+<title>Correction 5 – Le puzzle</title>
+<style>
+/* Grandeurs et mesures — S’entraîner, Correction 5 – Le puzzle (07.12.2026). Même mise en page que le triangle : dh en bleu, dv en vert, morceaux déplacés en orange. */
+:root{
+  --desk:#dde4ea; --paper:#fdfdfb; --grid:#d5e0ec;
+  --ink:#1d2733; --muted:#566272; --line:#c3ceda;
+  --accent:#e0452b; --circle:#17825f; --construct:#2563a8; --orange:#d97706; --violet:#7c4dde;
+  --card:#f3f6f9; --chip:#e6ecf2; --chip-on:#1d2733; --chip-on-fg:#ffffff;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --f-math:"Newsreader","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#12171c; --paper:#232b33; --grid:#2d3843;
+  --ink:#e8edf2; --muted:#9aa8b6; --line:#35414d;
+  --accent:#ff6b4f; --circle:#4fd1a1; --construct:#6fb0f0; --orange:#f0a03c; --violet:#a98bf5;
+  --card:#1a2027; --chip:#252e37; --chip-on:#e8edf2; --chip-on-fg:#12171c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#12171c; --paper:#232b33; --grid:#2d3843;
+  --ink:#e8edf2; --muted:#9aa8b6; --line:#35414d;
+  --accent:#ff6b4f; --circle:#4fd1a1; --construct:#6fb0f0; --orange:#f0a03c; --violet:#a98bf5;
+  --card:#1a2027; --chip:#252e37; --chip-on:#e8edf2; --chip-on-fg:#12171c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--desk);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin-inline:auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.1;margin:0;text-wrap:balance}
+.sub{margin:4px 0 0;color:var(--muted);max-width:60ch}
+.stage{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper);box-shadow:0 10px 30px rgba(10,20,30,.14)}
+.stage svg{display:block;width:100%;height:auto}
+.panel{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel>.card:first-child{min-height:280px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.badge{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card h2{font-family:var(--f-display);font-size:1.3rem;line-height:1.2;margin:4px 0 6px;text-wrap:balance}
+.card p{margin:0 0 8px}
+.gesture{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-weight:500}
+.gesture::before{content:"";flex:none;width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--accent)}
+.ctrl{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{font:inherit;color:var(--ink)}
+.btn{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600}
+.btn.main{background:var(--chip-on);color:var(--chip-on-fg);border-color:var(--chip-on);min-width:7.5rem}
+.btn:focus-visible,.chip:focus-visible,select:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--construct);outline-offset:2px}
+.chips{display:flex;flex-direction:column;gap:6px}
+.chip{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--chip);border-radius:10px;padding:8px 12px;cursor:pointer;min-width:0}
+.chip b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-size:.8rem}
+.chip.on{background:var(--chip-on);color:var(--chip-on-fg);border-color:var(--chip-on)}
+.chip.on b{background:var(--accent);border-color:var(--accent);color:#fff}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.speed{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.9rem}
+select{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+@media (max-width:720px){.panel{grid-template-columns:minmax(0,1fr)}}
+/* La scène */
+.pl,.x,.th{fill:none;stroke-linecap:round;stroke-linejoin:round}.pl{stroke-width:3.4}.x{stroke-width:2.4}.th{stroke-width:1.2}
+.sk{stroke:var(--ink)}.sm{stroke:var(--muted)}.sa{stroke:var(--accent)}.sc{stroke:var(--construct)}.sg{stroke:var(--circle)}.so{stroke:var(--orange)}.ds{stroke-dasharray:8 7}
+.fc{fill:var(--construct);fill-opacity:.16;stroke:none}.fo{fill:var(--orange);fill-opacity:.32;stroke:none}.fg{fill:var(--circle);fill-opacity:.14;stroke:none}.fa{fill:var(--accent);fill-opacity:.22}
+.dot{fill:var(--accent)}
+.lbl{font-family:var(--f-math);font-style:italic;font-weight:500;font-size:28px;fill:var(--ink)}
+.eq{font-family:var(--f-math);font-size:31px;fill:var(--ink)}.eq.r{fill:var(--accent);font-weight:600}
+.hd{font-family:var(--f-display);font-size:27px;font-weight:700;fill:var(--ink)}
+.note{font-family:var(--f-body);font-size:23px;fill:var(--muted)}
+.big{font-family:var(--f-math);font-size:42px;fill:var(--ink)}
+.tag{font-family:var(--f-display);font-size:32px;font-weight:700}
+#g text{white-space:pre}
+.ta{fill:var(--accent)}.tc{fill:var(--construct)}.tg{fill:var(--circle)}.to{fill:var(--orange)}
+</style>
+<link rel="stylesheet" href="polices/polices.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d4e89">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maths">
+</head>
+<body>
+<div style="padding:12px 16px 0"><a href="grandeurs-entrainement.html" style="display:inline-block;padding:8px 14px;border-radius:999px;background:#52a93f;color:#fff;font:600 15px/1 system-ui,sans-serif;text-decoration:none">← S’entraîner</a></div>
+
+<div class="wrap">
+  <header>
+    <h1>Correction 5 – Le puzzle</h1>
+    <p class="sub">Neuf pièces dans un rectangle : on calcule l’aire de chacune, puis l’aire du puzzle, et on vérifie. Tu peux mettre en pause, avancer à la main ou choisir une partie.</p>
+  </header>
+
+  <div class="stage">
+  <svg id="scene" viewBox="0 0 900 600" role="img" aria-label="Animation : correction de la partie 5, le puzzle de neuf polygones.">
+    <defs>
+      <pattern id="g1" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" style="stroke:var(--grid)" stroke-width="1"/></pattern>
+    </defs>
+    <rect width="900" height="600" style="fill:var(--paper)"/>
+    <rect width="900" height="600" fill="url(#g1)"/>
+    <g id="g"></g>
+  </svg>
+  </div>
+
+  <div class="panel">
+    <section class="card" aria-live="polite">
+      <div class="badge" id="badge"></div>
+      <h2 id="title"></h2>
+      <p id="text"></p>
+      <div class="gesture" id="gesture"></div>
+    </section>
+
+    <section class="card ctrl" aria-label="Commandes">
+      <div class="row">
+        <button class="btn main" id="play" type="button">Pause</button>
+        <button class="btn" id="restart" type="button">Recommencer</button>
+      </div>
+      <label class="speed" for="seek">Avancer à la main
+        <input id="seek" type="range" min="0" max="1000" value="0" step="1">
+      </label>
+      <div class="chips" id="chips"></div>
+      <div class="speed"><label for="speed">Vitesse</label>
+        <select id="speed"><option value="0.6">Lente</option><option value="1" selected>Normale</option><option value="1.5">Rapide</option></select>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var NS="http://www.w3.org/2000/svg",G=$("g");
+function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+function ease(f){return f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2}
+function F(p,a,b){return clamp((p-a)/(b-a),0,1)}
+function el(tag,at,txt,parent){var e=document.createElementNS(NS,tag);for(var k in at)if(at[k]!=null)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;(parent||G).appendChild(e);return e}
+function T(x,y,txt,cls,op,anc,style){return el("text",{x:x,y:y,"class":cls,"text-anchor":anc||"start",opacity:op,style:style},txt)}
+/* Un texte en morceaux : [texte, classe, attributs]. */
+function TS(x,y,parts,cls,op,anc){var e=T(x,y,null,cls,op,anc);parts.forEach(function(p){var a=p[2]||{};a["class"]=p[1]||null;el("tspan",a,p[0],e)});return e}
+/* Une expression avec de vraies fractions (barre horizontale) : chaque morceau est soit une suite de [texte, classe],
+   soit {n: numérateur, d: dénominateur}. y est la ligne d'écriture ; la barre passe à mi-hauteur des chiffres. */
+function FR(x,y,items,cls,op,anc){if(op<=0)return;var g=el("g",{opacity:op}),cx=0,fs=0;
+  function fill(t,parts){parts.forEach(function(p){var a={};for(var k in (p[2]||{}))a[k]=p[2][k];a["class"]=p[1]||null;el("tspan",a,p[0],t)})}
+  items.forEach(function(it){
+    if(Array.isArray(it)){var t=el("text",{x:cx,y:0,"class":cls},null,g);fill(t,it);fs=fs||parseFloat(getComputedStyle(t).fontSize);cx+=t.getComputedTextLength()}
+    else{var n=el("text",{y:0,"class":cls,"text-anchor":"middle"},null,g),d=el("text",{y:0,"class":cls,"text-anchor":"middle"},null,g);fill(n,it.n);fill(d,it.d);
+      fs=fs||parseFloat(getComputedStyle(n).fontSize);var w=Math.max(n.getComputedTextLength(),d.getComputedTextLength())+fs*.35,m=cx+w/2,ax=-fs*.3;
+      n.setAttribute("x",m);n.setAttribute("y",ax-fs*.2);d.setAttribute("x",m);d.setAttribute("y",ax+fs*.9);
+      el("path",{d:"M"+(cx+fs*.1)+" "+ax+"H"+(cx+w-fs*.1),style:"fill:none;stroke-linecap:round;stroke:"+getComputedStyle(n).fill+";stroke-width:"+Math.max(1.6,fs*.06)},null,g);cx+=w}});
+  g.setAttribute("transform","translate("+(anc==="middle"?x-cx/2:anc==="end"?x-cx:x)+" "+y+")");return g}
+function H2(num){return {n:num,d:[["2"]]}} // « … divisé par 2 », en fraction
+function L(x1,y1,x2,y2,cls,op){return el("path",{d:"M"+x1+" "+y1+"L"+x2+" "+y2,"class":cls,opacity:op})}
+function R(x,y,w,h,cls,op,style){return el("rect",{x:x,y:y,width:w,height:h,"class":cls,opacity:op,style:style})}
+function poly(pts,cls,op){return el("path",{d:"M"+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1)}).join("L")+"Z","class":cls,opacity:op})}
+/* Tourner des points autour d'un centre (en degrés) : les demi-tours qui montrent que deux morceaux sont pareils. */
+function rot(pts,c,deg){var a=deg*Math.PI/180,co=Math.cos(a),si=Math.sin(a);
+  return pts.map(function(p){var dx=p[0]-c[0],dy=p[1]-c[1];return [c[0]+dx*co-dy*si,c[1]+dx*si+dy*co]})}
+function move(pts,dx,dy){return pts.map(function(p){return [p[0]+dx,p[1]+dy]})}
+function head(x,y,dx,dy,cls){var n=Math.hypot(dx,dy),ux=dx/n,uy=dy/n,s=13;
+  return el("path",{d:"M"+(x-ux*s-uy*s*.55)+" "+(y-uy*s+ux*s*.55)+"L"+x+" "+y+"L"+(x-ux*s+uy*s*.55)+" "+(y-uy*s-ux*s*.55),"class":cls})}
+function arrow(x1,y1,x2,y2,p,cls){if(p<=0)return;var x=x1+(x2-x1)*p,y=y1+(y2-y1)*p;L(x1,y1,x,y,cls);head(x1,y1,x1-x2,y1-y2,cls);head(x,y,x2-x1,y2-y1,cls)}
+/* Le petit carré de l'angle droit, au pied de la hauteur (sx : côté où on le dessine, +1 droite, -1 gauche). */
+function droit(x,y,sx,op,s){s=s||18;el("path",{d:"M"+(x+sx*s)+" "+y+"L"+(x+sx*s)+" "+(y-s)+"L"+x+" "+(y-s),"class":"x sk",opacity:op})}
+/* Un tracé qui se dessine le long de plusieurs points, avec le point rouge au bout. */
+function trace(pts,p,cls,dot){var tot=0,i,seg=[];for(i=0;i<pts.length-1;i++){var l=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);seg.push(l);tot+=l}
+  var left=tot*p,d="M"+pts[0][0]+" "+pts[0][1],tip=pts[0];
+  for(i=0;i<seg.length&&left>0;i++){var f=Math.min(1,left/seg[i]);tip=[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f];d+="L"+tip[0]+" "+tip[1];left-=seg[i]}
+  el("path",{d:d,"class":cls});if(dot&&p>0&&p<1)el("circle",{cx:tip[0],cy:tip[1],r:7,"class":"dot"})}
+
+/* LE CALCUL EN 5 ÉLÉMENTS (méthode de l'enseignant, tuile « Notions initiales ») : chaque calcul s'écrit en lignes,
+   et chaque élément porte son nom et sa couleur :
+     1 · Ce que je cherche (rouge)  A triangle
+     2 · Formule (bleu)             = b × h sur 2          (vraie fraction)
+     3 · Calcul (vert)              = 3,1 × 2,8 sur 2
+                                    = 8,68 sur 2           (le développement : autant de lignes « Calcul » qu'il faut)
+     4 · Réponse (orange)           = 4,34
+     5 · Unité (violet)                    cm²             (pastille à droite de la réponse)
+   Utilisation, dans draw(q) :
+     C5(x, y, [ {t:1, e:[[["A"],["ABC",null,{dy:"8","font-size":"22"}]]]},
+                {t:2, e:[H2([["b × h"]])]},
+                {t:3, e:[H2([["3,1 × 2,8"]])]},
+                {t:3, e:[H2([["8,68"]])]},
+                {t:4, e:[[["4,34"]]], u:"cm²"} ], [o0,o1,o2,o3,o4], {gap:20, lab:200});
+   e : la liste d'items de FR() (texte [[…]] ou fraction {n,d} / H2). Le « = » est ajouté seul devant les lignes 2 à 5.
+   Les opacités (une par ligne) disent quelle ligne est déjà écrite ; l'unité apparaît avec la réponse (ou ops[i+1] si
+   on veut la montrer après : donner u_op).
+   Rend la hauteur totale utilisée. Le nom d'un élément n'est écrit qu'à la première ligne de cet élément. */
+var C5COL=["--accent","--construct","--circle","--orange","--violet"],
+    C5NOM=["Ce que je cherche","Formule","Calcul","Réponse","Unité"];
+function C5(x,y,L,ops,opt){opt=opt||{};var gap=opt.gap||20,lab=opt.lab||200,cls=opt.cls||"eq",cy=y,prev=0,below=0;
+  L.forEach(function(l,i){var fr=l.e.some(function(it){return !Array.isArray(it)}),op=ops[i]||0,up=fr?46:30;
+    if(i>0)cy+=below+gap+up; // (une fraction monte et descend plus qu'une ligne simple)
+    if(op>0){var col="var("+C5COL[l.t-1]+")";
+      if(l.t!==prev)T(x,cy-2,l.t+" · "+C5NOM[l.t-1],"tag5",op,"start","fill:"+col);
+      var items=(i>0?[[["= "]]]:[]).concat(l.e),g=FR(x+lab,cy,items,cls,op);
+      if(g){var b=g.getBBox(),tx=x+lab,pad=8,r=el("rect",{x:tx+b.x-pad,y:cy+b.y-pad*.6,width:b.width+2*pad,height:b.height+pad*1.2,rx:10,
+          opacity:op,style:"fill:"+col+";fill-opacity:.12;stroke:"+col+";stroke-width:1.6"});G.insertBefore(r,g);
+        if(l.u){var uo=l.u_op!=null?l.u_op:op;if(uo>0){var ux=tx+b.x+b.width+2*pad+14,ut=T(ux+12,cy,l.u,cls,uo,"start");
+          var ub=ut.getBBox(),ucol="var(--violet)",ur=el("rect",{x:ub.x-10,y:ub.y-pad*.6,width:ub.width+20,height:ub.height+pad*1.2,rx:10,
+            opacity:uo,style:"fill:"+ucol+";fill-opacity:.12;stroke:"+ucol+";stroke-width:1.6"});G.insertBefore(ur,ut);
+          T(ub.x+ub.width/2,ub.y-pad*.6-8,"5 · Unité","tag5",uo,"middle","fill:"+ucol)}}}}
+    prev=l.t;below=fr?30:14});
+  return cy+below-y}
+
+/* Correction 5 – Le puzzle (S'entraîner, 07.12.2026). Rectangle 11 cm × 7 cm en 9 pièces ; mesures données (cm).
+   1 cm = 38 unités. Triangles en vert, trapèzes en orange, parallélogramme en violet. CHAQUE aire s'écrit avec la
+   méthode de l'enseignant, en 5 éléments (outil C5) : ce que je cherche, formule, calcul (développé), réponse, unité. */
+var X0=36,Y0=70,U=38,XC=494;
+function px(p){return [X0+U*p[0],Y0+U*p[1]]}
+function polyS(pts,style,op){if(op<=0)return;return el("path",{d:"M"+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1)}).join("L")+"Z",style:style,opacity:op})}
+function ind(l,i){return [[l],[i,null,{dy:"8","font-size":"19"}]]}
+function Acts(){var a=[];return {add:function(d,t){a.push([d,t]);return a.length-1},list:a}}
+function ops(q,k,n,hide){var r=[];for(var i=0;i<n;i++)r.push(F(q(k+i),0,.35)*(1-(hide||0)));return r}
+/* Le calcul d'une pièce est visible de son premier geste jusqu'au premier geste de la pièce suivante. */
+function vis(q,k,kn){return kn==null?(q(k)>0?1:0):(q(k)>0?1-F(q(kn),0,.3):0)}
+var O5={gap:16,lab:186,cls:"eq c"},O5t={gap:26,lab:186,cls:"eq c"};
+var GRP={tri:"fill:var(--circle);fill-opacity:.22",trap:"fill:var(--orange);fill-opacity:.3",par:"fill:var(--violet);fill-opacity:.24"};
+var PIECES={
+  a:{p:[[0,0],[3,0],[0,5]],g:"tri",v:"7,5",l:[0.9,2.0]},
+  b:{p:[[3,0],[5,5],[0,5]],g:"tri",v:"12,5",l:[2.6,3.9]},
+  c:{p:[[3,0],[8,0],[5,5]],g:"tri",v:"12,5",l:[5.4,1.5]},
+  d:{p:[[8,0],[8,5],[5,5]],g:"tri",v:"7,5",l:[7.15,3.85]},
+  e:{p:[[8,0],[11,0],[11,2],[8,4]],g:"trap",v:"9",l:[9.6,1.45]},
+  f:{p:[[8,4],[11,2],[11,5],[8,5]],g:"trap",v:"6",l:[9.7,4.1]},
+  g:{p:[[0,5],[2,7],[0,7]],g:"tri",v:"2",l:[0.6,6.75]},
+  h:{p:[[0,5],[7,5],[9,7],[2,7]],g:"par",v:"14",l:[4.8,6.35]},
+  i:{p:[[7,5],[11,5],[11,7],[9,7]],g:"trap",v:"6",l:[9.9,6.45]}};
+var ORDRE="abcdefghi".split("");
+/* Les cotes données (cm), en bleu, comme sur la feuille : [texte, point (cm), décalage x, décalage y, ancrage]. */
+var COTES=[["3",[1.5,0],0,-10,"middle"],["5",[5.5,0],0,-10,"middle"],["3",[9.5,0],0,-10,"middle"],
+  ["5",[0,2.5],-9,8,"end"],["2",[0,6],-9,8,"end"],
+  ["2",[11,1],9,8,"start"],["3",[11,3.5],9,8,"start"],["2",[11,6],9,8,"start"],
+  ["5",[2.5,5],0,-7,"middle"],["3",[6.5,5],0,-7,"middle"],["4",[8,2],-7,8,"end"],["1",[8,4.5],-7,8,"end"],
+  ["7",[3.5,5],0,22,"middle"],["4",[9,5],0,22,"middle"],
+  ["2",[1,7],0,22,"middle"],["7",[5.5,7],0,22,"middle"],["2",[10,7],0,22,"middle"]];
+/* Le puzzle : fait = pièces déjà calculées (couleur de leur famille), on = pièces qu'on regarde (rouge). */
+function puzzle(op,fait,on){
+  ORDRE.forEach(function(k){var pc=PIECES[k],pts=pc.p.map(px);
+    if(fait&&fait[k])polyS(pts,GRP[pc.g],fait[k]);
+    if(on&&on[k])poly(pts,"fa",on[k])});
+  ORDRE.forEach(function(k){poly(PIECES[k].p.map(px),"x sk",op)});
+  ORDRE.forEach(function(k){if(on&&on[k])poly(PIECES[k].p.map(px),"pl sa",on[k])});
+  ORDRE.forEach(function(k){var c=px(PIECES[k].l);T(c[0],c[1]+8,k,"lbl",op,"middle","font-size:24px;fill:var(--muted)")});
+  COTES.forEach(function(c){var p=px(c[1]);T(p[0]+c[2],p[1]+c[3],c[0],"note",op,c[4],"font-weight:700;font-size:20px;fill:var(--construct)")});
+  T(X0+11*U,390,"Unités : cm","note",op,"end","font-size:17px")}
+/* Un segment de mesure en couleur (pour montrer une base ou une hauteur). */
+function seg(a,b,cls,op){if(op<=0)return;var p=px(a),r=px(b);L(p[0],p[1],r[0],r[1],cls,op)}
+/* Le tableau qui se remplit, sous la figure, en deux rangées de cinq. vals : lettre → opacité de la valeur. */
+function tableau(op,vals,tot){if(op<=0)return;var w=84,x0=30,y0=404;
+  T(x0,y0-10,"Aires (cm²)","note",op,null,"font-size:17px");
+  ORDRE.concat(["total"]).forEach(function(k,j){var x=x0+(j%5)*w,y=y0+Math.floor(j/5)*82;
+    R(x,y,w,32,null,op,"fill:var(--chip);stroke:var(--line);stroke-width:1.2");R(x,y+32,w,42,null,op,"fill:var(--paper);stroke:var(--line);stroke-width:1.2");
+    T(x+w/2,y+23,k,k==="total"?"note":"lbl",op,"middle",k==="total"?"font-weight:700;font-size:18px":"font-size:22px");
+    var v=k==="total"?(tot||0):(vals[k]||0);if(v>0)T(x+w/2,y+63,k==="total"?"77":PIECES[k].v,"eq c",v*op,"middle",k==="total"?"fill:var(--accent);font-weight:600":null)})}
+function tous(v){var o={};ORDRE.forEach(function(k){o[k]=v});return o}
+function liste(ks,v){var o={};ks.forEach(function(k){o[k]=v});return o}
+function plus(a,b){var o={};for(var k in a)o[k]=a[k];for(k in b)o[k]=Math.max(o[k]||0,b[k]);return o}
+var AVANT2=liste(["a","b","c","d"],1),AVANT3=plus(AVANT2,liste(["e","f"],1));
+/* Un triangle : base × hauteur sur 2, en 5 lignes. */
+function triCalc(k,bh,prod,rep){return [{t:1,e:[ind("A",k)]},{t:2,e:[H2([["b × h"]])]},{t:3,e:[H2([[bh]])]},{t:3,e:[H2([[prod]])]},{t:4,e:[[[rep]]],u:"cm²"}]}
+/* Un trapèze : base moyenne × hauteur, en 6 lignes. */
+function trapCalc(k,Bb,somme,moy,h,rep){return [{t:1,e:[ind("A",k)]},{t:2,e:[{n:[["B + b"]],d:[["2"]]},[[" × h"]]]},
+  {t:3,e:[{n:[[Bb]],d:[["2"]]},[[" × "+h]]]},{t:3,e:[{n:[[somme]],d:[["2"]]},[[" × "+h]]]},{t:3,e:[[[moy+" × "+h]]]},{t:4,e:[[[rep]]],u:"cm²"}]}
+
+/* ── Les triangles a, b, c, d ── */
+var t2=Acts(),K2={};
+K2.a=t2.add(3000,"a : un triangle rectangle. 1 · Ce que je cherche : son aire, A a.");
+t2.add(2600,"2 · La formule : base × hauteur, divisé par 2.");
+t2.add(3200,"3 · Le calcul : les deux côtés de l’angle droit, 3 cm (en haut) et 5 cm (à gauche).");
+t2.add(2400,"On calcule : 3 × 5 = 15.");
+t2.add(2800,"4 · La réponse : 15 divisé par 2 = 7,5. 5 · L’unité : cm².");
+K2.b=t2.add(3000,"b : un triangle. 1 · Ce que je cherche : son aire, A b.");
+t2.add(2600,"2 · La formule : base × hauteur, divisé par 2.");
+t2.add(3600,"3 · Le calcul : sa base, en bas, mesure 5 cm. Sa hauteur descend du sommet à angle droit : 5 cm.");
+t2.add(2400,"On calcule : 5 × 5 = 25.");
+t2.add(2800,"4 · La réponse : 25 divisé par 2 = 12,5. 5 · L’unité : cm².");
+K2.c=t2.add(3000,"c : un triangle. 1 · Ce que je cherche : son aire, A c.");
+t2.add(2600,"2 · La formule : base × hauteur, divisé par 2.");
+t2.add(3600,"3 · Le calcul : sa base, en haut, mesure 5 cm. Sa hauteur monte du sommet du bas : 5 cm.");
+t2.add(2400,"On calcule : 5 × 5 = 25.");
+t2.add(2800,"4 · La réponse : 25 divisé par 2 = 12,5. 5 · L’unité : cm².");
+K2.d=t2.add(3000,"d : un triangle rectangle. 1 · Ce que je cherche : son aire, A d.");
+t2.add(2600,"2 · La formule : base × hauteur, divisé par 2.");
+t2.add(3600,"3 · Le calcul : en bas, 3 cm ; à droite, 4 + 1 = 5 cm.");
+t2.add(2400,"On calcule : 3 × 5 = 15.");
+t2.add(2800,"4 · La réponse : 15 divisé par 2 = 7,5. 5 · L’unité : cm².");
+
+/* ── Les trapèzes couchés e, f ── */
+var t3=Acts(),K3={z:t3.add(4400,"e et f sont des trapèzes couchés : leurs deux côtés parallèles, les bases, sont verticaux."),
+  h:t3.add(3800,"Leur hauteur est donc horizontale : c’est la largeur de la colonne, 3 cm (la cote du haut).")};
+K3.e=t3.add(2800,"e : 1 · Ce que je cherche : son aire, A e.");
+t3.add(3000,"2 · La formule du trapèze : la base moyenne, (B + b) divisé par 2, fois la hauteur.");
+t3.add(3000,"3 · Le calcul : les bases 4 cm et 2 cm, la hauteur 3 cm.");
+t3.add(2400,"4 + 2 = 6.");
+t3.add(2600,"6 divisé par 2 = 3 : la base moyenne est 3 cm. Il reste 3 × 3.");
+t3.add(2800,"4 · La réponse : 3 × 3 = 9. 5 · L’unité : cm².");
+K3.f=t3.add(2800,"f : 1 · Ce que je cherche : son aire, A f.");
+t3.add(2600,"2 · La formule du trapèze : (B + b) divisé par 2, fois h.");
+t3.add(3000,"3 · Le calcul : les bases 3 cm et 1 cm, la hauteur 3 cm.");
+t3.add(2400,"3 + 1 = 4.");
+t3.add(2600,"4 divisé par 2 = 2 : la base moyenne est 2 cm. Il reste 2 × 3.");
+t3.add(2800,"4 · La réponse : 2 × 3 = 6. 5 · L’unité : cm².");
+
+/* ── La bande du bas g, h, i ── */
+var t4=Acts(),K4={z:t4.add(4000,"D’abord une mesure cachée : la bande du bas a une hauteur de 7 − 5 = 2 cm.")};
+K4.g=t4.add(2800,"g : un triangle rectangle. 1 · Ce que je cherche : son aire, A g.");
+t4.add(2600,"2 · La formule : base × hauteur, divisé par 2.");
+t4.add(3000,"3 · Le calcul : 2 cm en bas, 2 cm à gauche.");
+t4.add(2400,"On calcule : 2 × 2 = 4.");
+t4.add(2800,"4 · La réponse : 4 divisé par 2 = 2. 5 · L’unité : cm².");
+K4.h=t4.add(2800,"h : un parallélogramme. 1 · Ce que je cherche : son aire, A h.");
+t4.add(2600,"2 · La formule du parallélogramme : base × hauteur.");
+t4.add(3200,"3 · Le calcul : la base 7 cm (en haut), la hauteur 2 cm (la bande).");
+t4.add(2800,"4 · La réponse : 7 × 2 = 14. 5 · L’unité : cm².");
+K4.i=t4.add(2800,"i : un trapèze. 1 · Ce que je cherche : son aire, A i.");
+t4.add(2600,"2 · La formule du trapèze : (B + b) divisé par 2, fois h.");
+t4.add(3000,"3 · Le calcul : les bases 4 cm (en haut) et 2 cm (en bas), la hauteur 2 cm.");
+t4.add(2400,"4 + 2 = 6.");
+t4.add(2600,"6 divisé par 2 = 3 : la base moyenne est 3 cm. Il reste 3 × 2.");
+t4.add(2800,"4 · La réponse : 3 × 2 = 6. 5 · L’unité : cm².");
+
+/* ── Le total et la vérification ── */
+var t5=Acts(),K5={g1:t5.add(3400,"On additionne par groupes. Les triangles a, b, c, d : 7,5 + 12,5 + 12,5 + 7,5 = 40 cm²."),
+  g2:t5.add(2800,"Les trapèzes couchés e et f : 9 + 6 = 15 cm²."),
+  g3:t5.add(3000,"La bande du bas g, h, i : 2 + 14 + 6 = 22 cm².")};
+K5.t=t5.add(2600,"1 · Ce que je cherche : l’aire du puzzle, A puzzle.");
+t5.add(2800,"2 · La formule : la somme des aires des 9 pièces, de a à i.");
+t5.add(2600,"3 · Le calcul : 40 + 15 + 22.");
+t5.add(2800,"4 · La réponse : 77. 5 · L’unité : cm².");
+K5.v=t5.add(3000,"Vérification. 1 · Ce que je cherche : l’aire du grand rectangle, A rectangle.");
+t5.add(2600,"2 · La formule : longueur × largeur.");
+t5.add(3600,"3 · Le calcul : la longueur 3 + 5 + 3 = 11 cm, la largeur 5 + 2 = 7 cm. Donc 11 × 7.");
+t5.add(2800,"4 · La réponse : 77. 5 · L’unité : cm².");
+K5.ok=t5.add(3600,"77 cm² et 77 cm² : c’est le même nombre. Les calculs sont justes !");
+
+var STEPS=[
+{chip:"Le puzzle",badge:"Partie 5",title:"Le puzzle : 9 pièces dans un rectangle",
+ text:"Le puzzle est un rectangle de 11 cm sur 7 cm formé de 9 pièces, de a à i. Toutes les longueurs utiles se trouvent à partir des cotes (en bleu), parfois avec une addition ou une soustraction. Pour chaque pièce : on reconnaît la figure, on trouve ses mesures, puis on écrit le calcul en 5 éléments.",
+ acts:[[3600,"Le puzzle est un rectangle formé de 9 pièces, de a à i. Les mesures sont en cm."],
+       [4000,"Les cotes en bleu donnent toutes les mesures : parfois, il faut faire une addition ou une soustraction."],
+       [4400,"Trois sortes de pièces : des triangles, des trapèzes et un parallélogramme."],
+       [4400,"Pour chaque pièce, le calcul en 5 éléments : ce que je cherche, formule, calcul, réponse, unité."]],
+ draw:function(q){var o=q(0),c=q(1),g=q(2),m=q(3);
+  var tint={};if(g>0)ORDRE.forEach(function(k){tint[k]=F(g,0,.5)});
+  puzzle(F(o,0,.4),tint);tableau(F(o,.4,.8),{});
+  T(XC,70,"Le puzzle","hd",F(o,0,.5));
+  T(XC,120,"11 cm sur 7 cm","note",F(o,.4,.8));T(XC,155,"9 pièces : a, b, c … i","note",F(o,.5,.9));
+  T(XC,205,"Les cotes (en bleu)","note",F(c,0,.4),null,"fill:var(--construct)");T(XC,238,"donnent toutes les mesures.","note",F(c,.2,.6));
+  var LEG=[["tri","triangles : a, b, c, d, g"],["trap","trapèzes : e, f, i"],["par","parallélogramme : h"]];
+  LEG.forEach(function(r,i){var y=290+i*34,op=F(g,i*.15,i*.15+.35);if(op<=0)return;
+    R(XC,y-18,24,22,null,op,GRP[r[0]]+";stroke:var(--line)");T(XC+34,y,r[1],"note",op,null,"font-size:20px")});
+  C5NOM.forEach(function(n,i){var op=F(m,i*.12,i*.12+.3);if(op<=0)return;var col="var("+C5COL[i]+")";
+    T(XC,420+i*30,(i+1)+" · "+n,"tag5",op,"start","fill:"+col)})}},
+
+{chip:"Triangles a, b, c, d",badge:"Les triangles",title:"Les triangles : base × hauteur, divisé par 2",
+ text:"Chaque triangle en 5 éléments. a : 3 × 5 divisé par 2 = 7,5 cm². b : base 5 cm (en bas), hauteur 5 cm, 5 × 5 divisé par 2 = 12,5 cm². c : base 5 cm (en haut), hauteur 5 cm, 12,5 cm². d : 3 cm et 4 + 1 = 5 cm, 7,5 cm².",
+ acts:t2.list,
+ draw:function(q){var A=q(K2.a),B=q(K2.b),C=q(K2.c),D=q(K2.d),
+    va=vis(q,K2.a,K2.b),vb=vis(q,K2.b,K2.c),vc=vis(q,K2.c,K2.d),vd=vis(q,K2.d);
+  var fait=liste(["a","b","c","d"].filter(function(k){return q(K2[k]+4)>=1}),1);
+  puzzle(1,fait,{a:va&&q(K2.a+4)<1?1:0,b:vb&&q(K2.b+4)<1?1:0,c:vc&&q(K2.c+4)<1?1:0,d:vd&&q(K2.d+4)<1?1:0});
+  var s=function(k){return F(q(k+2),0,.3)};
+  if(va){seg([0,0],[3,0],"pl sc",s(K2.a)*va);seg([0,0],[0,5],"pl sg",s(K2.a)*va)}
+  if(vb){seg([0,5],[5,5],"pl sc",s(K2.b)*vb);seg([3,0],[3,5],"pl sg",s(K2.b)*vb);var m=px([3,5]);droit(m[0],m[1],1,s(K2.b)*vb,13)}
+  if(vc){seg([3,0],[8,0],"pl sc",s(K2.c)*vc);seg([5,5],[5,0],"pl sg",s(K2.c)*vc);var n=px([5,0]);el("path",{d:"M"+(n[0]+13)+" "+n[1]+"L"+(n[0]+13)+" "+(n[1]+13)+"L"+n[0]+" "+(n[1]+13),"class":"x sk",opacity:s(K2.c)*vc})}
+  if(vd){seg([5,5],[8,5],"pl sc",s(K2.d)*vd);seg([8,0],[8,5],"pl sg",s(K2.d)*vd)}
+  tableau(1,{a:F(q(K2.a+4),.5,1),b:F(q(K2.b+4),.5,1),c:F(q(K2.c+4),.5,1),d:F(q(K2.d+4),.5,1)});
+  C5(XC,96,triCalc("a","3 × 5","15","7,5"),ops(q,K2.a,5,1-va),O5);
+  C5(XC,96,triCalc("b","5 × 5","25","12,5"),ops(q,K2.b,5,1-vb),O5);
+  C5(XC,96,triCalc("c","5 × 5","25","12,5"),ops(q,K2.c,5,1-vc),O5);
+  C5(XC,96,triCalc("d","3 × 5","15","7,5"),ops(q,K2.d,5,1-vd),O5)}},
+
+{chip:"Trapèzes couchés e, f",badge:"Les trapèzes couchés",title:"Des trapèzes couchés : les bases sont verticales",
+ text:"e et f sont des trapèzes « couchés » : leurs côtés parallèles (les bases) sont verticaux, et la hauteur est horizontale : 11 − 8 = 3 cm (la cote du haut). En 5 éléments : e : (4 + 2) divisé par 2 × 3 = 3 × 3 = 9 cm². f : (3 + 1) divisé par 2 × 3 = 2 × 3 = 6 cm².",
+ acts:t3.list,
+ draw:function(q){var z=q(K3.z),h=q(K3.h),ve=vis(q,K3.e,K3.f),vf=vis(q,K3.f),de=q(K3.e+5)>=1,df=q(K3.f+5)>=1;
+  var fait=plus(AVANT2,liste([].concat(de?["e"]:[],df?["f"]:[]),1));
+  var onE=z>0&&!de?1:0,onF=z>0&&!df&&(q(K3.e)<=0||de)?1:0;
+  puzzle(1,fait,{e:onE,f:onF});
+  var vb=F(z,.2,.6);
+  if(!de){seg([8,0],[8,4],"pl sc",vb);seg([11,0],[11,2],"pl sc",vb)}
+  else if(!df){seg([8,4],[8,5],"pl sc",vb);seg([11,2],[11,5],"pl sc",vb)}
+  if(h>0&&!df){var y=de?4.6:0.9,a=px([8,y]),b=px([11,y]);arrow(a[0]+4,a[1],b[0]-4,b[1],ease(F(h,0,.6)),"x sg")}
+  tableau(1,plus(AVANT2,{e:de?1:0,f:df?1:0}));
+  var intro=1-F(q(K3.e),0,.3);
+  T(XC,90,"bases verticales","note",F(z,.2,.6)*intro,null,"fill:var(--construct);font-weight:600");
+  T(XC,124,"hauteur horizontale : 3 cm","note",F(h,.2,.6)*intro,null,"fill:var(--circle);font-weight:600");
+  C5(XC,96,trapCalc("e","4 + 2","6","3","3","9"),ops(q,K3.e,6,1-ve),O5);
+  C5(XC,96,trapCalc("f","3 + 1","4","2","3","6"),ops(q,K3.f,6,1-vf),O5)}},
+
+{chip:"Bande du bas g, h, i",badge:"La bande du bas",title:"La bande du bas : un triangle, un parallélogramme, un trapèze",
+ text:"La bande du bas a une hauteur de 7 − 5 = 2 cm. En 5 éléments : g : 2 × 2 divisé par 2 = 2 cm². h : parallélogramme, 7 × 2 = 14 cm². i : trapèze, (4 + 2) divisé par 2 × 2 = 3 × 2 = 6 cm².",
+ acts:t4.list,
+ draw:function(q){var z=q(K4.z),vg=vis(q,K4.g,K4.h),vh=vis(q,K4.h,K4.i),vi=vis(q,K4.i),
+    dg=q(K4.g+4)>=1,dh=q(K4.h+3)>=1,di=q(K4.i+5)>=1;
+  var fait=plus(AVANT3,liste([].concat(dg?["g"]:[],dh?["h"]:[],di?["i"]:[]),1));
+  puzzle(1,fait,{g:vg&&!dg?1:0,h:vh&&!dh?1:0,i:vi&&!di?1:0});
+  if(z>0)seg([0.25,5],[0.25,5+2*ease(F(z,0,.6))],"pl sg",1-F(q(K4.g),0,.3));
+  var s=function(k){return F(q(k+2),0,.3)};
+  if(vg){seg([0,7],[2,7],"pl sc",s(K4.g)*vg);seg([0,5],[0,7],"pl sg",s(K4.g)*vg)}
+  if(vh){seg([0,5],[7,5],"pl sc",s(K4.h)*vh);seg([2,5],[2,7],"x sg ds",s(K4.h)*vh);var m=px([2,7]);droit(m[0],m[1],1,s(K4.h)*vh,11)}
+  if(vi){seg([7,5],[11,5],"pl sc",s(K4.i)*vi);seg([9,7],[11,7],"pl sc",s(K4.i)*vi);seg([11,5],[11,7],"pl sg",s(K4.i)*vi)}
+  tableau(1,plus(AVANT3,{g:dg?1:0,h:dh?1:0,i:di?1:0}));
+  T(XC,90,"hauteur de la bande :","note",F(z,.2,.6)*(1-F(q(K4.g),0,.3)),null,"fill:var(--circle);font-weight:600");
+  T(XC,128,"7 − 5 = 2 cm","eq c",F(z,.3,.7)*(1-F(q(K4.g),0,.3)));
+  C5(XC,96,triCalc("g","2 × 2","4","2"),ops(q,K4.g,5,1-vg),O5);
+  C5(XC,96,[{t:1,e:[ind("A","h")]},{t:2,e:[[["b × h"]]]},{t:3,e:[[["7 × 2"]]]},{t:4,e:[[["14"]]],u:"cm²"}],ops(q,K4.h,4,1-vh),O5t);
+  C5(XC,96,trapCalc("i","4 + 2","6","3","2","6"),ops(q,K4.i,6,1-vi),O5)}},
+
+{chip:"Le total",badge:"L’aire du puzzle",title:"Le total, et la vérification",
+ text:"On additionne les 9 aires par groupes : 40 + 15 + 22 = 77 cm². Vérification : le grand rectangle mesure 3 + 5 + 3 = 11 cm sur 5 + 2 = 7 cm, et 11 × 7 = 77 cm². C’est le même nombre : les calculs sont justes.",
+ acts:t5.list,
+ draw:function(q){var v=q(K5.v),ok=q(K5.ok),hide=F(v,0,.3);
+  puzzle(1,tous(1));
+  var GR=[[["a","b","c","d"],"a + b + c + d","40"],[["e","f"],"e + f","15"],[["g","h","i"],"g + h + i","22"]];
+  var on={};GR.forEach(function(g,i){var a=q(K5["g"+(i+1)]);if(a>0&&a<1)g[0].forEach(function(k){on[k]=1})});
+  if(q(K5.t)<=0)puzzle(0,null,on);
+  if(v>0){var a=px([0,0]),b=px([11,7]);R(a[0],a[1],b[0]-a[0],b[1]-a[1],"pl sa",F(v,0,.4)).setAttribute("style","fill:none")}
+  tableau(1,tous(1),F(q(K5.t+3),.5,1));
+  GR.forEach(function(g,i){var op=F(q(K5["g"+(i+1)]),.2,.6)*(1-hide);if(op>0)T(XC,80+i*42,g[1]+" = "+g[2]+" cm²","eq c",op)});
+  var hh=C5(XC,236,[{t:1,e:[ind("A","puzzle")]},{t:2,e:[[["a + b + … + i"]]]},{t:3,e:[[["40 + 15 + 22"]]]},{t:4,e:[[["77"]]],u:"cm²"}],ops(q,K5.t,4,hide),O5t);
+  if(hide>0)TS(XC,80,ind("A","puzzle").concat([[" = 77 cm²",null,{dy:"-8"}]]),"eq c",hide);
+  C5(XC,150,[{t:1,e:[ind("A","rectangle")]},{t:2,e:[[["L × l"]]]},{t:3,e:[[["11 × 7"]]]},{t:4,e:[[["77"]]],u:"cm²"}],ops(q,K5.v,4),O5t);
+  T(XC,430,"longueur : 3 + 5 + 3 = 11 cm","note",F(q(K5.v+2),0,.4)*(1-F(ok,0,.3)));T(XC,462,"largeur : 5 + 2 = 7 cm","note",F(q(K5.v+2),.2,.6)*(1-F(ok,0,.3)));
+  T(XC,440,"77 cm² = 77 cm² ✓","eq c r",F(ok,.1,.5));T(XC,478,"Même nombre : c’est juste !","note",F(ok,.4,.8))}},
+
+{chip:"À retenir",badge:"Récapitulatif",title:"À retenir",
+ text:"Chaque pièce : on reconnaît la figure, on prend la bonne formule, et on écrit le calcul en 5 éléments. Un trapèze peut être couché : ses bases sont alors verticales. Les mesures manquantes se trouvent avec des additions et des soustractions. La somme des pièces donne l’aire du grand rectangle : c’est une bonne vérification.",
+ acts:[[3800,"Chaque pièce : on reconnaît la figure et on prend la bonne formule."],
+       [3600,"Chaque calcul en 5 éléments : ce que je cherche, formule, calcul, réponse, unité."],
+       [4000,"La somme des pièces donne l’aire du grand rectangle : c’est une bonne vérification."]],
+ draw:function(q){var a=q(0),b=q(1),c=q(2);
+  puzzle(1,tous(1));tableau(1,tous(1),1);
+  var R3=[["tri","triangle",[H2([["b × h"]])]],["trap","trapèze (même couché)",[{n:[["B + b"]],d:[["2"]]},[[" × h"]]]],["par","parallélogramme",[[["b × h"]]]]];
+  R3.forEach(function(r,i){var y=72+i*92,op=F(a,i*.15,i*.15+.4);if(op<=0)return;
+    R(XC,y-18,24,22,null,op,GRP[r[0]]+";stroke:var(--line)");T(XC+34,y,r[1],"note",op,null,"font-weight:600");
+    FR(XC+34,y+50,r[2],"eq c",op)});
+  C5NOM.forEach(function(n,i){var op=F(b,i*.12,i*.12+.3);if(op<=0)return;var col="var("+C5COL[i]+")";
+    T(XC,360+i*28,(i+1)+" · "+n,"tag5",op,"start","fill:"+col)});
+  T(XC,520,"Somme des 9 pièces = aire du","hd",F(c,0,.5),null,"font-size:22px");
+  T(XC,552,"grand rectangle : 77 cm²","hd",F(c,.1,.6),null,"font-size:22px")}}
+];
+
+/* Le déroulé : chaque partie est une suite de gestes ; le temps dit où l'on en est. */
+var START=[],total=0;
+STEPS.forEach(function(s){START.push(total);s.dur=s.acts.reduce(function(a,b){return a+b[0]},0);total+=s.dur});
+function locate(t){t=clamp(t,0,total);var i=STEPS.length-1;while(i>0&&START[i]>t)i--;var s=STEPS[i],l=t-START[i],a=0;
+  while(a<s.acts.length-1&&l>=s.acts[a][0]){l-=s.acts[a][0];a++}return {i:i,a:a,p:clamp(l/s.acts[a][0],0,1)}}
+var shown=-1,shownAct=-1;
+function render(t){var w=locate(t),s=STEPS[w.i];
+  while(G.firstChild)G.removeChild(G.firstChild);
+  s.draw(function(k){return k<w.a?1:k>w.a?0:w.p});
+  if(w.i!==shown){shown=w.i;shownAct=-1;$("badge").textContent=s.badge;$("title").textContent=s.title;$("text").textContent=s.text;
+    [].forEach.call($("chips").children,function(c,j){c.classList.toggle("on",j===w.i);c.setAttribute("aria-current",j===w.i?"step":"false")})}
+  if(w.a!==shownAct){shownAct=w.a;$("gesture").textContent=s.acts[w.a][1]}
+  $("seek").value=Math.round(1000*t/total)}
+
+STEPS.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.className="chip";
+  b.innerHTML="<b>"+(i+1)+"</b><span></span>";b.lastChild.textContent=s.chip;
+  b.onclick=function(){time=START[i];setPlaying(true)};$("chips").appendChild(b)});
+
+var time=0,last=0,playing=true,speed=1;
+function setPlaying(v){playing=v;$("play").textContent=v?"Pause":"Lecture"}
+$("play").onclick=function(){if(!playing&&time>=total)time=0;setPlaying(!playing)};
+$("restart").onclick=function(){time=0;setPlaying(true)};
+$("seek").oninput=function(){time=this.value/1000*total;render(time)};
+$("speed").onchange=function(){speed=parseFloat(this.value)};
+function frame(ts){if(playing){time+=(ts-last)*speed;if(time>=total){time=total;setPlaying(false)}}last=ts;render(time);requestAnimationFrame(frame)}
+requestAnimationFrame(function(ts){last=ts;frame(ts)});
+})();
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
+</body>
+</html>

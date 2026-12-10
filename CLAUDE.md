@@ -53,8 +53,8 @@ validées par l'enseignant, enregistrées dans `E:/Ecole/Maths_F/` (`GM_*.html`)
 - « S’entraîner » (`grandeurs-entrainement.html`, 07.12) : « S’entraîner : aires et périmètres », une feuille écrite par
   Claude d’après GM26, 28, 29, 30, 31 (`GM_Entrainement_Aires.html` + `.pdf` A4 sur E:, générés par un script du
   scratchpad). Toutes les mesures sont DONNÉES (l’enseignant ne veut pas faire mesurer). Ses 5 corrections animées
-  (`GM_Entrainement_Correction_1…5.html` sur E:) restent hors du dépôt public jusqu’à ce que l’enseignant écrive
-  « publie les corrections » (prévu jeudi 10.12 au matin) : on les ajoute alors dans cette même sous-tuile.
+  (`GM_Entrainement_Correction_1…5.html`, chaque calcul en 5 éléments) sont en ligne depuis le 10.12, sous la feuille :
+  la feuille d’abord, les corrections quelques jours plus tard, pour que les élèves cherchent seuls.
 
 Corrections des exercices du fichier élève 9e (GM3, GM4, GM6, GM7, GM13 : `E:/Ecole/Maths_F/GM_Correction_*.html`,
 30.11) : validées, mais **hors de l'application**, à la demande de l'enseignant (il ne veut pas les réponses en ligne).

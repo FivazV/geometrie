@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const SORTIE = resolve(ICI, 'docs');
-const VERSION = '2026-12-07b';
+const VERSION = '2026-12-10a';
 
 const TUILES = [
 	{
@@ -130,11 +130,21 @@ const TUILES = [
 				texte: 'Des exercices sur le téléphone ou sur papier.',
 				rubriques: [
 					{
-						// (07.12 : feuille écrite par Claude d'après les exercices GM26, 28, 29, 30, 31. Ses corrections
-						// GM_Entrainement_Correction_1…5.html restent sur E: et HORS du dépôt public jusqu'à ce que
-						// l'enseignant dise « publie les corrections » — prévu le jeudi 10.12 au matin.)
-						titre: '',
+						// (07.12 : feuille écrite par Claude d'après les exercices GM26, 28, 29, 30, 31.)
+						titre: 'La feuille',
 						animations: [{ source: 'GM_Entrainement_Aires.html', fichier: 'entrainement-aires.html' }]
+					},
+					{
+						// (Publiées le 10.12 sur demande de l'enseignant, quelques jours après la feuille : les élèves
+						// cherchent d'abord seuls. Chaque calcul suit les 5 éléments de la méthode.)
+						titre: 'Les corrections',
+						animations: [
+							{ source: 'GM_Entrainement_Correction_1.html', fichier: 'entrainement-correction-1.html' },
+							{ source: 'GM_Entrainement_Correction_2.html', fichier: 'entrainement-correction-2.html' },
+							{ source: 'GM_Entrainement_Correction_3.html', fichier: 'entrainement-correction-3.html' },
+							{ source: 'GM_Entrainement_Correction_4.html', fichier: 'entrainement-correction-4.html' },
+							{ source: 'GM_Entrainement_Correction_5.html', fichier: 'entrainement-correction-5.html' }
+						]
 					}
 				]
 			}
