@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const SORTIE = resolve(ICI, 'docs');
-const VERSION = '2026-12-10c';
+const VERSION = '2026-12-12';
 
 const TUILES = [
 	{
@@ -155,6 +155,15 @@ const TUILES = [
 				]
 			}
 		]
+	},
+	{
+		// (12.12 : demande de l'enseignant. Pas encore d'animation : la page dit « bientôt ».)
+		nom: 'CALCUL LITTÉRAL',
+		page: 'calcul-litteral.html',
+		couleur: 'orange',
+		texte: 'Calculer avec des lettres.',
+		dossier: 'E:/Ecole/Maths_F',
+		rubriques: []
 	}
 ];
 
@@ -162,7 +171,8 @@ const TUILES = [
 // En mode sombre, une teinte plus claire, posée sur le fond sombre. (Le vert : celui de l'enseignant, 26.11.)
 const COULEURS = {
 	bleu: { fond: '#1d4e89', doux: '#e2ecf7', sombre: '#7fb2ea', sombreDoux: '#1b2f44' },
-	vert: { fond: '#52a93f', doux: '#e4efd7', sombre: '#8fcf7c', sombreDoux: '#1e3320' }
+	vert: { fond: '#52a93f', doux: '#e4efd7', sombre: '#8fcf7c', sombreDoux: '#1e3320' },
+	orange: { fond: '#d9660f', doux: '#fbe7d6', sombre: '#f4a35e', sombreDoux: '#3a2514' }
 };
 
 // ── Les polices, copiées une fois dans `polices/` (gardées d'une construction à l'autre) ─────────────────────────
