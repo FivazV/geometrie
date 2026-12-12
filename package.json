@@ -1,0 +1,14 @@
+{
+  "name": "maths-laboratoire",
+  "private": true,
+  "description": "L'application « Maths » : construire et vérifier le site (voir CLAUDE.md).",
+  "type": "module",
+  "scripts": {
+    "construire": "node construire.mjs",
+    "verifier": "node verifier.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "1.62.1",
+    "sharp": "0.35.4"
+  }
+}

@@ -20,15 +20,25 @@ on garde ce qui marche.
 
 1. Une ligne dans la liste `animations` de sa rubrique, dans `construire.mjs` (une rubrique peut avoir son propre
    `dossier` si ses fichiers ne sont pas dans celui de la tuile). Changer `VERSION`.
-2. Construire — l'outil d'images vient du projet Déclic :
-   `SHARP="C:/Users/Enseignant/Documents/Claude_Projets/Declic_Back_Office/declic-app/node_modules/sharp" node construire.mjs`
-3. Vérifier dans Chrome, à la largeur d'un téléphone, avec et sans connexion :
-   `PLAYWRIGHT="…/declic-app/node_modules/@playwright/test" CHROMIUM_PATH="C:/Program Files/Google/Chrome/Application/chrome.exe" node verifier.mjs`
-   puis regarder une ou deux images dans `captures/`.
+2. Construire : `npm run construire` (la toute première fois sur un ordinateur : `npm install`, qui installe les deux
+   outils, l'un pour les images, l'autre pour la vérification — depuis le 12.12, ils ne viennent plus du projet Déclic).
+3. Vérifier dans Chrome, à la largeur d'un téléphone, avec et sans connexion : `npm run verifier` (il utilise le Chrome
+   installé sur l'ordinateur), puis regarder une ou deux images dans `captures/`.
 4. `git add` des chemins précis, commit, `git pull --rebase`, push. Une à deux minutes plus tard, vérifier que la page
    répond en ligne. Les élèves n'ont rien à mettre à jour : la nouvelle version arrive à l'ouverture suivante.
 
 Les sources lues sont recopiées dans `sources/` : la construction marche même quand le disque externe est débranché.
+
+## Travailler à deux (depuis le 12.12.2026)
+
+Un collègue de l'enseignant a accès au dépôt (invité comme collaborateur sur GitHub), avec sa propre fenêtre VS Code et
+son propre Claude. Il n'a PAS le disque E: : chez lui, la construction prend les copies de `sources/`.
+- Avant de commencer : `git pull` (récupérer le travail de l'autre). Pour publier : `git pull --rebase` puis push.
+- Une animation créée ou retouchée par le collègue doit aussi arriver dans `E:/Ecole/Maths_F/` chez l'enseignant,
+  AVANT sa prochaine construction : sinon la version de E: écrase celle du collègue. (Question ouverte au 12.12 : passer
+  les animations dans un dossier partagé entre eux deux, par exemple OneDrive, à la place de E:.)
+- Les règles ci-dessus valent pour les deux : rien sur les élèves dans le dépôt public, noms de fichiers publiés fixes,
+  nouvelles animations validées par l'enseignant avant publication.
 
 ## État au 30.11.2026
 

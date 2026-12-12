@@ -46,7 +46,8 @@ mkdirSync(CAPTURES, { recursive: true });
 
 const problemes = [];
 const navigateur = await chromium.launch(
-	process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : {}
+	// (Sans CHROMIUM_PATH : le Chrome installé sur l'ordinateur, sans rien télécharger.)
+	process.env.CHROMIUM_PATH ? { executablePath: process.env.CHROMIUM_PATH } : { channel: 'chrome' }
 );
 const contexte = await navigateur.newContext({ viewport: { width: 390, height: 844 } });
 const page = await contexte.newPage();
