@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const SORTIE = resolve(ICI, 'docs');
-const VERSION = '2026-12-12';
+const VERSION = '2026-12-12b';
 
 const TUILES = [
 	{
@@ -157,13 +157,19 @@ const TUILES = [
 		]
 	},
 	{
-		// (12.12 : demande de l'enseignant. Pas encore d'animation : la page dit « bientôt ».)
+		// (12.12 : demande de l'enseignant.)
 		nom: 'CALCUL LITTÉRAL',
 		page: 'calcul-litteral.html',
 		couleur: 'orange',
 		texte: 'Calculer avec des lettres.',
 		dossier: 'E:/Ecole/Maths_F',
-		rubriques: []
+		rubriques: [
+			{
+				// (12.12 : écrite par Claude, validée par l'enseignant. Le terme réduit garde son signe opératoire.)
+				titre: '',
+				animations: [{ source: 'CL_Reduire_Polynomes.html', fichier: 'reduire-polynomes.html' }]
+			}
+		]
 	}
 ];
 

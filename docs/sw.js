@@ -2,7 +2,7 @@
 // LES PAGES : le réseau d'abord — avec une connexion, l'élève voit toujours la dernière version, sans rien rafraîchir ;
 // sans connexion (ou si le réseau traîne plus de 4 secondes), la copie gardée sur le téléphone.
 // LE RESTE (polices, icônes) : la copie gardée d'abord, rafraîchie en arrière-plan.
-const CACHE = 'geometrie-2026-12-12';
+const CACHE = 'geometrie-2026-12-12b';
 const FICHIERS = [
 	"./",
 	"index.html",
@@ -44,6 +44,7 @@ const FICHIERS = [
 	"entrainement-correction-4.html",
 	"entrainement-correction-5.html",
 	"calcul-litteral.html",
+	"reduire-polynomes.html",
 	"manifest.webmanifest",
 	"polices/polices.css",
 	"polices/bricolage-grotesque-1.woff2",

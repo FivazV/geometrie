@@ -1,0 +1,325 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html{color-scheme:light}body{margin:0}</style>
+<title>Réduire un polynôme</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700&family=Figtree:wght@400;500;600&family=Newsreader:ital,wght@1,500&display=swap">
+<style>
+/* Calcul littéral — réduire un polynôme (12.12.2026). 5 étapes : les termes, les termes semblables (une couleur par
+   famille : x² violet, x bleu, nombres vert), regrouper, calculer (additionner les coefficients), écrire le résultat (rouge). */
+:root{
+  --desk:#dde4ea; --paper:#fdfdfb; --grid:#d5e0ec;
+  --ink:#1d2733; --muted:#566272; --line:#c3ceda;
+  --accent:#e0452b; --circle:#17825f; --construct:#2563a8; --orange:#d97706; --violet:#7c4dde;
+  --card:#f3f6f9; --chip:#e6ecf2; --chip-on:#1d2733; --chip-on-fg:#ffffff;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --f-math:"Newsreader","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#12171c; --paper:#232b33; --grid:#2d3843;
+  --ink:#e8edf2; --muted:#9aa8b6; --line:#35414d;
+  --accent:#ff6b4f; --circle:#4fd1a1; --construct:#6fb0f0; --orange:#f0a03c; --violet:#a98bf5;
+  --card:#1a2027; --chip:#252e37; --chip-on:#e8edf2; --chip-on-fg:#12171c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#12171c; --paper:#232b33; --grid:#2d3843;
+  --ink:#e8edf2; --muted:#9aa8b6; --line:#35414d;
+  --accent:#ff6b4f; --circle:#4fd1a1; --construct:#6fb0f0; --orange:#f0a03c; --violet:#a98bf5;
+  --card:#1a2027; --chip:#252e37; --chip-on:#e8edf2; --chip-on-fg:#12171c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--desk);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin-inline:auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.1;margin:0;text-wrap:balance}
+.sub{margin:4px 0 0;color:var(--muted);max-width:60ch}
+.stage{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper);box-shadow:0 10px 30px rgba(10,20,30,.14)}
+.stage svg{display:block;width:100%;height:auto}
+.panel{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel>.card:first-child{min-height:280px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.badge{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card h2{font-family:var(--f-display);font-size:1.3rem;line-height:1.2;margin:4px 0 6px;text-wrap:balance}
+.card p{margin:0 0 8px}
+.gesture{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-weight:500}
+.gesture::before{content:"";flex:none;width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--accent)}
+.ctrl{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{font:inherit;color:var(--ink)}
+.btn{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600}
+.btn.main{background:var(--chip-on);color:var(--chip-on-fg);border-color:var(--chip-on);min-width:7.5rem}
+.btn:focus-visible,.chip:focus-visible,select:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--construct);outline-offset:2px}
+.chips{display:flex;flex-direction:column;gap:6px}
+.chip{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--chip);border-radius:10px;padding:8px 12px;cursor:pointer;min-width:0}
+.chip b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-size:.8rem}
+.chip.on{background:var(--chip-on);color:var(--chip-on-fg);border-color:var(--chip-on)}
+.chip.on b{background:var(--accent);border-color:var(--accent);color:#fff}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.speed{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.9rem}
+select{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+@media (max-width:720px){.panel{grid-template-columns:minmax(0,1fr)}}
+/* La scène */
+.x{fill:none;stroke-linecap:round;stroke-linejoin:round;stroke-width:2.6}
+.eq{font-family:var(--f-math);font-size:34px;fill:var(--ink)}
+.eq.sg,.eq .sg{font-family:var(--f-body);font-style:normal;font-weight:500}
+.hd{font-family:var(--f-display);font-size:27px;font-weight:700;fill:var(--ink)}
+.note{font-family:var(--f-body);font-size:22px;fill:var(--muted)}
+.tag{font-family:var(--f-display);font-size:32px;font-weight:700}
+#g text{white-space:pre}
+</style>
+</head>
+<body>
+
+<div class="wrap">
+  <header>
+    <h1>Réduire un polynôme</h1>
+    <p class="sub">On regroupe les termes semblables et on les additionne, en 5 étapes. Tu peux mettre en pause, avancer à la main ou choisir une partie.</p>
+  </header>
+
+  <div class="stage">
+  <svg id="scene" viewBox="0 0 900 600" role="img" aria-label="Animation : réduire un polynôme en regroupant les termes semblables, en 5 étapes.">
+    <defs>
+      <pattern id="g1" width="50" height="50" patternUnits="userSpaceOnUse"><path d="M50 0H0V50" fill="none" style="stroke:var(--grid)" stroke-width="1"/></pattern>
+    </defs>
+    <rect width="900" height="600" style="fill:var(--paper)"/>
+    <rect width="900" height="600" fill="url(#g1)"/>
+    <g id="g"></g>
+  </svg>
+  </div>
+
+  <div class="panel">
+    <section class="card" aria-live="polite">
+      <div class="badge" id="badge"></div>
+      <h2 id="title"></h2>
+      <p id="text"></p>
+      <div class="gesture" id="gesture"></div>
+    </section>
+
+    <section class="card ctrl" aria-label="Commandes">
+      <div class="row">
+        <button class="btn main" id="play" type="button">Pause</button>
+        <button class="btn" id="restart" type="button">Recommencer</button>
+      </div>
+      <label class="speed" for="seek">Avancer à la main
+        <input id="seek" type="range" min="0" max="1000" value="0" step="1">
+      </label>
+      <div class="chips" id="chips"></div>
+      <div class="speed"><label for="speed">Vitesse</label>
+        <select id="speed"><option value="0.6">Lente</option><option value="1" selected>Normale</option><option value="1.5">Rapide</option></select>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var NS="http://www.w3.org/2000/svg",G=$("g");
+function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+function ease(f){return f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2}
+function F(p,a,b){return clamp((p-a)/(b-a),0,1)}
+function el(tag,at,txt,parent){var e=document.createElementNS(NS,tag);for(var k in at)if(at[k]!=null)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;(parent||G).appendChild(e);return e}
+function T(x,y,txt,cls,op,anc,style){return el("text",{x:x,y:y,"class":cls,"text-anchor":anc||"start",opacity:op,style:style},txt)}
+function R(x,y,w,h,op,style){var r=el("rect",{x:x,y:y,width:w,height:h,opacity:op,style:style});r.setAttribute("rx","8");return r}
+function P(d,cls,op,style){return el("path",{d:d,"class":cls,opacity:op,style:style})}
+
+/* L'écriture d'un terme. Un terme : son signe s ("+" ou "-"), son coefficient c (un nombre positif), sa partie
+   littérale v ("x²", "x", "a" ou "" pour un nombre). Le signe moins s'écrit « − ». Le coefficient 1 ne s'écrit pas devant
+   une lettre (x = 1x). Les lettres sont en italique. */
+var MOINS="−",IT="font-style:italic";
+function sg(s){return s==="-"?MOINS:"+"}
+function cs(c,v){return v&&c===1?"":String(c)}
+/* Les largeurs des textes, mesurées une fois (puis de nouveau quand les polices sont arrivées). */
+var MC={};
+function meas(txt,cls,style){if(!txt)return 0;var k=cls+"|"+(style||"")+"|"+txt;
+  if(MC[k]==null){var t=T(0,-200,txt,cls,1,null,style);MC[k]=t.getComputedTextLength();G.removeChild(t)}return MC[k]}
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(function(){MC={}});
+function bw(t,fs){var st="font-size:"+fs+"px";return meas(cs(t.c,t.v),"eq",st)+meas(t.v,"eq",st+";"+IT)}
+/* Un texte en morceaux [texte, style] — pour mettre les lettres en italique et en couleur. */
+function TX(x,y,parts,cls,op,anc,style){if(op<=0)return;var e=T(x,y,null,cls,op,anc,style);
+  parts.forEach(function(p){el("tspan",{style:p[1]||null,"class":p[2]||null},p[0],e)});return e}
+/* Le corps d'un terme (sans son signe), à partir de x. */
+function corps(x,y,t,fs,op,col){var st=col?"fill:"+col:null;
+  return TX(x,y,[[cs(t.c,t.v),st],[t.v,(st?st+";":"")+IT]],"eq",op,null,"font-size:"+fs+"px")}
+/* Une expression entière, en un seul texte : le premier terme ne montre son signe que s'il est négatif. */
+function parts(seq,colf){var out=[];seq.forEach(function(t,k){var col=colf?colf(t):null,st=col?"fill:"+col:null;
+  out.push([k===0?(t.s==="-"?MOINS:""):" "+sg(t.s)+" ",st,"sg"]);out.push([cs(t.c,t.v),st]);if(t.v)out.push([t.v,(st?st+";":"")+IT])});return out}
+function ecrire(seq){return seq.map(function(t,k){return (k===0?(t.s==="-"?MOINS:""):" "+sg(t.s)+" ")+cs(t.c,t.v)+t.v}).join("")}
+
+/* Placer une suite de termes sur une ligne, centrée en cx. grp : le groupe de chaque terme (un écart plus grand entre
+   deux groupes). Chaque place : sx (le signe), bx (le corps), ex (la fin), show (le signe s'écrit-il ?). */
+function placer(seq,fs,grp,cx){var sw=Math.max(meas("+","eq sg","font-size:"+fs+"px"),meas(MOINS,"eq sg","font-size:"+fs+"px")),
+    SP=fs*.28,GAP=fs*.7,GG=fs*1.5,x=0,out=[];
+  seq.forEach(function(t,k){if(k>0)x+=grp&&grp[k]!==grp[k-1]?GG:GAP;var show=!(k===0&&t.s==="+");
+    if(show)x+=sw+SP;var b=x;x+=bw(t,fs);out.push({bx:b,ex:x,show:show})});
+  var off=cx-x/2;out.forEach(function(p){p.bx+=off;p.ex+=off;p.sx=p.bx-SP-sw;p.st=p.show?p.sx:p.bx});return out}
+
+/* La méthode en 5 étapes, toujours dans cet ordre. */
+var NOMS=["Les termes","Les semblables","Regrouper","Calculer","Le résultat"];
+function pastilles(q,cur,toutes){var w=164,g=8,x0=450-(5*w+4*g)/2,y=468;
+  for(var i=0;i<5;i++){var op=toutes!=null?F(toutes,i*.12,i*.12+.3):F(q(i+1),0,.3);if(op<=0)continue;var on=i===cur,
+      col=on?"var(--accent)":"var(--muted)",x=x0+i*(w+g);
+    R(x,y,w,64,op,"fill:"+col+";fill-opacity:"+(on?.16:.08)+";stroke:"+col+";stroke-width:"+(on?3.5:1.5)).setAttribute("rx","12");
+    T(x+w/2,y+27,String(i+1),"hd",op,"middle","font-size:22px;fill:"+col);
+    T(x+w/2,y+52,NOMS[i],"note",op,"middle","font-size:18px;font-weight:600;fill:"+col)}}
+
+/* Les familles de termes semblables, de l'exposant le plus grand au plus petit (c'est l'ordre du résultat). */
+var FX=[["x²","--violet","les x²"],["x","--construct","les x"],["","--circle","les nombres"]],
+    FA=[["a","--construct","les a"],["","--circle","les nombres"]];
+
+/* Une partie : un polynôme réduit en 5 étapes. */
+function exemple(o){
+  var fams=o.f,terms=o.t.map(function(a,i){return {s:a[0],c:a[1],v:a[2],i:i}});
+  function fi(v){for(var j=0;j<fams.length;j++)if(fams[j][0]===v)return j;throw new Error("famille "+v)}
+  function col(t){return "var("+fams[fi(t.v)][1]+")"}
+  var groups=[];fams.forEach(function(f){var ts=terms.filter(function(t){return t.v===f[0]});
+    if(ts.length)groups.push({v:f[0],col:"var("+f[1]+")",nom:f[2],ts:ts,sum:ts.reduce(function(a,t){return a+(t.s==="-"?-t.c:t.c)},0)})});
+  var seq2=[],grp2=[];groups.forEach(function(g,gi){g.ts.forEach(function(t){seq2.push(t);grp2.push(gi)})});
+  var res=groups.filter(function(g){return g.sum!==0}).map(function(g){return {s:g.sum<0?"-":"+",c:Math.abs(g.sum),v:g.v,col:g.col}});
+  var premier=groups.filter(function(g){return g.sum!==0})[0];
+  var expr=ecrire(terms),rtxt=ecrire(res);
+  if(rtxt!==o.res)throw new Error(rtxt+" ≠ "+o.res);
+  var nG=groups.length,FS=34,Y1=125,Y2=235,Y3=300,Y4=352,Y5=430;
+  return {chip:o.chip,badge:o.badge,title:o.title,text:o.text,
+   acts:[[2800,"On veut réduire "+expr+"."],
+         [3600,"1 · Les termes : on repère chaque terme, avec le signe qui est juste devant lui."+(o.g1||"")],
+         [4200,"2 · Les termes semblables : ceux qui ont la même partie littérale (même lettre, même exposant). On les colorie de la même couleur."+(o.g2||"")],
+         [4000,"3 · On regroupe les termes semblables, en commençant par le plus grand exposant. Chaque terme emporte son signe avec lui."],
+         [4600,"4 · On calcule : on additionne les coefficients de chaque groupe. La partie littérale ne change pas."+(o.g4||"")],
+         [3600,"5 · On écrit le résultat : c’est le polynôme réduit."+(o.g5||"")],
+         [3800,"Réduit : "+expr+" = "+rtxt+"."]],
+   draw:function(q){var cur=-1;for(var i=1;i<=5;i++)if(q(i)>0)cur=i-1;if(q(6)>0)cur=-1;
+    var p0=q(0),p1=q(1),p2=q(2),p3=q(3),p4=q(4),p5=q(5),p6=q(6);
+    var L1=placer(terms,FS,null,450),L2=placer(seq2,FS,grp2,450);
+    T(450,60,"Réduis :","note",F(p0,0,.4)*(1-F(p2,0,.3)),"middle","font-weight:600");
+    // la légende des couleurs (étape 2)
+    if(p2>0){var lw=groups.map(function(g){return meas(g.nom,"note","font-weight:600")+40}),tot=lw.reduce(function(a,b){return a+b},0)+16*(nG-1),lx=450-tot/2;
+      groups.forEach(function(g,gi){var op=F(p2,.1+.15*gi,.4+.15*gi);
+        R(lx,38,lw[gi],32,op,"fill:"+g.col+";fill-opacity:.14;stroke:"+g.col+";stroke-width:1.5");
+        T(lx+lw[gi]/2,61,g.nom,"note",op,"middle","font-weight:600;fill:"+g.col);lx+=lw[gi]+16})}
+    // la ligne de départ
+    terms.forEach(function(t,k){var A=L1[k],op=F(p0,0,.5),c=col(t),on=F(p2,.1+.15*fi(t.v),.4+.15*fi(t.v));if(op<=0)return;
+      if(on>0)R(A.st-7,Y1-31,A.ex-A.st+14,43,on,"fill:"+c+";fill-opacity:.14;stroke:"+c+";stroke-width:2");
+      var u=F(p1,k/terms.length*.75,k/terms.length*.75+.18)*(1-F(p2,0,.3));
+      if(u>0){P("M"+A.st+" "+(Y1+14)+"H"+(A.st+(A.ex-A.st)*u),"x",1,"stroke:var(--accent)");
+        if(A.show)T(A.sx+meas("+","eq sg","font-size:34px")/2,Y1-42,"signe","note",F(u,.6,1),"middle","font-size:15px;fill:var(--accent)")}
+      var tc=on>.5?c:null;
+      if(A.show)T(A.sx,Y1,sg(t.s),"eq sg",op,null,"font-size:34px"+(tc?";fill:"+tc:""));
+      corps(A.bx,Y1,t,FS,op,tc)});
+    // les copies qui descendent se regrouper (étape 3)
+    if(p3>0)seq2.forEach(function(t,m){var gi=grp2[m],e=ease(F(p3,gi/nG*.5,gi/nG*.5+.45));if(e<=0)return;
+      var A=L1[t.i],B=L2[m],bx=A.bx+(B.bx-A.bx)*e,y=Y1+(Y2-Y1)*e,so=(A.show?1:0)*(1-e)+(B.show?1:0)*e,c=col(t),sx=bx-(A.bx-A.sx);
+      var st=A.st+(B.st-A.st)*e,en=A.ex+(B.ex-A.ex)*e;
+      R(st-7,y-31,en-st+14,43,1,"fill:"+c+";fill-opacity:.14;stroke:"+c+";stroke-width:2");
+      if(so>0)T(sx,y,sg(t.s),"eq sg",so,null,"font-size:34px;fill:"+c);
+      corps(bx,y,t,FS,1,c)});
+    // le calcul de chaque groupe (étape 4)
+    if(p4>0)groups.forEach(function(g,gi){var gp=F(p4,gi/nG*.6,gi/nG*.6+.4);if(gp<=0)return;
+      var ms=[];seq2.forEach(function(t,m){if(grp2[m]===gi)ms.push(m)});
+      var x1=L2[ms[0]].st-7,x2=L2[ms[ms.length-1]].ex+7,cx=(x1+x2)/2,b=F(gp,0,.3);
+      P("M"+x1+" "+(Y2+18)+"V"+(Y2+26)+"H"+(x1+(x2-x1)*b)+(b>=1?"V"+(Y2+18):""),"x",1,"stroke:"+g.col);
+      var calc=g.ts.map(function(t,k){return (k===0?(t.s==="-"?MOINS:""):" "+sg(t.s)+" ")+t.c}).join("")+" = "+(g.sum<0?MOINS:"")+Math.abs(g.sum);
+      T(cx,Y3,calc,"note",F(gp,.25,.55),"middle","font-weight:600;fill:"+g.col);
+      var r={s:g.sum<0?"-":"+",c:Math.abs(g.sum),v:g.v},ro=F(gp,.55,.9),fade=g.sum===0?1-.6*F(p5,0,.4):1;
+      if(g.sum===0){TX(cx,Y4,[["0"],[g.v,IT],[g.v?" = 0":"",null]],"eq",ro*fade,"middle","font-size:34px;fill:"+g.col);
+        T(cx,Y4+28,"on ne l’écrit pas","note",F(p5,0,.4),"middle","font-size:17px;fill:"+g.col)}
+      // (12.12, demande de l'enseignant : le terme réduit garde son signe opératoire — « + 6 », « − 4x » — sauf le
+      // premier du résultat s'il est positif.)
+      else TX(cx,Y4,[[r.s==="+"&&g===premier?"":sg(r.s)+" ",null,"sg"],[cs(r.c,r.v)],[r.v,IT]],"eq",ro,"middle","font-size:34px;font-weight:600;fill:"+g.col)});
+    // le résultat (étape 5)
+    if(p5>0){var L5=placer(res,38,null,470),fo=F(p5,0,.5);
+      T(L5[0].st-22,Y5,"=","eq sg",fo,"end","font-size:38px;fill:var(--accent)");
+      res.forEach(function(t,k){var B=L5[k],op=F(p5,k/res.length*.5,k/res.length*.5+.4);
+        if(B.show)T(B.sx,Y5,sg(t.s),"eq sg",op,null,"font-size:38px;font-weight:600;fill:var(--accent)");
+        var e=corps(B.bx,Y5,t,38,op,"var(--accent)");if(e)e.setAttribute("font-weight","600")});
+      if(p6>0){var a=L5[0].st-50,z=L5[L5.length-1].ex+16;R(a,Y5-38,z-a,54,F(p6,0,.4),"fill:none;stroke:var(--accent);stroke-width:3")}}
+    pastilles(q,cur)}}}
+
+var STEPS=[
+{chip:"Le vocabulaire",badge:"Les mots",title:"Terme, coefficient, partie littérale",
+ text:"Un polynôme est une somme de termes. Chaque terme a un coefficient (un nombre, avec son signe) et une partie littérale (les lettres et leurs exposants). Des termes semblables ont la même partie littérale.",
+ acts:[[4200,"Un terme : un coefficient (le nombre, avec son signe) et une partie littérale (les lettres, avec leurs exposants)."],
+       [5200,"Des termes semblables ont exactement la même partie littérale : même lettre et même exposant. Seuls les termes semblables s’additionnent."],
+       [3600,"Réduire un polynôme, c’est regrouper les termes semblables et les additionner. On suit toujours 5 étapes."]],
+ draw:function(q){var o=q(0),d=q(1),e=q(2),fs=84,st="font-size:"+fs+"px",
+    wc=meas(MOINS+"7","eq",st),wv=meas("x²","eq",st+";"+IT),x0=450-(wc+wv+6)/2,y=150,op=F(o,0,.4);
+  TX(x0,y,[[MOINS,"fill:var(--orange)","sg"],["7","fill:var(--orange)"],[" ","font-size:6px"],["x²","fill:var(--construct);"+IT]],"eq",op,null,st);
+  var b1=F(o,.3,.6),b2=F(o,.55,.85),by=y+20;
+  if(b1>0){P("M"+x0+" "+by+"v10H"+(x0+wc)+"v-10","x",b1,"stroke:var(--orange)");T(x0+wc-12,by+42,"coefficient","note",b1,"end","font-weight:600;fill:var(--orange)");
+    T(x0+wc-12,by+64,"(avec son signe)","note",b1,"end","font-size:16px;fill:var(--orange)")}
+  if(b2>0){var xv=x0+wc+6;P("M"+xv+" "+by+"v10H"+(xv+wv)+"v-10","x",b2,"stroke:var(--construct)");T(xv+12,by+42,"partie littérale","note",b2,null,"font-weight:600;fill:var(--construct)")}
+  var LIG=[[[["3","x","--construct"],[MOINS+"5","x","--construct"]],true],
+           [[["3","x","--construct"],["3","x²","--violet"]],false],
+           [[["3","x","--construct"],["3","","--circle"]],false]];
+  LIG.forEach(function(l,i){var v=F(d,i*.25,i*.25+.3);if(v<=0)return;var yy=300+i*52,a=l[0][0],b=l[0][1];
+    TX(380,yy,[[a[0],"fill:var("+a[2]+")"],[a[1],"fill:var("+a[2]+");"+IT],["   et   ","fill:var(--muted);font-size:24px","sg"],[b[0].indexOf(MOINS)===0?MOINS:"","fill:var("+b[2]+")","sg"],[b[0].replace(MOINS,""),"fill:var("+b[2]+")"],[b[1],"fill:var("+b[2]+");"+IT]],"eq",v,"end");
+    T(420,yy,l[1]?"semblables : on peut les additionner":"pas semblables","note",v,null,"font-weight:600;fill:"+(l[1]?"var(--circle)":"var(--accent)"))});
+  pastilles(q,-1,e)}},
+
+exemple({t:[["+",3,"x"],["+",5,""],["+",2,"x"],["+",1,""]],f:FX,res:"5x + 6",
+ chip:"Un premier exemple",badge:"Exemple 1",title:"Réduire 3x + 5 + 2x + 1",
+ text:"Deux familles : les termes en x (bleu) et les nombres (vert). 3x + 2x = 5x, car 3 + 2 = 5 ; et 5 + 1 = 6. Le polynôme réduit : 5x + 6."}),
+
+exemple({t:[["+",7,"a"],["-",3,""],["-",4,"a"],["+",8,""]],f:FA,res:"3a + 5",
+ chip:"Avec des signes moins",badge:"Exemple 2",title:"Réduire 7a − 3 − 4a + 8",
+ text:"Chaque terme emporte son signe quand on le déplace : « − 4a » reste « − 4a », « − 3 » reste « − 3 ». Pour les a : 7 − 4 = 3. Pour les nombres : − 3 + 8 = 5. Résultat : 3a + 5.",
+ g1:" Ici, le signe moins appartient au terme qui le suit : « − 3 » et « − 4a »."}),
+
+exemple({t:[["+",2,"x²"],["+",3,"x"],["-",5,""],["+",1,"x²"],["-",7,"x"],["+",2,""]],f:FX,res:"3x² − 4x − 3",
+ chip:"Avec des x²",badge:"Exemple 3",title:"Réduire 2x² + 3x − 5 + x² − 7x + 2",
+ text:"Trois familles : les x² (violet), les x (bleu) et les nombres (vert). Un x² et un x ne sont pas semblables : on ne les additionne jamais. On écrit le résultat de l’exposant le plus grand au plus petit : 3x² − 4x − 3.",
+ g2:" Attention : x² et x ne sont pas semblables.",g4:" x², c’est 1x² : son coefficient est 1."}),
+
+exemple({t:[["+",5,"x²"],["+",1,"x"],["-",2,"x²"],["-",1,"x"],["+",4,""]],f:FX,res:"3x² + 4",
+ chip:"Quand un terme disparaît",badge:"Exemple 4",title:"Réduire 5x² + x − 2x² − x + 4",
+ text:"x, c’est 1x : son coefficient est 1, même s’il ne s’écrit pas. Pour les x : 1 − 1 = 0, donc 0x = 0 : ce terme disparaît du résultat. Il reste 3x² + 4.",
+ g4:" x, c’est 1x : on compte 1 − 1 = 0.",g5:" Le groupe des x vaut 0 : on ne l’écrit pas."}),
+
+{chip:"À retenir",badge:"Récapitulatif",title:"À retenir : 5 étapes, toujours dans cet ordre",
+ text:"1 · On repère les termes, chacun avec son signe. 2 · On colorie les termes semblables (même partie littérale). 3 · On les regroupe. 4 · On additionne les coefficients de chaque groupe. 5 · On écrit le résultat, de l’exposant le plus grand au plus petit.",
+ acts:[[2200,"1 · Les termes, chacun avec son signe."],[2400,"2 · Les termes semblables : même partie littérale."],[2200,"3 · On les regroupe."],
+       [2400,"4 · On additionne les coefficients."],[2600,"5 · On écrit le résultat."],[3400,"Toujours dans cet ordre."]],
+ draw:function(q){var Y0=60,H=82;
+  for(var i=0;i<5;i++){var op=F(q(i),0,.3);if(op<=0)continue;var col="var(--accent)",y=Y0+i*(H+12);
+    R(40,y,420,H,op,"fill:"+col+";fill-opacity:.08;stroke:"+col+";stroke-width:2").setAttribute("rx","14");
+    T(78,y+56,String(i+1),"tag",op,"middle","fill:"+col);T(112,y+54,NOMS[i],"tag",op,null,"font-size:30px;fill:var(--ink)")}
+  var ex=[{s:"+",c:7,v:"a",k:"--construct"},{s:"-",c:3,v:"",k:"--circle"},{s:"-",c:4,v:"a",k:"--construct"},{s:"+",c:8,v:"",k:"--circle"}],
+      rs=[{s:"+",c:3,v:"a",k:"--construct"},{s:"+",c:5,v:"",k:"--circle"}],cf=function(t){return q(1)>0?"var("+t.k+")":null};
+  TX(680,200,parts(ex,cf),"eq",F(q(0),0,.4),"middle","font-size:30px");
+  TX(680,270,parts([ex[0],ex[2],ex[1],ex[3]],cf),"eq",F(q(2),0,.4),"middle","font-size:30px");
+  TX(680,340,[["= ",null,"sg"]].concat(parts(rs,function(){return "var(--accent)"})),"eq",F(q(4),0,.4),"middle","font-size:34px;font-weight:600;fill:var(--accent)");
+  T(680,420,"Toujours","hd",F(q(5),.3,.7),"middle");T(680,456,"dans cet ordre.","hd",F(q(5),.3,.7),"middle")}}
+];
+
+
+/* Le déroulé : chaque partie est une suite de gestes ; le temps dit où l'on en est. */
+var START=[],total=0;
+STEPS.forEach(function(s){START.push(total);s.dur=s.acts.reduce(function(a,b){return a+b[0]},0);total+=s.dur});
+function locate(t){t=clamp(t,0,total);var i=STEPS.length-1;while(i>0&&START[i]>t)i--;var s=STEPS[i],l=t-START[i],a=0;
+  while(a<s.acts.length-1&&l>=s.acts[a][0]){l-=s.acts[a][0];a++}return {i:i,a:a,p:clamp(l/s.acts[a][0],0,1)}}
+var shown=-1,shownAct=-1;
+function render(t){var w=locate(t),s=STEPS[w.i];
+  while(G.firstChild)G.removeChild(G.firstChild);
+  s.draw(function(k){return k<w.a?1:k>w.a?0:w.p});
+  if(w.i!==shown){shown=w.i;shownAct=-1;$("badge").textContent=s.badge;$("title").textContent=s.title;$("text").textContent=s.text;
+    [].forEach.call($("chips").children,function(c,j){c.classList.toggle("on",j===w.i);c.setAttribute("aria-current",j===w.i?"step":"false")})}
+  if(w.a!==shownAct){shownAct=w.a;$("gesture").textContent=s.acts[w.a][1]}
+  $("seek").value=Math.round(1000*t/total)}
+
+STEPS.forEach(function(s,i){var b=document.createElement("button");b.type="button";b.className="chip";
+  b.innerHTML="<b>"+(i+1)+"</b><span></span>";b.lastChild.textContent=s.chip;
+  b.onclick=function(){time=START[i];setPlaying(true)};$("chips").appendChild(b)});
+
+var time=0,last=0,playing=true,speed=1;
+function setPlaying(v){playing=v;$("play").textContent=v?"Pause":"Lecture"}
+$("play").onclick=function(){if(!playing&&time>=total)time=0;setPlaying(!playing)};
+$("restart").onclick=function(){time=0;setPlaying(true)};
+$("seek").oninput=function(){time=this.value/1000*total;render(time)};
+$("speed").onchange=function(){speed=parseFloat(this.value)};
+function frame(ts){if(playing){time+=(ts-last)*speed;if(time>=total){time=total;setPlaying(false)}}last=ts;render(time);requestAnimationFrame(frame)}
+requestAnimationFrame(function(ts){last=ts;frame(ts)});
+})();
+</script>
+</body>
+</html>

@@ -70,6 +70,11 @@ validées par l'enseignant, enregistrées dans `E:/Ecole/Maths_F/` (`GM_*.html`)
   (`GM_Entrainement_Correction_1…5.html`, chaque calcul en 5 éléments) sont en ligne depuis le 10.12, sous la feuille :
   la feuille d’abord, les corrections quelques jours plus tard, pour que les élèves cherchent seuls.
 
+CALCUL LITTÉRAL (orange, `calcul-litteral.html`, 12.12) : « Réduire un polynôme » (`CL_Reduire_Polynomes.html`),
+écrite par Claude, validée par l'enseignant : 5 étapes (les termes, les semblables, regrouper, calculer, le résultat),
+une couleur par famille (x² violet, x bleu, nombres vert). Le terme réduit garde son signe opératoire (« + 6 », « − 4x »).
+Écrite sur l'ordinateur du collègue (sans E:) : **à recopier de `sources/calcul-litteral/` vers `E:/Ecole/Maths_F/`**.
+
 Corrections des exercices du fichier élève 9e (GM3, GM4, GM6, GM7, GM13 : `E:/Ecole/Maths_F/GM_Correction_*.html`,
 30.11) : validées, mais **hors de l'application**, à la demande de l'enseignant (il ne veut pas les réponses en ligne).
 GM3 et GM13 ne suivent pas encore l'ordre en 5 étapes de la méthode. Le fichier élève et le livre sont dans
