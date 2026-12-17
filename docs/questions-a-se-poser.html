@@ -1,0 +1,289 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>html{color-scheme:light}body{margin:0}</style>
+<title>Questions à se poser lors d’un calcul de périmètre ou d’aire</title>
+<style>
+/* Grandeurs et mesures — les questions à se poser (17.12.2026) : six questions de l’enseignant, et un exemple
+   (l’aire d’un triangle, base en cm, hauteur en dm) à gauche, qui avance pendant que les questions apparaissent à droite et restent. */
+:root{
+  --desk:#dde4ea; --paper:#fdfdfb; --grid:#d5e0ec;
+  --ink:#1d2733; --muted:#566272; --line:#c3ceda;
+  --accent:#e0452b; --circle:#17825f; --construct:#2563a8; --orange:#d97706; --violet:#7c4dde; --rose:#c2307e;
+  --card:#f3f6f9; --chip:#e6ecf2; --chip-on:#1d2733; --chip-on-fg:#ffffff;
+  --f-display:"Bricolage Grotesque","Segoe UI",system-ui,sans-serif;
+  --f-body:"Figtree","Segoe UI",system-ui,sans-serif;
+  --f-math:"Newsreader","Times New Roman",serif;
+}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){
+  --desk:#12171c; --paper:#232b33; --grid:#2d3843;
+  --ink:#e8edf2; --muted:#9aa8b6; --line:#35414d;
+  --accent:#ff6b4f; --circle:#4fd1a1; --construct:#6fb0f0; --orange:#f0a03c; --violet:#a98bf5; --rose:#f27bb5;
+  --card:#1a2027; --chip:#252e37; --chip-on:#e8edf2; --chip-on-fg:#12171c; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --desk:#12171c; --paper:#232b33; --grid:#2d3843;
+  --ink:#e8edf2; --muted:#9aa8b6; --line:#35414d;
+  --accent:#ff6b4f; --circle:#4fd1a1; --construct:#6fb0f0; --orange:#f0a03c; --violet:#a98bf5; --rose:#f27bb5;
+  --card:#1a2027; --chip:#252e37; --chip-on:#e8edf2; --chip-on-fg:#12171c; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--desk);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.5;
+  padding-block:20px 32px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:980px;margin-inline:auto;display:flex;flex-direction:column;gap:16px}
+h1{font-family:var(--f-display);font-weight:700;font-size:clamp(1.5rem,4vw,2.1rem);line-height:1.1;margin:0;text-wrap:balance}
+.sub{margin:4px 0 0;color:var(--muted);max-width:60ch}
+.stage{border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--paper);box-shadow:0 10px 30px rgba(10,20,30,.14)}
+.stage svg{display:block;width:100%;height:auto}
+.panel{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:16px;align-items:start}
+.panel>.card:first-child{min-height:280px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px 18px;min-width:0}
+.badge{font-size:.75rem;letter-spacing:.08em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.card h2{font-family:var(--f-display);font-size:1.3rem;line-height:1.2;margin:4px 0 6px;text-wrap:balance}
+.card p{margin:0 0 8px}
+.gesture{display:flex;gap:10px;align-items:flex-start;margin-top:10px;padding-top:10px;border-top:1px dashed var(--line);font-weight:500}
+.gesture::before{content:"";flex:none;width:10px;height:10px;margin-top:7px;border-radius:50%;background:var(--accent)}
+.ctrl{display:flex;flex-direction:column;gap:12px}
+.row{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+button,select{font:inherit;color:var(--ink)}
+.btn{border:1px solid var(--line);background:var(--chip);border-radius:999px;padding:8px 16px;cursor:pointer;font-weight:600}
+.btn.main{background:var(--chip-on);color:var(--chip-on-fg);border-color:var(--chip-on);min-width:7.5rem}
+.btn:focus-visible,.chip:focus-visible,select:focus-visible,input[type=range]:focus-visible{outline:3px solid var(--construct);outline-offset:2px}
+.chips{display:flex;flex-direction:column;gap:6px}
+.chip{display:flex;gap:10px;align-items:center;text-align:left;border:1px solid var(--line);background:var(--chip);border-radius:10px;padding:8px 12px;cursor:pointer;min-width:0}
+.chip b{flex:none;display:inline-grid;place-items:center;width:24px;height:24px;border-radius:50%;background:var(--paper);border:1px solid var(--line);font-size:.8rem}
+.chip.on{background:var(--chip-on);color:var(--chip-on-fg);border-color:var(--chip-on)}
+.chip.on b{background:var(--accent);border-color:var(--accent);color:#fff}
+input[type=range]{width:100%;accent-color:var(--accent)}
+.speed{display:flex;gap:8px;align-items:center;color:var(--muted);font-size:.9rem}
+select{background:var(--chip);border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+@media (max-width:720px){.panel{grid-template-columns:minmax(0,1fr)}}
+/* La scène */
+.pl,.x,.th{fill:none;stroke-linecap:round;stroke-linejoin:round}.pl{stroke-width:3.4}.x{stroke-width:2.4}.th{stroke-width:1.2}
+.sk{stroke:var(--ink)}.sm{stroke:var(--muted)}.sa{stroke:var(--accent)}.sc{stroke:var(--construct)}.sg{stroke:var(--circle)}.so{stroke:var(--orange)}.ds{stroke-dasharray:8 7}
+.fc{fill:var(--construct);fill-opacity:.16;stroke:none}.fo{fill:var(--orange);fill-opacity:.32;stroke:none}.fg{fill:var(--circle);fill-opacity:.14;stroke:none}.fa{fill:var(--accent);fill-opacity:.22}
+.dot{fill:var(--accent)}
+.lbl{font-family:var(--f-math);font-style:italic;font-weight:500;font-size:28px;fill:var(--ink)}
+.eq{font-family:var(--f-math);font-size:31px;fill:var(--ink)}.eq.r{fill:var(--accent);font-weight:600}
+.hd{font-family:var(--f-display);font-size:27px;font-weight:700;fill:var(--ink)}
+.note{font-family:var(--f-body);font-size:23px;fill:var(--muted)}
+.big{font-family:var(--f-math);font-size:42px;fill:var(--ink)}
+.tag{font-family:var(--f-display);font-size:32px;font-weight:700}
+#g text{white-space:pre}
+.ta{fill:var(--accent)}.tc{fill:var(--construct)}.tg{fill:var(--circle)}.to{fill:var(--orange)}
+/* La scène en deux colonnes, aussi sur le téléphone : l'exercice à gauche, les questions à droite. */
+.stage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);background:linear-gradient(var(--grid) 1px,transparent 1px) 0 -1px/32px 32px,linear-gradient(90deg,var(--grid) 1px,transparent 1px) -1px 0/32px 32px,var(--paper)}
+.stage svg{max-width:384px;margin-inline:auto;align-self:start}
+.questions{border-left:1px solid var(--line);background:var(--card);position:relative;min-width:0;--m:20px}
+.questions h2{font-family:var(--f-display);font-size:1.35rem;line-height:1.2;margin:0;position:absolute;left:var(--m);right:var(--m)}
+.lbl{font-size:38px}.hd{font-size:32px}.note{font-size:32px}.num{font-family:var(--f-display);font-size:26px;font-weight:700;fill:var(--paper)}
+.big{font-size:46px}.tr{fill:var(--rose)}
+.gesture{grid-column:1/-1;margin:0;padding:12px 18px;border-top:1px solid var(--line);background:var(--card);min-height:calc(3em + 25px)}
+.chips{list-style:none;margin:0;padding:0;display:block}
+.chips li{position:absolute;left:var(--m);right:var(--m)}
+.chip{width:100%;border-left:5px solid var(--q);font-size:1.08rem;line-height:1.35;padding:11px 12px;transition:opacity .4s}
+.chip span{flex:1;min-width:0}
+.chip i{flex:none;font-style:normal;font-weight:700;width:1em;text-align:center;color:var(--q)}
+.chip b,.chip.on b{background:var(--q);border-color:var(--q);color:var(--paper)}
+.chip.on{background:var(--paper);color:var(--ink);border-color:var(--q);box-shadow:0 0 0 1px var(--q)}
+.chip.cache{opacity:0;visibility:hidden}
+.panel>.card:first-child{min-height:0}
+@media (max-width:720px){
+  .panel .ctrl{order:-1}
+  .questions{--m:7px}.questions h2{font-size:.95rem}
+  .chip{font-size:.84rem;line-height:1.25;padding:6px 5px;gap:6px;border-left-width:3px;border-radius:8px}
+  .chip b{width:19px;height:19px;font-size:.7rem}.chip i{width:.8em}
+  .gesture{padding:10px 12px}
+}
+</style>
+<link rel="stylesheet" href="polices/polices.css">
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#1d4e89">
+<link rel="icon" href="icones/icone-192.png">
+<link rel="apple-touch-icon" href="icones/icone-180.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Maths">
+</head>
+<body>
+<div style="padding:12px 16px 0"><a href="grandeurs-notions.html" style="display:inline-block;padding:8px 14px;border-radius:999px;background:#52a93f;color:#fff;font:600 15px/1 system-ui,sans-serif;text-decoration:none">← Notions initiales</a></div>
+
+<div class="wrap">
+  <header>
+    <h1>Questions à se poser lors d’un calcul de périmètre ou d’aire</h1>
+    <p class="sub">À gauche, l’exercice. À droite, les questions à se poser. Touche une question pour la revoir.</p>
+  </header>
+
+  <div class="stage">
+    <svg id="scene" viewBox="0 0 480 945" role="img" aria-label="Exemple : l’aire d’un triangle de base 60 cm et de hauteur 3 dm. On convertit 3 dm en 30 cm, puis 60 × 30 divisé par 2 donne 900 cm²."><g id="g"></g></svg>
+    <section class="questions">
+      <h2>Questions à se poser</h2>
+      <ol class="chips" id="chips"></ol>
+    </section>
+    <div class="gesture" id="gesture" aria-live="polite"></div>
+  </div>
+
+  <div class="panel">
+    <section class="card">
+      <div class="badge" id="badge"></div>
+      <h2 id="title"></h2>
+      <p id="text"></p>
+    </section>
+    <section class="card ctrl" aria-label="Commandes">
+      <div class="row">
+        <button class="btn main" id="play" type="button">Pause</button>
+        <button class="btn" id="restart" type="button">Recommencer</button>
+      </div>
+      <label class="speed" for="seek">Avancer à la main
+        <input id="seek" type="range" min="0" max="1000" value="0" step="1">
+      </label>
+      <div class="speed"><label for="speed">Vitesse</label>
+        <select id="speed"><option value="0.6">Lente</option><option value="1" selected>Normale</option><option value="1.5">Rapide</option></select>
+      </div>
+    </section>
+  </div>
+</div>
+<script>
+(function(){
+var $=function(id){return document.getElementById(id)};
+var NS="http://www.w3.org/2000/svg",G=$("g");
+function clamp(x,a,b){return Math.min(b,Math.max(a,x))}
+function ease(f){return f<.5?4*f*f*f:1-Math.pow(-2*f+2,3)/2}
+function F(p,a,b){return clamp((p-a)/(b-a),0,1)}
+function el(tag,at,txt,parent){var e=document.createElementNS(NS,tag);for(var k in at)if(at[k]!=null)e.setAttribute(k,at[k]);if(txt!=null)e.textContent=txt;(parent||G).appendChild(e);return e}
+function T(x,y,txt,cls,op,anc,style){return el("text",{x:x,y:y,"class":cls,"text-anchor":anc||"start",opacity:op,style:style},txt)}
+/* Un texte en morceaux : [texte, classe, attributs]. */
+function TS(x,y,parts,cls,op,anc){var e=T(x,y,null,cls,op,anc);parts.forEach(function(p){var a=p[2]||{};a["class"]=p[1]||null;el("tspan",a,p[0],e)});return e}
+/* Une expression avec de vraies fractions (barre horizontale) : chaque morceau est soit une suite de [texte, classe],
+   soit {n: numérateur, d: dénominateur}. y est la ligne d'écriture ; la barre passe à mi-hauteur des chiffres. */
+function FR(x,y,items,cls,op,anc){if(op<=0)return;var g=el("g",{opacity:op}),cx=0,fs=0;
+  function fill(t,parts){parts.forEach(function(p){var a={};for(var k in (p[2]||{}))a[k]=p[2][k];a["class"]=p[1]||null;el("tspan",a,p[0],t)})}
+  items.forEach(function(it){
+    if(Array.isArray(it)){var t=el("text",{x:cx,y:0,"class":cls},null,g);fill(t,it);fs=fs||parseFloat(getComputedStyle(t).fontSize);cx+=t.getComputedTextLength()}
+    else{var n=el("text",{y:0,"class":cls,"text-anchor":"middle"},null,g),d=el("text",{y:0,"class":cls,"text-anchor":"middle"},null,g);fill(n,it.n);fill(d,it.d);
+      fs=fs||parseFloat(getComputedStyle(n).fontSize);var w=Math.max(n.getComputedTextLength(),d.getComputedTextLength())+fs*.35,m=cx+w/2,ax=-fs*.3;
+      n.setAttribute("x",m);n.setAttribute("y",ax-fs*.2);d.setAttribute("x",m);d.setAttribute("y",ax+fs*.9);
+      el("path",{d:"M"+(cx+fs*.1)+" "+ax+"H"+(cx+w-fs*.1),style:"fill:none;stroke-linecap:round;stroke:"+getComputedStyle(n).fill+";stroke-width:"+Math.max(1.6,fs*.06)},null,g);cx+=w}});
+  g.setAttribute("transform","translate("+(anc==="middle"?x-cx/2:anc==="end"?x-cx:x)+" "+y+")");return g}
+function H2(num){return {n:num,d:[["2"]]}} // « … divisé par 2 », en fraction
+function L(x1,y1,x2,y2,cls,op){return el("path",{d:"M"+x1+" "+y1+"L"+x2+" "+y2,"class":cls,opacity:op})}
+function R(x,y,w,h,cls,op,style){return el("rect",{x:x,y:y,width:w,height:h,"class":cls,opacity:op,style:style})}
+function poly(pts,cls,op){return el("path",{d:"M"+pts.map(function(p){return p[0].toFixed(1)+" "+p[1].toFixed(1)}).join("L")+"Z","class":cls,opacity:op})}
+/* Tourner des points autour d'un centre (en degrés) : les demi-tours qui montrent que deux morceaux sont pareils. */
+function rot(pts,c,deg){var a=deg*Math.PI/180,co=Math.cos(a),si=Math.sin(a);
+  return pts.map(function(p){var dx=p[0]-c[0],dy=p[1]-c[1];return [c[0]+dx*co-dy*si,c[1]+dx*si+dy*co]})}
+function move(pts,dx,dy){return pts.map(function(p){return [p[0]+dx,p[1]+dy]})}
+function head(x,y,dx,dy,cls){var n=Math.hypot(dx,dy),ux=dx/n,uy=dy/n,s=13;
+  return el("path",{d:"M"+(x-ux*s-uy*s*.55)+" "+(y-uy*s+ux*s*.55)+"L"+x+" "+y+"L"+(x-ux*s+uy*s*.55)+" "+(y-uy*s-ux*s*.55),"class":cls})}
+function arrow(x1,y1,x2,y2,p,cls){if(p<=0)return;var x=x1+(x2-x1)*p,y=y1+(y2-y1)*p;L(x1,y1,x,y,cls);head(x1,y1,x1-x2,y1-y2,cls);head(x,y,x2-x1,y2-y1,cls)}
+/* Le petit carré de l'angle droit, au pied de la hauteur (sx : côté où on le dessine, +1 droite, -1 gauche). */
+function droit(x,y,sx,op,s){s=s||18;el("path",{d:"M"+(x+sx*s)+" "+y+"L"+(x+sx*s)+" "+(y-s)+"L"+x+" "+(y-s),"class":"x sk",opacity:op})}
+/* Un tracé qui se dessine le long de plusieurs points, avec le point rouge au bout. */
+function trace(pts,p,cls,dot){var tot=0,i,seg=[];for(i=0;i<pts.length-1;i++){var l=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);seg.push(l);tot+=l}
+  var left=tot*p,d="M"+pts[0][0]+" "+pts[0][1],tip=pts[0];
+  for(i=0;i<seg.length&&left>0;i++){var f=Math.min(1,left/seg[i]);tip=[pts[i][0]+(pts[i+1][0]-pts[i][0])*f,pts[i][1]+(pts[i+1][1]-pts[i][1])*f];d+="L"+tip[0]+" "+tip[1];left-=seg[i]}
+  el("path",{d:d,"class":cls});if(dot&&p>0&&p<1)el("circle",{cx:tip[0],cy:tip[1],r:7,"class":"dot"})}
+
+/* L'exemple : base 60 cm, hauteur 3 dm (10 cm = 1 dm = 60 sur le dessin, aux vraies proportions). */
+var A=[60,270],B=[420,270],C=[180,90],P=[180,270];
+var STEPS=[
+{q:"Ai-je noté ce que je cherche ?",col:"--accent",title:"Ce que je cherche",
+ text:"On écrit d’abord ce que l’on cherche : un périmètre (P) ou une aire (A), et de quelle figure. Ici, c’est l’aire du triangle.",
+ acts:[[4200,"L’exemple : calcule l’aire de ce triangle. Sa base mesure 60 cm et sa hauteur 3 dm."],
+       [4200,"Je cherche l’aire du triangle : je note A triangle."]]},
+{q:"Ai-je noté la formule que j’utilise ?",col:"--construct",title:"La formule",
+ text:"On écrit la formule avec ses lettres, avant de mettre les nombres. Pour l’aire d’un triangle : base × hauteur, divisé par 2. Pour un périmètre, on additionne les longueurs des côtés.",
+ acts:[[4600,"Pour l’aire d’un triangle : base × hauteur, divisé par 2."]]},
+{q:"Ai-je converti toutes les dimensions dans la même unité ?",col:"--rose",title:"La même unité partout",
+ text:"Avant de calculer, on regarde l’unité de chaque dimension. Si elles sont différentes, on convertit. Sans convertir, on aurait calculé avec 60 et 3 : le résultat serait faux.",
+ acts:[[4200,"Attention ! La base est en cm, mais la hauteur est en dm. Ce n’est pas la même unité."],
+       [4200,"Je convertis la hauteur en cm. 1 dm = 10 cm, donc 3 dm = 30 cm."],
+       [3600,"Maintenant, les deux dimensions sont en cm : je peux calculer."]]},
+{q:"Ai-je posé le calcul ?",col:"--circle",title:"Le calcul",
+ text:"On remplace chaque lettre de la formule par son nombre. On prend bien la dimension convertie : 30, et pas 3.",
+ acts:[[4600,"Je remplace b par 60 et h par 30."]]},
+{q:"Ai-je noté la réponse du calcul ?",col:"--orange",title:"La réponse",
+ text:"On effectue le calcul et on note la réponse : 60 × 30 = 1800, et la moitié de 1800, c’est 900.",
+ acts:[[4600,"60 × 30 = 1800, divisé par 2 : 900."]]},
+{q:"Ai-je noté l’unité du résultat ?",col:"--violet",title:"L’unité du résultat",
+ text:"Pour une aire, l’unité porte un petit 2 : ici, des cm², car les deux dimensions sont en cm. Pour un périmètre, c’est une distance : l’unité serait des cm.",
+ acts:[[4400,"Les dimensions sont en cm et c’est une aire : l’unité est le cm²."],
+       [4600,"Les six questions ont leur réponse : l’aire du triangle est de 900 cm²."]]}
+];
+/* La mise en place : chaque question est à mi-hauteur de son calcul. Les lignes de l'exercice s'écartent juste assez
+   pour que les questions tiennent en face, quelle que soit la largeur de l'écran.
+   Une ligne : [les questions, la place du dessin au-dessus du milieu, au-dessous]. YC : le milieu de chaque ligne. */
+var LIGNES=[[[0,1],82,61],[[2],79,58],[[3],82,61],[[4,5],42,67]],YC=[480,640,800,930];
+function placer(){
+  var svg=$("scene"),li=$("chips").children,h2=document.querySelector(".questions h2"),k=svg.getBoundingClientRect().width/480;if(!k)return;
+  var e=innerWidth>720?10:5,y=335*k;
+  LIGNES.forEach(function(l,i){var hq=l[0].reduce(function(a,n){return a+li[n].offsetHeight},e*(l[0].length-1)),
+      c=y+e+Math.max(l[1]*k,hq/2),t=c-hq/2;
+    if(i===0)h2.style.top=(t-h2.offsetHeight-e)+"px";
+    l[0].forEach(function(n){li[n].style.top=t+"px";t+=li[n].offsetHeight+e});
+    YC[i]=c/k;y=c+Math.max(l[2]*k,hq/2)});
+  svg.setAttribute("viewBox","0 0 480 "+((y+e+4)/k).toFixed(1))}
+function pastille(x,y,n,op){el("circle",{cx:x,cy:y,r:21,opacity:op,style:"fill:var("+STEPS[n-1].col+")"});T(x,y+9,String(n),"num",op,"middle")}
+/* q(i,k) : l'avancement du geste k de la question i. */
+function draw(q){
+  var o=q(0,0),a=F(o,0,.2),u=q(2,0),c=q(2,1),ok=q(2,2);
+  T(240,52,"Calcule l’aire de ce triangle.","hd",F(o,.05,.25),"middle");
+  poly([A,B,C],"fc",a);poly([A,B,C],"pl sk",a);
+  L(C[0],C[1],P[0],P[1],"x sg ds",F(o,.1,.3));droit(P[0],P[1],1,F(o,.15,.35),16);
+  // Les dimensions ; à la question 3, les deux unités s'allument, puis « 3 dm » devient « 30 cm ».
+  var conv=F(c,.5,.7),r1=u>0&&ok<=0?"tr":null;
+  TS(240,318,[["b","tc"],[" = 60 "],["cm",r1]],"lbl",F(o,.25,.45),"middle");
+  TS(202,247,[["h","tg"],[" = 3 "],["dm",r1]],"lbl",F(o,.35,.55)*(1-conv));
+  TS(202,247,[["h","tg"],[" = "],["30 cm","tr"]],"lbl",conv);
+  if(u>0){var b=F(u,0,.15),Yc=YC[1];
+    R(40,Yc-58,400,116,null,b,"fill:var(--rose);fill-opacity:.12;stroke:var(--rose);stroke-width:2").setAttribute("rx","14");
+    T(240,Yc+11,"cm et dm : stop !","hd",F(u,.1,.25)*(1-F(c,0,.12)),"middle","fill:var(--rose);font-size:38px");
+    T(240,Yc-14,"1 dm = 10 cm","note",F(c,.12,.3),"middle");
+    T(240,Yc+38,"3 dm = 30 cm","big tr",F(c,.35,.55),"middle");
+    pastille(440,Yc-58,3,b)}
+  // Le calcul, ligne après ligne : un morceau par question.
+  var M=[{n:1,k:1,y:YC[0]+14,cx:104,w:168,t:[["A"],["triangle",null,{dy:"10","font-size":"29"}]]},
+    {n:2,k:0,y:YC[0]+14,eq:214,cx:342,w:196,fr:[H2([["b","tc"],[" × "],["h","tg"]])]},
+    {n:4,k:0,y:YC[2]+14,eq:214,cx:342,w:196,fr:[H2([["60 × 30"]])]},
+    {n:5,k:0,y:YC[3]+8,eq:214,cx:293,w:98,h:84,t:[["900"]]},{n:6,k:0,y:YC[3]+8,cx:400,w:106,h:84,t:[["cm²"]]}];
+  M.forEach(function(m){var v=q(m.n-1,m.k),op=F(v,0,.15);if(op<=0)return;var col="var("+STEPS[m.n-1].col+")",h=m.h||122;
+    if(m.eq)T(m.eq,m.y,"=","big",op,"middle");
+    R(m.cx-m.w/2,m.h?m.y-48:m.y-75,m.w,h,null,op,"fill:"+col+";fill-opacity:.14;stroke:"+col+";stroke-width:2").setAttribute("rx","14");
+    if(m.fr)FR(m.cx,m.y,m.fr,"big",F(v,.08,.25),"middle");else TS(m.cx,m.y,m.t,"big",F(v,.08,.25),"middle");
+    pastille(m.h?m.cx:m.cx+m.w/2,m.h?m.y+46:m.y-75,m.n,op)})}
+
+/* Le déroulé : chaque question est une suite de gestes ; le temps dit où l'on en est. */
+var START=[],total=0;
+STEPS.forEach(function(s){START.push(total);s.dur=s.acts.reduce(function(a,b){return a+b[0]},0);total+=s.dur});
+function locate(t){t=clamp(t,0,total);var i=STEPS.length-1;while(i>0&&START[i]>t)i--;var s=STEPS[i],l=t-START[i],a=0;
+  while(a<s.acts.length-1&&l>=s.acts[a][0]){l-=s.acts[a][0];a++}return {i:i,a:a,p:clamp(l/s.acts[a][0],0,1)}}
+var shown=-1,shownAct=-1,fini=null;
+function render(t){var w=locate(t),s=STEPS[w.i],f=w.i===STEPS.length-1&&w.a===s.acts.length-1;
+  while(G.firstChild)G.removeChild(G.firstChild);
+  draw(function(i,k){return i<w.i||(i===w.i&&k<w.a)?1:i>w.i||k>w.a?0:w.p});
+  if(w.i!==shown||f!==fini){if(w.i!==shown)shownAct=-1;shown=w.i;fini=f;
+    $("badge").textContent="Question "+(w.i+1);$("title").textContent=s.title;$("text").textContent=s.text;
+    [].forEach.call($("chips").querySelectorAll(".chip"),function(c,j){var on=j===w.i&&!f,fait=j<w.i||f;
+      c.classList.toggle("on",on);c.classList.toggle("cache",j>w.i);c.querySelector("i").textContent=fait?"✓":"";c.setAttribute("aria-current",on?"step":"false")})}
+  if(w.a!==shownAct){shownAct=w.a;$("gesture").textContent=s.acts[w.a][1]}
+  $("seek").value=Math.round(1000*t/total)}
+
+STEPS.forEach(function(s,i){var li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="chip";b.style.setProperty("--q","var("+s.col+")");
+  b.innerHTML="<b>"+(i+1)+"</b><span></span><i></i>";b.querySelector("span").textContent=s.q;
+  b.onclick=function(){time=START[i];setPlaying(true)};li.appendChild(b);$("chips").appendChild(li)});
+
+placer();addEventListener("resize",placer);if(document.fonts)document.fonts.ready.then(placer);
+
+var time=0,last=0,playing=true,speed=1;
+function setPlaying(v){playing=v;$("play").textContent=v?"Pause":"Lecture"}
+$("play").onclick=function(){if(!playing&&time>=total)time=0;setPlaying(!playing)};
+$("restart").onclick=function(){time=0;setPlaying(true)};
+$("seek").oninput=function(){time=this.value/1000*total;render(time)};
+$("speed").onchange=function(){speed=parseFloat(this.value)};
+function frame(ts){if(playing){time+=(ts-last)*speed;if(time>=total){time=total;setPlaying(false)}}last=ts;render(time);requestAnimationFrame(frame)}
+requestAnimationFrame(function(ts){last=ts;frame(ts)});
+})();
+</script>
+<script>if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js')}</script>
+</body>
+</html>

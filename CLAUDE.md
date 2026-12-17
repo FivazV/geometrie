@@ -51,6 +51,9 @@ GRANDEURS ET MESURES (verte, `grandeurs.html`) : pas de liste, mais trois SOUS-T
 validées par l'enseignant, enregistrées dans `E:/Ecole/Maths_F/` (`GM_*.html`) : c'est là qu'on les retouche.
 - « Notions initiales » (`grandeurs-notions.html`) : « Périmètre et aire : les notions initiales » (27.11), d'après
   le document de l'enseignant `GM_Notions_Initiales.docx`. Ces notions peuvent encore changer.
+  Et « Questions à se poser lors d’un calcul de périmètre ou d’aire » (`GM_Questions_A_Se_Poser.html`, 17.12) : les six
+  questions de l’enseignant (« converti », pas « transformé ») ; à GAUCHE l’exercice (triangle, b = 60 cm, h = 3 dm), à
+  DROITE les questions qui apparaissent et restent, chacune à mi-hauteur de son calcul, aussi sur le téléphone.
 - « Aire et périmètre » (`grandeurs-aires.html`, 27–29.11) : carré, rectangle, triangle, parallélogramme, trapèze
   (base moyenne), losange, cerf-volant, fer de lance. Même modèle que le triangle : périmètre ; aire par « distance
   horizontale × distance verticale » (rangées de dh empilées sur dv, morceaux qu'on tourne ou glisse) ; les bons

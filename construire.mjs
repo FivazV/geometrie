@@ -26,7 +26,7 @@ import { fileURLToPath } from 'node:url';
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const SORTIE = resolve(ICI, 'docs');
-const VERSION = '2026-12-12b';
+const VERSION = '2026-12-17a';
 
 const TUILES = [
 	{
@@ -88,7 +88,11 @@ const TUILES = [
 					{
 						// (27.11 : écrite d'après le document « GM_Notions_Initiales » de l'enseignant.)
 						titre: '', // (une seule rubrique : pas de sous-titre)
-						animations: [{ source: 'GM_Notions_Initiales.html', fichier: 'notions-initiales.html' }]
+						animations: [
+							{ source: 'GM_Notions_Initiales.html', fichier: 'notions-initiales.html' },
+							// (17.12 : les six questions de l'enseignant, avec l'aire d'un triangle en exemple.)
+							{ source: 'GM_Questions_A_Se_Poser.html', fichier: 'questions-a-se-poser.html' }
+						]
 					}
 				]
 			},
