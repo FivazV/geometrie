@@ -88,7 +88,8 @@ select{background:var(--chip);border:1px solid var(--line);border-radius:8px;pad
 .chip i{flex:none;font-style:normal;font-weight:700;width:1em;text-align:center;color:var(--q)}
 .chip b,.chip.on b{background:var(--q);border-color:var(--q);color:var(--paper)}
 .chip.on{background:var(--paper);color:var(--ink);border-color:var(--q);box-shadow:0 0 0 1px var(--q)}
-.chip.cache{opacity:0;visibility:hidden}
+.questions h2{transition:opacity .4s}
+.chip.cache,.questions h2.cache{opacity:0;visibility:hidden}
 .panel>.card:first-child{min-height:0}
 @media (max-width:720px){
   .panel .ctrl{order:-1}
@@ -250,20 +251,22 @@ var START=[],total=0;
 STEPS.forEach(function(s){START.push(total);s.dur=s.acts.reduce(function(a,b){return a+b[0]},0);total+=s.dur});
 function locate(t){t=clamp(t,0,total);var i=STEPS.length-1;while(i>0&&START[i]>t)i--;var s=STEPS[i],l=t-START[i],a=0;
   while(a<s.acts.length-1&&l>=s.acts[a][0]){l-=s.acts[a][0];a++}return {i:i,a:a,p:clamp(l/s.acts[a][0],0,1)}}
-var shown=-1,shownAct=-1,fini=null;
-function render(t){var w=locate(t),s=STEPS[w.i],f=w.i===STEPS.length-1&&w.a===s.acts.length-1;
+/* Au début, l’énoncé seul : le triangle et ses dimensions, sans aucune question. */
+var ENONCE={title:"On regarde d’abord le triangle",text:"Le dessin donne les dimensions : la base b et la hauteur h. Les questions arrivent ensuite, une à une."};
+var shown=-1,shownAct=-1,fini=null,debut=null;
+function render(t){var w=locate(t),s=STEPS[w.i],f=w.i===STEPS.length-1&&w.a===s.acts.length-1,d=w.i===0&&w.a===0,e=d?ENONCE:s;
   while(G.firstChild)G.removeChild(G.firstChild);
   draw(function(i,k){return i<w.i||(i===w.i&&k<w.a)?1:i>w.i||k>w.a?0:w.p});
-  if(w.i!==shown||f!==fini){if(w.i!==shown)shownAct=-1;shown=w.i;fini=f;
-    $("badge").textContent="Question "+(w.i+1);$("title").textContent=s.title;$("text").textContent=s.text;
+  if(w.i!==shown||f!==fini||d!==debut){if(w.i!==shown)shownAct=-1;shown=w.i;fini=f;debut=d;document.querySelector(".questions h2").classList.toggle("cache",d);
+    $("badge").textContent=d?"L’exercice":"Question "+(w.i+1);$("title").textContent=e.title;$("text").textContent=e.text;
     [].forEach.call($("chips").querySelectorAll(".chip"),function(c,j){var on=j===w.i&&!f,fait=j<w.i||f;
-      c.classList.toggle("on",on);c.classList.toggle("cache",j>w.i);c.querySelector("i").textContent=fait?"✓":"";c.setAttribute("aria-current",on?"step":"false")})}
+      c.classList.toggle("on",on);c.classList.toggle("cache",d||j>w.i);c.querySelector("i").textContent=fait?"✓":"";c.setAttribute("aria-current",on?"step":"false")})}
   if(w.a!==shownAct){shownAct=w.a;$("gesture").textContent=s.acts[w.a][1]}
   $("seek").value=Math.round(1000*t/total)}
 
 STEPS.forEach(function(s,i){var li=document.createElement("li"),b=document.createElement("button");b.type="button";b.className="chip";b.style.setProperty("--q","var("+s.col+")");
   b.innerHTML="<b>"+(i+1)+"</b><span></span><i></i>";b.querySelector("span").textContent=s.q;
-  b.onclick=function(){time=START[i];setPlaying(true)};li.appendChild(b);$("chips").appendChild(li)});
+  b.onclick=function(){time=START[i]+(i?0:s.acts[0][0]);setPlaying(true)};li.appendChild(b);$("chips").appendChild(li)});
 
 placer();addEventListener("resize",placer);if(document.fonts)document.fonts.ready.then(placer);
 
